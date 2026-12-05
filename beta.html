@@ -713,7 +713,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=109;
+var APPVER_N=110;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1041,13 +1041,13 @@ function renderHome(){
   scr.innerHTML='<div class="uh">'+
     '<div class="uh-hero"><img class="uh-bg" src="top.jpg" alt="松本城と北アルプスの風景"><div class="uh-clouds" aria-hidden="true"><div class="uh-cl c1"></div><div class="uh-cl c2"></div><div class="uh-cl c3"></div><div class="uh-cl c4"></div></div><div class="uh-shade"></div>'+qaEntryHTML()+
     '<div class="uh-copy">暮らしのそばに、<br>頼れる地元のプロがいる</div>'+'<img class="uh-chara" src="chara.png" alt="まちこ">'+
-    '<div class="uh-bub" id="uhBub" role="button" tabindex="0">'+op.split('|').map(esc).join('<br>')+'</div></div>'+
-    '<div class="uh-ask"><button type="button" class="uh-talk" id="uhTalk">'+esc(charaName())+'と話す<span aria-hidden="true">›</span></button><div id="uhCont"></div></div>'+
+    '<div class="uh-bub" id="uhBub" role="button" tabindex="0">'+op.split('|').map(esc).join('<br>')+'<span class="uh-tap">タップして話す ›</span></div></div>'+
+    '<div class="uh-ask">'+catQHTML()+'<div id="uhCont"></div></div>'+
     '<div class="uh-body">'+qaCardHTML()+(ac.length?'<div class="uh-box"><div class="uh-sec">進行中の依頼 <small>新着順</small></div><div class="list">'+ac.map(caseLine).join('')+'</div></div>':'')+
-    '<div class="uh-box">'+catFind()+'</div>'+tipsHTML()+'</div></div>';
+    '<div class="uh-box">'+catFind(true)+'</div>'+tipsHTML()+'</div></div>';
   scr.scrollTop=keep;loadWx();bindQaHome();bindTips(scr);
   var b=$('uhBub');b.onclick=function(){conc(op.replace(/\|/g,''));};b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick();}};
-  $('uhTalk').onclick=b.onclick;uhCont();
+  uhCont();
   bindCats(scr);
   bindCases(scr);
 }
@@ -1400,7 +1400,8 @@ function catPop(){var av=catAvail(),day=Math.floor(Date.now()/864e5),rnd=functio
   return a.concat(rest).slice(0,8);}
 function popReal(){return !!(HOME&&HOME.pop&&HOME.pop.n>=20);}
 function catIc(c){return esc(c.charAt(0));}
-function catFind(){var av=catAvail();return '<form id="catF" onsubmit="return false"><input class="uh-q" id="catQ" type="search" enterkeyhint="send" placeholder="何にお困りですか？ 例：エアコン、雨漏り" aria-label="困っていること"></form><div id="catR"></div>'+
+function catQHTML(){return '<form id="catF" onsubmit="return false"><input class="uh-q" id="catQ" type="search" enterkeyhint="send" placeholder="何にお困りですか？ 例：エアコン、雨漏り" aria-label="困っていること"></form><div id="catR"></div>';}
+function catFind(noQ){var av=catAvail();return (noQ?'':catQHTML())+
   '<div class="uh-sec">'+(popReal()?'依頼が多いカテゴリ':'よく頼まれるカテゴリ')+'</div><div class="uh-grid">'+catPop().map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b>'+esc(c)+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
   '<button type="button" class="uh-all" id="catAll">すべての分野を見る</button>';}
 function catGo(c,item){hStart({cat:c,item:item||''});}
