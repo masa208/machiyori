@@ -713,7 +713,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=111;
+var APPVER_N=112;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1322,7 +1322,7 @@ function repSheet(){openSheet('<h3>運営へ報告</h3><p class="sp s2">業者�
   $('rpS').onclick=function(){api('cxReport',{bidId:CH.bid.id,text:$('rpT').value.trim()}).then(function(){closeSheet();toast('運営に報告しました');}).catch(fail);};}
 function reSheet(){var vn=(CH.vendor||{}).name||'業者';openSheet('<h3>'+esc(vn)+'にまた頼む</h3><p class="sp s2">新しい依頼として、この業者に直接届きます。ほかの業者には届きません。</p><textarea id="reT" rows="4" placeholder="例：前回と同じエアコンの掃除をお願いしたいです"></textarea><button type="button" class="big" id="reS">送信する</button>');
   $('reS').onclick=function(){var t=$('reT').value.trim();if(!t)return toast('頼みたいことを書いてください');this.disabled=true;api('reRequest',{bidId:CH.bid.id,text:t}).then(function(j){closeSheet();toast('業者に送りました');openChat(j.bidId);}).catch(function(e){closeSheet();fail(e);});};}
-function visitNoShow(){openSheet('<h3>ご迷惑をおかけしました</h3><p class="sp s2">運営に伝わりました。このあとどうしますか？</p><ul class="kbm"><li><button type="button" id="ns1">ほかの業者に相談する<small>依頼の画面にもどります</small></button></li><li><button type="button" id="ns2">日程を決め直す<small>チャットで業者さんに伝えてください</small></button></li></ul>');$('ns1').onclick=function(){closeSheet();openCase(CH.c.id);};$('ns2').onclick=function(){closeSheet();var t=$('tx');if(t)t.focus();};}
+function visitNoShow(){openSheet('<h3>ご迷惑をおかけしました</h3><p class="sp s2">運営に伝わりました。このあとどうしますか？</p><ul class="kbm"><li><button type="button" id="ns1">ほかの業者を探す<small>依頼の画面にもどります</small></button></li><li><button type="button" id="ns2">日程を決め直す<small>チャットで業者さんに伝えてください</small></button></li></ul>');$('ns1').onclick=function(){closeSheet();openCase(CH.c.id);};$('ns2').onclick=function(){closeSheet();var t=$('tx');if(t)t.focus();};}
 function counter(id){
   openSheet('<h3>ご都合のよい日時を送る</h3><p class="sp s2">業者さんが24時間以内に時刻を決めます。</p><input type="date" class="dtl" id="ctD" min="'+new Date(Date.now()+864e5).toISOString().slice(0,10)+'" aria-label="日付"><div style="display:flex;gap:8px;align-items:center"><input type="time" class="dtl" id="ct1" step="1800" value="10:00" aria-label="何時から">〜<input type="time" class="dtl" id="ct2" step="1800" value="12:00" aria-label="何時まで"></div><button type="button" class="big" id="ctS">この枠を送る</button>');
   $('ctS').onclick=function(){var d=$('ctD').value;if(!d)return;var x=new Date(d+'T00:00'),t1=$('ct1').value,t2=$('ct2').value;if(t2<=t1)return toast('終わりの時刻は、始まりより後にしてください');closeSheet();cardDo(id,'counter',(x.getMonth()+1)+'/'+x.getDate()+' '+t1+'〜'+t2,{cd:mdW(d),ymd:d,t1:t1,t2:t2});};
@@ -1592,7 +1592,7 @@ function tipOpen(t){setPane('<div class="ph2"><button type="button" class="bk" a
 
 /* ===== お問い合わせ（依頼者モードの右上「？」）：下からパネルが出て、選んで進む ===== */
 var INQ={
-  top:{t:'まち頼へのご来訪ありがとうございます。わからないことや困ったことをお伺いします。\n\n運営スタッフの対応時間\n平日10:00〜17:00',b:[['faq','よくある質問を見る'],['ops','運営に相談する'],['form','ご意見・ご要望を送る'],['hist','これまでの問い合わせを見る']]},
+  top:{t:'まち頼へのご来訪ありがとうございます。わからないことや困ったことをお伺いします。\n\n運営スタッフの対応時間\n平日10:00〜17:00',b:[['faq','使い方を見る（よくある質問）'],['ops','運営に問い合わせる'],['form','ご意見・ご要望を送る'],['hist','これまでの問い合わせを見る']]},
   faq:{t:'よくある質問ですね。\n下から選んでください。',b:[['f1','依頼の出し方'],['f2','業者の選び方'],['f3','現地調査について'],['f4','お支払いについて'],['f5','退会したい'],['ops','この中にはない']]},
   f1:{t:'下のメニューの真ん中「依頼する」から始められます。何を頼めばいいかわからないときは「まちこに相談して依頼する」を選ぶと、話しながら依頼をまとめられます。',b:[]},
   f2:{t:'依頼を出すと、地元の業者が最大5社まで立候補します。チャットで話したり、届いた「概算」を見比べたりして、よさそうな業者を選んでください。',b:[]},
@@ -1651,7 +1651,7 @@ function infoPop(t,msg,col,step,icon,ex){cmodal('<div class="cmh"><span class="c
 function celebrate(title,sub,note,col){var conf='';for(var q=0;q<22;q++)conf+='<i style="left:'+(3+q*4.4)+'%;animation-delay:'+(q%7)*0.1+'s;background:'+['#FFD25A','#E8613C','#5BC08A','#6AA6E8','#F59AB5'][q%5]+'"></i>';
   cmodal('<div class="conf">'+conf+'</div><div class="cmh cel2"><div class="celb">🎉</div></div><div class="cmc"><h3>'+title+'</h3><p class="cels">'+sub+'</p>'+(note?'<p class="celn">'+note+'</p>':'')+'<button type="button" class="big cmok">OK！</button></div>',col);}
 function seen(k){try{if(localStorage.getItem('mph_'+k))return true;localStorage.setItem('mph_'+k,'1');}catch(e){}return false;}
-var UPH={1:['STEP 1　投稿','📮','相談を投稿しました','地元のプロからの連絡をお待ちください。届いたらお知らせします。'],
+var UPH={1:['STEP 1　投稿','📮','依頼を投稿しました','地元のプロからの連絡をお待ちください。届いたらお知らせします。'],
   2:['STEP 2　業者選び','💬','気になる業者に相談しましょう','チャットで対応内容や費用の目安を確認しましょう。複数の業者に相談できます。'],
   3:['STEP 3　現地調査','🔍','現地調査日が決まりました','当日は気になる箇所やご希望をお伝えください。調査は無料です。この時点では工事の契約は成立しません。'],
   4:['STEP 4　見積もり','📝','見積もりが届きました','作業内容・金額・工期・支払い条件をご確認ください。不明点はチャットで相談し、納得してから承認しましょう。'],
