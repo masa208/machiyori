@@ -693,6 +693,22 @@ body{letter-spacing:.01em}
 .tpt small{display:block;font-size:12px;color:#66706A}.tpt b{display:block;font-size:14px;line-height:1.5;margin-top:2px}
 .tpa h2{font-size:18px;line-height:1.5;margin:0 0 10px}.tpa p{font-size:14px;line-height:1.85;margin:0 0 12px}.tph{display:block;font-size:14px;margin-bottom:2px}
 .tps{display:flex;align-items:center}.tps .tpmore{margin-left:auto}.tpmore{font:inherit;font-size:13px;font-weight:700;color:#E8613C;background:none;border:0;padding:4px 0;cursor:pointer;white-space:nowrap}
+.qac-q{display:flex;gap:10px;align-items:flex-start;margin-top:4px}.qac-qb{flex:none;width:28px;height:28px;border-radius:50%;background:#E8613C;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}.qac-q b{font-size:16px;line-height:1.6;padding-top:1px}
+.qac-b{border:0;padding:0;background:none}.qac-b .qac-v{margin-top:18px}.qac-v .qav{width:40px;height:40px}
+.qac-b .qac-a{display:block;position:relative;margin:10px 0 0 48px;background:#F7F1E6;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;line-height:1.8;color:#2B2F2D}
+.qac-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #DCE1DD}
+.qac-ft .qac-more{font:inherit;font-size:13px;color:#66706A;background:none;border:0;padding:6px 0;cursor:pointer;white-space:nowrap}
+.qac-ft .qac-go{width:auto;margin:0;color:#fff;background:#E8613C;border:0;font-size:14px;padding:10px 14px;border-radius:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tparw{padding:0!important;background:#F5F6F4}.tphero{position:relative;background:#F3EBDD}.tphero.lim{background:#FCE7DD}.tphero .tpi.big{background:none;margin:0;border-radius:0;height:150px;width:100%}
+.tppl{position:absolute;left:16px;bottom:-13px;display:flex;gap:6px}.tppl span{background:#fff;border:1px solid #DCE1DD;border-radius:12px;font-size:12px;font-weight:700;padding:4px 10px}.tppl .o{background:#E8613C;color:#fff;border-color:#E8613C}
+.tpa{padding:30px 18px 24px}.tpa h2{font-size:22px;line-height:1.5;margin:0 0 12px}.tplead{font-size:15px!important;line-height:1.9!important;margin:0 0 24px!important}.tpp0,.tpp p{font-size:14px;line-height:1.85;margin:0 0 22px}
+.tph2{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin:0 0 10px}.tph2 i{width:26px;height:26px;border-radius:8px;background:#EAF2EC;display:flex;align-items:center;justify-content:center;flex:none}.tph2 i.g{background:#F7F1E6}.tph2 svg{width:16px;height:16px;stroke:#2F6B45;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.tph2 i.g svg{stroke:#8A6A2E}
+.tpck{background:#fff;border-radius:14px;padding:2px 14px;margin-bottom:24px}.tpck>div{display:flex;gap:10px;padding:12px 0;font-size:14px;line-height:1.7;border-bottom:1px solid #EEF0ED}.tpck>div:last-child{border:0}
+.tpm{flex:none;width:20px;height:20px;border-radius:50%;background:#2F6B45;margin-top:2px;position:relative}.tpm:after{content:"";position:absolute;left:7px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.tpm.d{width:8px;height:8px;margin:9px 6px 0;background:#D9BE8E}.tpm.d:after{display:none}
+.tpw{background:#FFF4EF;border:1.5px solid #F3C9B8;border-radius:14px;padding:14px;margin-bottom:24px}.tpw>b{display:flex;gap:8px;align-items:center;font-size:15px;color:#C23B22;margin-bottom:6px}.tpw>b svg{width:18px;height:18px;fill:none;stroke:#C23B22;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.tpw p{margin:0;font-size:14px;line-height:1.8}.tpw .tpck{background:none;padding:0;margin:0}.tpw .tpck>div{border-color:#F6DCD0}
+.tps2{background:#fff;border-radius:14px;padding:14px;border-left:4px solid #D9BE8E;margin-bottom:24px}.tps2 p{margin:0;font-size:14px;line-height:1.8}.tps2 .tpck{padding:0;margin:0}
+.tpbar{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);border-top:1px solid #DCE1DD;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}.tpbar .tpav{width:42px;height:42px;border-radius:50%;flex:none}
+.tpgo{flex:1;font:inherit;font-size:15px;font-weight:700;color:#fff;background:#E8613C;border:0;border-radius:24px;padding:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -713,7 +729,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=112;
+var APPVER_N=113;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1506,11 +1522,11 @@ function qaItem(x){return '<button type="button" class="qai" data-q="'+esc(x.id)
 function qaAv(v){return v&&v.photo?'<img class="qav" src="'+esc(v.photo)+'" alt="">':'<span class="qav in">'+esc(String((v&&v.name)||'プ').charAt(0))+'</span>';}
 function qaVline(v){var s=[v.area,v.cat&&v.cat!=='テスト'?v.cat:'',v.exp?'業界歴'+v.exp:''].filter(Boolean);return s.join('／');}
 function qaEntryHTML(){return '<button type="button" class="uh-qa" id="uhQa">地元のプロが<br>暮らしのお困り事に<br>答えます<span aria-hidden="true"> ›</span></button>';}
-function qaCardHTML(){var x=HOME&&HOME.qaPick;if(!x)return '';var v=x.v||{};
-  return '<div class="uh-box qac"><div class="uh-sec">地元のプロが答えています</div><button type="button" class="qac-b" data-q="'+esc(x.id)+'">'+qaTag(x.best)+'<b>Q. '+esc(x.title)+'</b>'+
-    '<div class="qac-v">'+qaAv(v)+'<span class="qac-n"><b>'+esc(v.name||'')+'</b><small>'+esc(qaVline(v))+'</small></span>'+(x.best?'<span class="bestb">★ ベストアンサー</span>':'')+'</div><p class="qac-a">'+esc(x.ans)+(x.ans.length>=70?'…':'')+'</p><span class="qac-more">回答を読む（'+x.n+'件） ›</span></button>'+
-    '<button type="button" class="qac-go" id="qacGo">'+esc(v.name||'この業者')+'さんに相談する ›</button></div>';}
-function bindQaHome(){var e=$('uhQa');if(e)e.onclick=qaList;each('.qac-b',scr,function(b){b.onclick=function(){qaOpen(b.dataset.q);};});var g=$('qacGo');if(g)g.onclick=function(){var x=HOME.qaPick;qaConsult(x.v,x.title);};}
+function qaCardHTML(){var x=HOME&&HOME.qaPick;if(!x)return '';var v=x.v||{},vl=qaVline(v).replace(/／/g,'　');
+  return '<div class="uh-box qac"><div class="uh-sec">地元のプロが答えています</div><button type="button" class="qac-b" data-q="'+esc(x.id)+'">'+qaTag(x.best)+'<span class="qac-q"><span class="qac-qb" aria-hidden="true">Q</span><b>'+esc(x.title)+'</b></span>'+
+    '<span class="qac-v">'+qaAv(v)+'<span class="qac-n"><b>'+esc(v.name||'')+'</b><small>'+esc(vl)+'</small></span>'+(x.best?'<span class="bestb">★ ベストアンサー</span>':'')+'</span><span class="qac-a">'+esc(x.ans)+(x.ans.length>=70?'…':'')+'</span></button>'+
+    '<div class="qac-ft"><button type="button" class="qac-more" data-q="'+esc(x.id)+'">回答を読む（'+x.n+'件） ›</button><button type="button" class="qac-go" id="qacGo">'+esc(v.name||'この業者')+'さんに相談 ›</button></div></div>';}
+function bindQaHome(){var e=$('uhQa');if(e)e.onclick=qaList;each('.qac-b,.qac-more',scr,function(b){b.onclick=function(){qaOpen(b.dataset.q);};});var g=$('qacGo');if(g)g.onclick=function(){var x=HOME.qaPick;qaConsult(x.v,x.title);};}
 function qaConsult(v,title){conc((v&&v.name?v.name+'さん':'地元のプロ')+'への相談ですね。お家では、どんな様子ですか？');C.prefV=v&&v.id||'';}
 function qaList(){
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>地元のプロのQ&A</b><span>地元のプロが暮らしのお困り事に答えます</span></div></div><div class="arw">'+
@@ -1586,8 +1602,18 @@ function tipCard(t){return '<button type="button" class="tpc" data-tp="'+esc(t.i
 function tipsHTML(){var T=HOME&&HOME.tips||[];if(!T.length)return '';return '<div class="uh-box"><div class="uh-sec tps">くらしのヒント'+(T.length>2?'<button type="button" class="tpmore" id="tipMore">もっとみる ›</button>':'')+'</div><div class="tpl">'+T.slice(0,2).map(tipCard).join('')+'</div></div>';}
 function bindTips(root){each('[data-tp]',root,function(b){b.onclick=function(){var t=(HOME.tips||[]).filter(function(x){return x.id===b.dataset.tp;})[0];if(t)tipOpen(t);};});var m=$('tipMore');if(m&&root===scr)m.onclick=tipList;}
 function tipList(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>くらしのヒント</b><span>地元のプロが教える、住まいの手入れ</span></div></div><div class="arw"><div class="tpl">'+(HOME.tips||[]).map(tipCard).join('')+'</div></div>');bindTips(pane);}
-function tipBody(s){return esc(s).split(/\n\n+/).map(function(p){return '<p>'+p.replace(/【(.+?)】\n?/g,'<b class="tph">$1</b>').replace(/\n/g,'<br>')+'</p>';}).join('');}
-function tipOpen(t){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>くらしのヒント</b><span>'+esc(t.theme||'')+'</span></div></div><div class="arw"><article class="tpa">'+tipImg(t,1)+'<h2>'+esc(t.title)+'</h2>'+tipBody(t.body)+'</article><button type="button" class="big" id="tpGo">地域のプロに相談する ›</button><p class="qanote">'+esc(charaName())+'がお話を聞いて、必要なら地元のプロにつなぎます。</p></div>');
+var TIPIC={ck:'<path d="M5 12l5 5 9-10"/>',dot:'<circle cx="12" cy="12" r="3"/>',pro:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.1"/>',warn:'<path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.1"/>'};
+function tipIc(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TIPIC[k]+'</svg>';}
+function tipList2(L,ck){return '<div class="tpck">'+L.map(function(l){return '<div><span class="tpm'+(ck?'':' d')+'"></span><span>'+esc(l.replace(/^・\s*/,''))+'</span></div>';}).join('')+'</div>';}
+function tipBody(s){var out='',first=true;String(s).split(/\n\n+/).forEach(function(p){var m=p.match(/^【([!>]?)(.+?)】\n?([\s\S]*)$/),k=m?m[1]:'',h=m?m[2]:'',t=m?m[3]:p,L=t.split('\n').filter(function(x){return x.trim();}),bul=L.length&&L.every(function(x){return /^・/.test(x);});
+  var txt=function(){return bul?tipList2(L,k===''&&/でき|やる|確かめ|コツ|伝え/.test(h)):'<p>'+L.map(esc).join('<br>')+'</p>';};
+  if(k==='!')out+='<div class="tpw"><b>'+tipIc('warn')+esc(h)+'</b>'+txt()+'</div>';
+  else if(k==='>')out+='<div class="tph2"><i class="g">'+tipIc('pro')+'</i>'+esc(h)+'</div><div class="tps2">'+txt()+'</div>';
+  else if(m)out+='<div class="tph2"><i>'+tipIc(/でき|やる|確かめ|コツ|伝え/.test(h)?'ck':'dot')+'</i>'+esc(h)+'</div>'+(bul?txt():'<div class="tpp">'+txt()+'</div>');
+  else out+=first?'<p class="tplead">'+L.map(esc).join('<br>')+'</p>':(bul?tipList2(L,false):'<p class="tpp0">'+L.map(esc).join('<br>')+'</p>');
+  first=false;});return out;}
+function tipOpen(t){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>くらしのヒント</b></div></div><div class="arw tparw"><div class="tphero'+(t.lim?' lim':'')+'">'+tipImg(t,1)+'<div class="tppl">'+(t.lim?'<span class="o">今の時期</span>':'')+(t.theme?'<span>'+esc(t.theme)+'</span>':'')+'</div></div><article class="tpa"><h2>'+esc(t.title)+'</h2>'+tipBody(t.body)+'</article>'+
+  '<div class="tpbar">'+charaImg('tpav')+'<button type="button" class="tpgo" id="tpGo">地域のプロに相談する ›</button></div></div>');
   $('tpGo').onclick=function(){conc('「'+t.title+'」を読んでくださったんですね。お家でも、似たようなことが起きていますか？');C.tip=t.id;};}
 
 /* ===== お問い合わせ（依頼者モードの右上「？」）：下からパネルが出て、選んで進む ===== */
