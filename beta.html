@@ -815,6 +815,21 @@ body{letter-spacing:.01em}
 .prc-r{display:flex;gap:6px;align-items:center;margin-bottom:8px}.prc-r .prc-n{flex:1;min-width:0}.prc-r .prc-a{width:96px;flex:none}.prc-r span{font-size:13px;color:#66706A;flex:none}.prc-r input{margin:0}
 .prc-x{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:#EFF1F2;color:#66706A;font-size:15px;cursor:pointer}
 .erd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:4px 0 10px;padding:8px 10px;background:#F7F8F6;border-radius:8px;font-size:13px}.erd dt{color:#4A524E;margin:0}.erd dd{margin:0;text-align:right;font-weight:700}
+.pr2{position:relative;background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.pr2>.prc-x{position:absolute;right:10px;top:10px}
+.pr2-l{font-size:12px;color:#66706A;margin:0 0 4px}.pr2 input{margin:0 0 4px}.pr2 .p-n{width:calc(100% - 34px)}
+.pr2-sg{display:flex;border:1.5px solid #2F6B45;border-radius:8px;overflow:hidden;margin:8px 0}.pr2-sg button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:8px 0;color:#2F6B45;background:#fff;border:0;cursor:pointer}.pr2-sg button[aria-checked="true"]{background:#2F6B45;color:#fff}
+.pr2-am{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:8px}.pr2-am input{width:110px;text-align:right;margin:0}.pr2-am span{flex:none}
+.pr2[data-k="from"] .pre,.pr2[data-k="from"] .p-b,.pr2[data-k="from"] .end{display:none}
+.pr2[data-k="range"] .pre{display:none}.pr2[data-k="range"] .mid{}
+.pr2[data-k="upto"] .p-b,.pr2[data-k="upto"] .end{display:none}.pr2[data-k="upto"] .mid::after{content:""}
+.pr2[data-k="range"] .mid{font-size:0}.pr2[data-k="range"] .mid::before{content:"〜";font-size:14px}
+.pr2[data-k="upto"] .mid{font-size:0}.pr2[data-k="upto"] .mid::before{content:"円";font-size:14px}
+.pr2-pv{margin:8px 0 0;background:#F7F8F6;border-radius:8px;padding:8px 10px;font-size:12px;color:#66706A}.pr2-pv b{color:#2B2F2D;font-size:14px}
+.pr2-add{display:block;width:100%;font:inherit;font-size:14px;font-weight:700;color:#2F6B45;background:none;border:1.5px dashed #2F6B45;border-radius:10px;padding:10px;cursor:pointer}
+.pr2-rule{font-size:12px;line-height:1.6;color:#6B5426;background:#FFF8E8;border-radius:8px;padding:8px 10px;margin:4px 0 8px}
+.tr2{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:8px}.tr2 input{width:84px;text-align:right;margin:0}.tr2 .t-y{width:100px}.tr2 .prc-x{margin-left:auto}
+.ct-pr span small{display:block;font-size:12px;color:#66706A;margin-top:2px}.ct-pr b{white-space:nowrap;text-align:right}
+.ct-dis{margin-top:10px;background:#FFF8E8;border-radius:8px;padding:10px;font-size:12px;line-height:1.7;color:#6B5426}.ct-dis b{display:block}
 </style>
 </head>
 <body>
@@ -835,7 +850,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=117;
+var APPVER_N=118;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1444,7 +1459,7 @@ function ctPf(){var v=CH.vendor||{},k=CH.card||{},I=CH.pinfo||{},nm=String(v.nam
   var av=k.photo?'<img class="ct-av" src="'+esc(k.photo)+'" alt="">':'<span class="ct-av in">'+esc(nm.replace(/^(株式会社|有限会社|合同会社)/,'').charAt(0))+'</span>';
   var rv=+v.reviews?'<span class="bl-st">'+'★★★★★'.slice(0,Math.round(+v.star||0))+'<i>'+'★★★★★'.slice(Math.round(+v.star||0))+'</i></span> '+esc(v.star||'-')+'（口コミ'+v.reviews+'件）':'口コミはまだありません';
   var ar='';try{ar=I.areas==='ALL'?'長野県全域':/^\s*\[/.test(I.areas||'')?areaSum(JSON.parse(I.areas)):String(I.areas||'');}catch(e){ar=String(I.areas||'');}
-  var pr=(I.prices||[]).length||I.trip!==''?'<div class="ct-h5">料金の目安（税込）</div><div class="ct-pr">'+(I.prices||[]).map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+yen(r[1])+'〜</b></div>';}).join('')+(I.trip!==''&&I.trip!==undefined?'<div><span>出張費</span><b>'+(+I.trip?yen(I.trip):'無料')+'</b></div>':'')+'</div><p class="ct-nt">実際の金額は、お家の様子を見て見積もりで決まります。</p>':'';
+  var pr=(I.prices||[]).length?'<div class="ct-h5">料金の目安（税込）</div><div class="ct-pr">'+I.prices.map(function(r){return '<div><span>'+esc(r[0])+(r[4]?'<small>'+esc(r[4])+'</small>':'')+'</span><b>'+prFmt(r)+'</b></div>';}).join('')+'<div><span>出張費'+'<small>'+TRIP_RULE+'</small></span><b>'+((I.trips||[]).length?I.trips.map(function(t){return t[0]+'km以上 '+yen(t[1]);}).join('<br>'):'なし')+'</b></div></div><div class="ct-dis"><b>目安の金額について</b>お家の様子や材料によって変わります。実際の金額は、業者が見積もりでお伝えします。現地調査と見積もりは無料です。</div>':'';
   return '<div class="ct-card">'+((I.works||[]).length?'<div class="ct-wk">'+I.works.map(function(u){return '<button type="button" data-wk="'+esc(u)+'"><img src="'+esc(u)+'" alt="実績の写真"></button>';}).join('')+'</div>':'')+
     '<div class="ct-pt">'+av+'<div><b>'+esc(nm)+'</b>'+(I.city?'<small>'+esc(I.city)+'</small>':'')+'<small>'+rv+'</small></div></div>'+
     ((k.facts||[]).length?'<div class="bl-fc">'+k.facts.map(function(f){return '<span>✓ '+esc(f)+'</span>';}).join('')+'</div>':'')+
@@ -2040,7 +2055,7 @@ function proMyBlk(row){var v=PRO&&PRO.vendor||{},sv=PRO&&PRO.svc&&PRO.svc.can,li
   var chk=[!!v.intro,!!(PRO&&PRO.areas&&PRO.areas.length)].concat(sv?[!!PRO.svc.list.length]:[]).concat(lic?[PRO.lic.every(function(x){return x.optional||x.status==='approved';})]:[]);
   var dn=chk.filter(Boolean).length,n=chk.length;
   return (PRO&&dn<n?'<div class="msetup"><b>はじめの設定　'+dn+' / '+n+'</b><div class="mbar"><i style="width:'+Math.round(dn/n*100)+'%"></i></div><small>赤い印の項目を設定すると、依頼者に安心して選ばれやすくなります</small></div>':'')+
-    '<div class="sec">集客の設定</div><div class="list mset">'+[['pf','プロフィール',PRO?(v.intro?'写真・紹介文・特徴':bad('未設定')):'読み込み中…'],['va','対応エリア',esc(PRO?areaSum(PRO.areas):'読み込み中…')],['blg','お役立ち情報','記事を書く・一覧'],['prc','料金の目安','よく受ける作業の金額'],['wrk','実績の写真・従業員数','プロ情報に出ます']].concat(sv?[['vsv','対応サービス',PRO.svc.pending?'追加の審査中':PRO.svc.list.length+'件']]:[]).map(row).join('')+'</div>'+
+    '<div class="sec">集客の設定</div><div class="list mset">'+[['pf','プロフィール',PRO?(v.intro?'写真・紹介文・特徴':bad('未設定')):'読み込み中…'],['va','対応エリア',esc(PRO?areaSum(PRO.areas):'読み込み中…')],['blg','お役立ち情報','記事を書く・一覧'],['prc','料金設定','作業ごとの料金の目安・出張費'],['wrk','実績の写真・従業員数','プロ情報に出ます']].concat(sv?[['vsv','対応サービス',PRO.svc.pending?'追加の審査中':PRO.svc.list.length+'件']]:[]).map(row).join('')+'</div>'+
     (lic?'<div class="sec">アカウントの設定</div><div class="list mset">'+[['lic','<i class="exm">!</i> 資格の書類',licSum(PRO.lic)||'任意の書類のみ']].map(row).join('')+'</div>':'');}
 /* プロフィールの設定（案③）：写真・紹介文・特徴。緑の印はまち頼が自動で付ける */
 function profPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>プロフィール</b><span>依頼者に見える内容です</span></div></div><div class="arw"><div class="empty">読み込み中…</div></div>');
@@ -2237,16 +2252,37 @@ function propForm(){var rows=1,slots=1,dur=30;
   $('gsAdd').onclick=function(){if(rows>=3)return;$('gsList').insertAdjacentHTML('beforeend',row(rows));rows++;if(rows>=3)this.hidden=true;};
   $('slAdd').onclick=function(){if(slots>=3)return;$('slList').insertAdjacentHTML('beforeend',slot(slots));slots++;if(slots>=3)this.hidden=true;};}
 /* ===== 業者の追加情報（12/7）：料金の目安・実績の写真・従業員数。プロ情報のタブに出す。料金の目安は見積もりの内訳にも入る ===== */
-function prcRow(r){return '<div class="prc-r"><input class="prc-n" maxlength="30" placeholder="例：サッシの調整（1か所）" value="'+esc(r?r[0]:'')+'"><input class="prc-a" type="number" inputmode="numeric" placeholder="金額" value="'+(r?r[1]:'')+'"><span>円〜</span><button type="button" class="prc-x" aria-label="この行を消す">×</button></div>';}
-function prcPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>料金の目安</b><span>任意</span></div></div><div class="arw" id="prB"><div class="load">読み込み中…</div></div>');
-  api('proProfile').then(function(P){var B=$('prB');if(!B)return;var pr=P.prices||{},rows=pr.rows||[];
-    B.innerHTML='<p class="qanote">よく受ける作業の、だいたいの金額（税込）を5つまで入れられます。依頼者が見る「プロ情報」に出ます。見積もりを作るときも、ここの内容が内訳に最初から入ります。</p><form class="pf pf2" id="prF" novalidate><div class="lab">作業と金額</div><div id="prL">'+(rows.length?rows:[null]).map(prcRow).join('')+'</div><button type="button" class="undo" id="prAdd">＋ 行を足す</button>'+
-      '<label style="margin-top:14px">出張費（税込）<input id="prT" type="number" inputmode="numeric" placeholder="例：2000（無料なら0）" value="'+(pr.trip===''||pr.trip===undefined?'':pr.trip)+'"></label><p class="warn" id="prE" hidden></p><button class="big" type="submit">保存する</button></form>';
-    var bind=function(){each('.prc-x',B,function(x){x.onclick=function(){x.parentNode.remove();$('prAdd').hidden=false;};});};bind();
-    $('prAdd').onclick=function(){if($('prL').children.length>=5)return;$('prL').insertAdjacentHTML('beforeend',prcRow(null));bind();if($('prL').children.length>=5)this.hidden=true;};
-    $('prF').onsubmit=function(e){e.preventDefault();var rs=[].map.call($('prL').children,function(r){return [r.querySelector('.prc-n').value.trim(),+r.querySelector('.prc-a').value];}).filter(function(r){return r[0]||r[1];});
-      if(rs.some(function(r){return !r[0]||!(r[1]>0);})){$('prE').textContent='作業の名前と金額を、両方入れてください';$('prE').hidden=false;return;}
-      api('proExtraSave',{prices:{rows:rs,trip:$('prT').value===''?'':+$('prT').value}}).then(function(){toast('保存しました');closePane();}).catch(fail);};}).catch(fail);}
+/* ===== 料金設定（12/7）：作業ごとに「〇円〜／〇〜〇円／〜〇円」とひとこと、30km以上の出張費。30km未満の出張費は料金に含める決まり ===== */
+var TRIP_RULE='30km未満の出張費は、料金に含めます（まち頼の決まり）。';
+function prFmt(r){return r[1]==='range'?yen(r[2]).replace('円','')+'〜'+yen(r[3]):r[1]==='upto'?'〜'+yen(r[2]):yen(r[2])+'〜';}
+function prcRow2(r){r=r||['', 'from',0,0,''];var k=r[1]||'from';
+  return '<div class="pr2"><button type="button" class="prc-x" aria-label="この作業を消す">×</button><p class="pr2-l">作業</p><input class="p-n" maxlength="30" placeholder="例：サッシの調整（1か所）" value="'+esc(r[0])+'">'+
+    '<div class="pr2-sg" role="radiogroup" aria-label="金額の形">'+[['from','〇円〜'],['range','〇〜〇円'],['upto','〜〇円']].map(function(x){return '<button type="button" role="radio" data-k="'+x[0]+'" aria-checked="'+(k===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>'+
+    '<div class="pr2-am"><span class="pre">〜</span><input class="p-a" type="number" inputmode="numeric" placeholder="金額" value="'+(r[2]||'')+'"><span class="mid">円 〜</span><input class="p-b" type="number" inputmode="numeric" placeholder="金額" value="'+(r[3]||'')+'"><span class="end">円</span></div>'+
+    '<p class="pr2-l">ひとこと（任意）</p><input class="p-t" maxlength="40" placeholder="例：部品の交換が要るときは別" value="'+esc(r[4]||'')+'">'+
+    '<p class="pr2-pv">依頼者にはこう見えます：<b></b></p></div>';}
+function prcRead(el){var k=(el.querySelector('[data-k][aria-checked="true"]')||{}).dataset;return [el.querySelector('.p-n').value.trim(),k?k.k:'from',+el.querySelector('.p-a').value,+el.querySelector('.p-b').value,el.querySelector('.p-t').value.trim()];}
+function prcPaint(el){var r=prcRead(el);el.dataset.k=r[1];el.querySelector('.pr2-pv b').textContent=r[2]>0&&(r[1]!=='range'||r[3]>0)?prFmt(r):'（金額を入れると表示されます）';}
+function tripRow(t){return '<div class="tr2"><input class="t-k" type="number" inputmode="numeric" min="30" value="'+(t?t[0]:'')+'" placeholder="30"><span>km以上</span><input class="t-y" type="number" inputmode="numeric" value="'+(t?t[1]:'')+'" placeholder="2000"><span>円</span><button type="button" class="prc-x" aria-label="この段を消す">×</button></div>';}
+function prcPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>料金設定</b><span>任意</span></div></div><div class="arw" id="prB"><div class="load">読み込み中…</div></div>');
+  api('proProfile').then(function(P){var B=$('prB');if(!B)return;var pr=P.prices||{},rows=pr.rows||[],trips=pr.trips||[];
+    B.innerHTML='<p class="qanote">よく受ける作業の、だいたいの金額（税込）を5つまで入れられます。依頼者が見る「プロ情報」に出ます。見積もりを作るときも、ここの作業が内訳に最初から入ります。</p><form class="pf pf2" id="prF" novalidate>'+
+      '<div class="lab">作業と金額（税込）</div><div id="prL">'+(rows.length?rows:[null]).map(prcRow2).join('')+'</div><button type="button" class="pr2-add" id="prAdd">＋ 作業を足す</button>'+
+      '<div class="lab" style="margin-top:18px">出張費（30km以上のとき）</div><p class="pr2-rule">'+TRIP_RULE+'遠くまで行くときだけ、距離ごとの出張費を入れられます。入れなければ「出張費なし」と表示されます。</p><div id="trL">'+trips.map(tripRow).join('')+'</div><button type="button" class="pr2-add" id="trAdd">＋ 距離の段を足す</button>'+
+      '<p class="warn" id="prE" hidden></p><button class="big" type="submit">保存する</button></form>';
+    var bind=function(){each('.pr2',B,function(el){each('[data-k]',el,function(b){b.onclick=function(){each('[data-k]',el,function(x){x.setAttribute('aria-checked',x===b);});prcPaint(el);};});each('input',el,function(i){i.oninput=function(){prcPaint(el);};});prcPaint(el);});
+      each('.prc-x',B,function(x){x.onclick=function(){x.parentNode.remove();cnt();};});};
+    var cnt=function(){var n=$('prL').children.length;$('prAdd').hidden=n>=5;$('prAdd').textContent='＋ 作業を足す（あと'+(5-n)+'つ）';$('trAdd').hidden=$('trL').children.length>=4;};
+    bind();cnt();
+    $('prAdd').onclick=function(){$('prL').insertAdjacentHTML('beforeend',prcRow2(null));bind();cnt();};
+    $('trAdd').onclick=function(){$('trL').insertAdjacentHTML('beforeend',tripRow(null));bind();cnt();};
+    $('prF').onsubmit=function(e){e.preventDefault();var E=$('prE');E.hidden=true;
+      var rs=[].map.call($('prL').children,prcRead).filter(function(r){return r[0]||r[2]||r[3];});
+      var bad=rs.filter(function(r){return !r[0]||!(r[2]>0)||(r[1]==='range'&&!(r[3]>r[2]));})[0];
+      if(bad){E.textContent=!bad[0]?'作業の名前を入れてください':bad[1]==='range'?'「〇〜〇円」は、右の金額を左より大きくしてください':'金額を入れてください';E.hidden=false;return;}
+      var ts=[].map.call($('trL').children,function(t){return [+t.querySelector('.t-k').value,+t.querySelector('.t-y').value];}).filter(function(t){return t[0]||t[1];});
+      if(ts.some(function(t){return !(t[0]>=30)||!(t[1]>0);})){E.textContent='出張費は、30km以上の距離と金額を入れてください';E.hidden=false;return;}
+      api('proExtraSave',{prices:{rows:rs,trips:ts}}).then(function(){toast('保存しました');closePane();}).catch(fail);};}).catch(fail);}
 function wrkPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>実績の写真・従業員数</b><span>任意</span></div></div><div class="arw" id="wkB"><div class="load">読み込み中…</div></div>');
   api('proProfile').then(function(P){var B=$('wkB');if(!B)return;var im=(P.works||[]).slice(),nw=[];
     B.innerHTML='<p class="qanote">これまでの工事の写真を6枚まで出せます。依頼者が見る「プロ情報」のいちばん上に並びます。お客さまの顔や表札、住所が分かるものは写さないでください。</p><form class="pf pf2" id="wkF" novalidate><div class="lab">実績の写真（6枚まで）</div><input type="file" accept="image/*" id="wkP" multiple><div class="rf-ph" id="wkL"></div>'+
@@ -2266,7 +2302,7 @@ function estRowsHTML(rows){return (rows||[]).length?'<dl class="erd">'+rows.map(
 function estForm(noSurvey){pPop(PC2.bid.id,3);var t=new Date();t.setDate(t.getDate()+7);var d=ymd(t),edited=false,c=PC2.c,EO=!!c.estOnly&&c.estOnly!=='svy'; // 見積もりだけの依頼は、日付と支払いを聞かない（11/23）
   formPane('見積もりを作る',
     '<p class="pc-n" style="margin-top:0">'+(EO?'見積もりだけの依頼なので、日付と支払いは入れなくても送れます。':'ここに入れた金額と日付を、まち頼が請求や期限の管理に使います。')+'</p>'+
-    '<div class="lab">内訳（税込） <em class="op">任意・入れると合計に足されます</em></div><div id="erL"></div><button type="button" class="undo" id="erAdd">＋ 行を足す</button>'+
+    '<div class="lab">内訳（税込） <em class="op">任意・入れると合計に足されます</em></div><p class="pr2-rule" style="margin-top:0">料金設定の作業が入っています。金額をお家に合わせて直してください。'+TRIP_RULE+'</p><div id="erL"></div><button type="button" class="undo" id="erAdd">＋ 行を足す</button>'+
     '<label style="margin-top:12px">合計金額（税込） <em class="rq">必須</em><input type="number" id="e1" inputmode="numeric" placeholder="例：38500"></label>'+
     '<label>作業内容 <em class="rq">必須</em><textarea id="e2" rows="3" placeholder="例：水栓本体の交換と取り付け工事一式。古い水栓の処分を含みます"></textarea></label>'+
     (EO?'<label>工期の目安 <em class="op">任意</em><input id="e7" maxlength="30" placeholder="例：1日、2〜3日"></label>':
@@ -2282,7 +2318,7 @@ function estForm(noSurvey){pPop(PC2.bid.id,3);var t=new Date();t.setDate(t.getDa
       else proCard('est',{amt:a,memo:w,rows:rws,start:mdW($('e3').value),end:mdW($('e4').value),startYmd:$('e3').value,endYmd:$('e4').value,pay:$('e5').value+'・'+$('e6').value,noSurvey:!!noSurvey});});
   if(!EO){$('e3').onchange=function(){if(!edited||$('e4').value<$('e3').value)$('e4').value=$('e3').value;};$('e4').onchange=function(){edited=true;};}
   $('erAdd').onclick=function(){if($('erL').children.length>=10)return;$('erL').insertAdjacentHTML('beforeend',estRow(null));estRowsBind();};
-  api('proProfile').then(function(P){var L=$('erL');if(!L||L.children.length)return;var pr=P.prices||{},rs=(pr.rows||[]).map(function(r){return [r[0],r[1]];});if(pr.trip!==''&&pr.trip!==undefined&&+pr.trip>0)rs.push(['出張費',+pr.trip]);
+  api('proProfile').then(function(P){var L=$('erL');if(!L||L.children.length)return;var pr=P.prices||{},rs=(pr.rows||[]).map(function(r){return [r[0],r[2]];});
     if(rs.length){L.innerHTML=rs.map(estRow).join('');estRowsBind();toast('料金の目安を内訳に入れました。合わない行は消してください');}}).catch(function(){});}
 
 /* ファイルを選ぶ欄：ブラウザ標準の「Choose File」などを出さず、日本語のボタンにそろえる（11/23） */
