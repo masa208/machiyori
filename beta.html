@@ -866,7 +866,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=134;
+var APPVER_N=135;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1015,7 +1015,7 @@ function finishLine(){
 function boot(){
   var q=new URLSearchParams(location.search);
   var dm=q.get('demo')||(((q.get('liff.state')||'').match(/demo(?:%3D|=)(pro[1-5]?|user)/)||[])[1]); // 説明用のデモ（12/5）：?demo=pro で業者、?demo=user で依頼者としてログインなしで入る（テスト版だけ）
-  if(q.get('diag')==='line')setTimeout(function(){api('adminLineTest').then(function(j){infoPop('運営LINEの確認','トークン：'+j.token+'<br>送り先ID：'+j.id+'<br>前回の結果：'+esc(j.before)+'<br>今回の結果：'+esc(j.now)+'<br>'+(j.sent?'テスト通知を送りました。LINEを見てください。':'送れませんでした。この画面を見せてください。'),'#2E3431','確認','🔔');}).catch(function(e){toast(e.message);});},4000); // 運営LINEの確認（12/12・テスト版）：?demo=user&diag=line
+  if(q.get('diag')==='line')setTimeout(function(){api('adminLineTest').then(function(j){infoPop('運営LINEの確認','送り元の公式アカウント：'+esc(j.bot||'')+'<br>送り先：'+esc(j.friend||'')+'<br>トークン：'+j.token+'<br>送り先ID：'+j.id+'<br>前回の結果：'+esc(j.before)+'<br>今回の結果：'+esc(j.now)+'<br>'+(j.sent?'テスト通知を送りました。LINEを見てください。':'送れませんでした。この画面を見せてください。'),'#2E3431','確認','🔔');}).catch(function(e){toast(e.message);});},4000); // 運営LINEの確認（12/12・テスト版）：?demo=user&diag=line
   var dp=/^pro[1-5]?$/.test(dm||'');if(dp||dm==='user'){try{history.replaceState(null,'',location.pathname);localStorage.setItem('machiyori_mode2',dp?'pro':'user');}catch(e){}MODE=dp?'pro':'user';ph.dataset.mode=MODE;
     api('demoLogin',{as:dm}).then(function(j){saveLogin(j);setTimeout(function(){toast(dm==='pro'?'デモ工務店（業者）として見ています':dp?'テスト業者'+dm.slice(3)+'として見ています':'デモ（依頼者）として見ています');},600);}).catch(function(x){toast(x.message);lg.hidden=false;});return;}
   var hv=q.get('hinv')||(((q.get('liff.state')||'').match(/hinv(?:%3D|=)([\w-]+)/)||[])[1]);
