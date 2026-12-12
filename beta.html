@@ -861,7 +861,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=127;
+var APPVER_N=128;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -2063,7 +2063,7 @@ function licNudge(j){if(!j||!j.lic)return;var n=j.lic.filter(function(x){return 
 function svcPane(){var st=PRO.svc,base=(st.pending||st.list).slice(),urls=[];var allSv=[].concat.apply([],SVC.map(svItems));base=base.filter(function(x){return allSv.indexOf(x)>=0;});SU={i:4,d:{svc:base,allc:(st.allc||[]).slice()},noStore:true};
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>対応サービス</b><span>今の大カテゴリの中の作業は、すぐ変えられます</span></div></div><div class="arw su">'+(st.pending?'<div class="pmg"><b>大カテゴリの追加を審査中です</b><small>審査が終わるまでは、前の内容で依頼が届きます。もう一度変えると、申請を出し直します。</small></div>':'')+
     '<p class="note2" style="margin-top:0">できる作業を選んでください。今の大カテゴリの中の作業は、すぐ変わります。新しい大カテゴリを足すときは、対応業務が確認できるページのURLを付けて審査になります。</p>'+svPickHtml()+'<form class="pf pf2" id="svUrl" onsubmit="return false"></form><button type="button" class="big" id="svReq">保存する</button></div>',function(){SV_HOOK=null;closePane();});
-  var fresh=function(){return svCatsOf(SU.d.svc).filter(function(c){return (st.cats||[]).indexOf(c)<0;});};
+  var fresh=function(){if(st.demo)return [];return svCatsOf(SU.d.svc).filter(function(c){return (st.cats||[]).indexOf(c)<0;});}; // テスト用の業者はURLなしですぐ保存（12/12）
   SV_HOOK=function(){if($('svUrl').querySelector('.uurl'))urls=urlRead($('svUrl'));var f=fresh();$('svUrl').innerHTML=urlBlock(f.length>0,urls);$('svReq').textContent=f.length?'追加を申請する（審査あり）':'保存する';};SV_HOOK();
   svBindGrid();
   $('svReq').onclick=function(){var bt=this;if(!SU.d.svc.length)return toast('作業を1つ以上選んでください');urls=urlRead($('svUrl'));var f=fresh(),ue=f.length?urlErr(urls):'';if(ue)return toast(ue);bt.disabled=true;
