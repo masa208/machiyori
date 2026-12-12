@@ -871,7 +871,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=140;
+var APPVER_N=141;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1073,15 +1073,17 @@ function doneSheet(){
   $('dnOk').onclick=function(){closeSheet();if(bizWanted())setTimeout(vendorSignup,300);};
 }
 function welcome(){
-  openSheet('<button type="button" class="shbk" id="shBk" aria-label="1つ前にもどる">‹</button><h3>はじめまして</h3><p class="sp s2">最初に2つだけ教えてください。あとからマイページで変えられます。</p><form class="fm" id="wcF">'+
+  openSheet('<button type="button" class="shbk" id="shBk" aria-label="1つ前にもどる">‹</button><h3>はじめまして</h3><p class="sp s2">最初に3つだけ教えてください。あとからマイページで変えられます。</p><form class="fm" id="wcF">'+
+    '<label for="wcL">苗字</label><input id="wcL" value="'+esc(ME.lastName||'')+'" maxlength="10" autocomplete="family-name" placeholder="例：滝澤">'+
+    '<p class="sp s2" style="font-size:13px;margin-top:-4px">ご依頼のとき、専門家へのお知らせに「〇〇さんから」と出ます</p>'+
     '<label for="wcN">呼ばれたい名前</label><input id="wcN" value="'+esc((ME.callName||ME.name||'').slice(0,8))+'" maxlength="8" placeholder="例：まさ">'+
     '<p class="sp s2" style="font-size:13px;margin-top:-4px">8文字まで。アプリの中で、この名前で呼びかけます</p>'+
     '<label for="wcA">お住まいの市町村</label><select id="wcA"><option value="">選んでください</option>'+NAGANO.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(a){return '<option'+(a===ME.area?' selected':'')+'>'+a+'</option>';}).join('')+'</optgroup>';}).join('')+'</select><p class="err" id="wcE" hidden></p>'+
     '<button class="big" type="submit">始める</button></form>','tall');
   $('shBk').onclick=notifSheet;
   $('wcF').onsubmit=function(e){e.preventDefault();var n=$('wcN').value.trim(),er=$('wcE'),bad=function(t,el){er.textContent=t;er.hidden=false;el.focus();};er.hidden=true;
-    if(!n)return bad('呼ばれたい名前を入れてください',$('wcN'));if(n.length>8)return bad('呼ばれたい名前は8文字までです',$('wcN'));if(/\d{4,}|@|https?:|www\./i.test(n.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);})))return bad('電話番号やURLは使えません',$('wcN'));if(!$('wcA').value)return bad('お住まいの市町村を選んでください',$('wcA'));
-    var first=!ME.callName||!ME.area;api('saveProfile',{callName:n,area:$('wcA').value,chara:'sis'}).then(function(j){ME=j.user;saveBoot();closeSheet();refresh();if(first)setTimeout(doneSheet,300);}).catch(fail);};
+    if(!n)return bad('呼ばれたい名前を入れてください',$('wcN'));if(n.length>8)return bad('呼ばれたい名前は8文字までです',$('wcN'));if(/\d{4,}|@|https?:|www\./i.test(n.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);})))return bad('電話番号やURLは使えません',$('wcN'));if(!$('wcA').value)return bad('お住まいの市町村を選んでください',$('wcA'));var lv=lnVal('wcL');if(!lv.ok)return bad(lv.msg,lv.el);
+    var first=!ME.callName||!ME.area;api('saveProfile',{callName:n,area:$('wcA').value,chara:'sis',lastName:lv.v}).then(function(j){ME=j.user;saveBoot();closeSheet();refresh();if(first)setTimeout(doneSheet,300);}).catch(fail);};
 }
 var AREAS=['松本市','塩尻市','安曇野市','大町市','東筑摩郡山形村','東筑摩郡朝日村','東筑摩郡筑北村','東筑摩郡麻績村','東筑摩郡生坂村','北安曇郡池田町','北安曇郡松川村','北安曇郡白馬村','木曽郡','そのほか'];
 function areaSel(id,cur){return '<select id="'+id+'">'+AREAS.map(function(a){return '<option'+(a===cur?' selected':'')+'>'+a+'</option>';}).join('')+'</select>';}
@@ -1260,15 +1262,15 @@ function reqForm(c,item){var ph=[];
     '<label>場所（市町村） <em class="rq">必須</em>'+areaSel('rfA',(ME&&ME.area)||'松本市')+'</label>'+
     '<label>希望の時期 <em class="rq">必須</em><select id="rfW">'+RF_WHEN.map(function(w,i){return '<option'+(i===2?' selected':'')+'>'+w+'</option>';}).join('')+'</select></label>'+
     '<p class="qawarn">電話番号・メール・URL、番地まで入った住所は書けません（業者とのやり取りはアプリのチャットで行います）。</p>'+
-    '<p class="warn" id="rfE" hidden></p><button class="big" type="submit">この内容で依頼する</button></form></div>');
+    lnHTML('rfLn')+'<p class="warn" id="rfE" hidden></p><button class="big" type="submit">この内容で依頼する</button></form></div>');
   var draw=function(){$('rfPL').innerHTML=ph.map(function(u,i){return '<span><img src="'+u+'" alt="写真'+(i+1)+'"><button type="button" data-x="'+i+'" aria-label="写真'+(i+1)+'を外す">×</button></span>';}).join('');each('[data-x]',$('rfPL'),function(b){b.onclick=function(){ph.splice(+b.dataset.x,1);draw();};});};
   $('rfP').onchange=function(e){var fs=[].slice.call(e.target.files),rem=5-ph.length;e.target.value='';if(fs.length>rem)toast('写真は5枚までです');fs.slice(0,rem).reduce(function(p,f){return p.then(function(){return shrink(f).then(function(u){ph.push(u);draw();});});},Promise.resolve());};
   $('rf').onsubmit=function(e){e.preventDefault();var t=$('rf0').value.trim(),d=$('rf1').value.trim(),E=$('rfE');E.hidden=true;
-    if(!t||!d){E.textContent='タイトルと依頼内容を入れてください';E.hidden=false;return;}
+    if(!t||!d){E.textContent='タイトルと依頼内容を入れてください';E.hidden=false;return;}var lv=lnVal('rfLn');if(!lv.ok){E.textContent=lv.msg;E.hidden=false;return;}
     if(/\d[\d\-‐ー－ ]{8,}\d|@|＠|https?:|www\./i.test((t+d).replace(/[０-９]/g,function(x){return String.fromCharCode(x.charCodeAt(0)-65248);}))){E.textContent='電話番号・メール・URLは書けません';E.hidden=false;return;}
     var bt=e.target.querySelector('.big');bt.disabled=true;bt.textContent='送っています…';var urls=[];
     ph.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
-      .then(function(){return api('postCase',{sheet:{what:t,detail:d,bunya:c,cats:[c],item:item||'',place:$('rfA').value,when:$('rfW').value},photos:urls});})
+      .then(function(){return api('postCase',{sheet:{what:t,detail:d,bunya:c,cats:[c],item:item||'',place:$('rfA').value,when:$('rfW').value},photos:urls,lastName:lv.v});})
       .then(function(j){closePane();toast('ご依頼を受け付けました');refresh();setTimeout(function(){openCase(j.caseId);},600);})
       .catch(function(x){E.textContent=x.message;E.hidden=false;bt.disabled=false;bt.textContent='この内容で依頼する';});};}
 function renderHome(){
@@ -1374,10 +1376,13 @@ function scopeHTML(s){var sc=s.scope||'通常',L=['お住まいの地域で、�
   if(sc==='エリア外')L.push('対応エリアの外でも相談を受けている専門家');
   if(sc==='預かり')L=['いまは受けられる専門家がいないため、ご依頼をお預かりします（7営業日）。見つかったらお届けしてお知らせします'];
   return '<div class="pcsc"><span>ご依頼を届ける相手</span>'+L.map(function(x){return '<b>'+esc(x)+'</b>';}).join('')+'<small>専門家のお名前は、立候補があるまで表示されません。</small></div>';}
+/* 苗字（12/12・必須）：まだ入れていない人には、依頼のときに一度だけ聞く。業者への通知に「〇〇さんから依頼が届きました」と出す */
+function lnHTML(id){return ME&&ME.lastName?'':'<label for="'+id+'">苗字 <em class="rq">必須</em></label><input id="'+id+'" maxlength="10" autocomplete="family-name" placeholder="例：滝澤"><p class="sp s2" style="font-size:13px;margin-top:-4px">専門家へのお知らせに「〇〇さんから依頼が届きました」と出ます。名前やご住所の詳細は出ません。</p>';}
+function lnVal(id){var e=$(id);if(!e)return {ok:true,v:''};var v=e.value.replace(/[\s　]/g,'');if(!v)return {ok:false,msg:'苗字を入れてください',el:e};if(/\d|@|https?:/i.test(v))return {ok:false,msg:'苗字に数字や記号は使えません',el:e};return {ok:true,v:v};}
 function postConfirm(s){
   var photos=(s.photos||[]).slice(0,3);
-  openSheet('<h3>ご依頼内容の確認</h3><p class="sp s2">この内容で、対応できる地元の専門家にご依頼をお届けします。お名前とご住所の詳細は、現地調査の日程が決まるまで専門家には開示されません。</p><form class="fm" id="pcF">'+
-    sNorm(s)+
+  openSheet('<h3>ご依頼内容の確認</h3><p class="sp s2">この内容で、対応できる地元の専門家にご依頼をお届けします。苗字のほかのお名前とご住所の詳細は、現地調査の日程が決まるまで専門家には開示されません。</p><form class="fm" id="pcF">'+
+    lnHTML('pcLn')+sNorm(s)+
     SK.map(function(k){if(k[0]==='building')return '<label for="pc_building">建物の種類</label><select id="pc_building"><option value="">わからない・選ばない</option>'+BTYPES.map(function(x){return '<option'+(s.building===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select>';return '<label for="pc_'+k[0]+'">'+k[1]+'</label>'+(k[0]==='detail'?'<textarea id="pc_'+k[0]+'" rows="3">'+esc(s[k[0]]||'')+'</textarea>':'<input id="pc_'+k[0]+'" value="'+esc(s[k[0]]||'')+'">');}).join('')+
     '<div class="pcopt"><span>オプション（ご希望の場合のみ）</span><label><input type="checkbox" id="pc_est"'+(s.estOnly&&s.estOnly!=='svy'?' checked':'')+'><b>見積もりのみ希望</b></label><label><input type="checkbox" id="pc_svy"'+(s.estOnly==='svy'?' checked':'')+'><b>現地調査のみ希望</b></label></div>'+
     scopeHTML(s)+'<label>現状の写真を送れます（3枚まで）</label><div class="phs" id="pcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="pcIn" hidden></label></div>'+
@@ -1385,10 +1390,10 @@ function postConfirm(s){
   var pcDraw=function(){var w=$('pcPh');each('.hpw',w,function(x){x.remove();});photos.forEach(function(u,i){var sp=document.createElement('span');sp.className='hpw';sp.innerHTML='<img src="'+u+'" alt="添付する写真"><button type="button" class="hpx" aria-label="この写真を消す">×</button>';sp.querySelector('.hpx').onclick=function(){photos.splice(i,1);pcDraw();};w.insertBefore(sp,w.lastChild);});w.lastChild.hidden=photos.length>=3;};pcDraw(); /* ×で消せる（12/12） */
   $('pc_est').onchange=function(){if(this.checked)$('pc_svy').checked=false;};$('pc_svy').onchange=function(){if(this.checked)$('pc_est').checked=false;};
   $('pcIn').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f||photos.length>=3)return;shrink(f).then(function(u){photos.push(u);pcDraw();});};
-  $('pcF').onsubmit=function(e){e.preventDefault();var b=$('pcB');b.disabled=true;b.textContent='送っています…';
+  $('pcF').onsubmit=function(e){e.preventDefault();var lv=lnVal('pcLn');if(!lv.ok){toast(lv.msg);lv.el.focus();return;}var b=$('pcB');b.disabled=true;b.textContent='送っています…';
     var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.scope=s.scope||'';data.addItems=s.addItems||[];
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
-      .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||''});})
+      .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v});})
       .then(function(j){concKeep('');hKeep(null);closeSheet();cSay(j.hold?'ご依頼をお預かりしました。'+j.due+'までに対応できる専門家が見つかったら、ご依頼をお届けしてお知らせします。':'ご依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast(j.hold?'ご依頼をお預かりしました':'ご依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
       .catch(function(x){$('pcE').textContent=x.message;$('pcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};
 }
