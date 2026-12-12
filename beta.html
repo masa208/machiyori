@@ -729,7 +729,7 @@ body{letter-spacing:.01em}
 .fv-win #catF{margin-top:14px}.fv-win .uh-q{border:1.5px solid #C9CFCB;border-radius:14px;background:#F7F8F6;font-size:14.5px;padding:12px 14px;margin:0}.fv-win .uh-q:focus{border-color:#E8613C;background:#fff}
 .fv-win #catR{margin-top:6px}
 .uh-body{position:relative;z-index:1}.uh .uh-body>.uh-box:first-child{margin-top:30px}
-.uh-g3{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}.uh-g3 .uh-t{font-size:13px;padding:12px 6px;min-height:76px;word-break:keep-all;overflow-wrap:anywhere}
+.uh-g3{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}.cch,.uh-t{word-break:keep-all;overflow-wrap:anywhere}.uh-g3 .uh-t{font-size:13px;padding:12px 6px;min-height:76px;word-break:keep-all;overflow-wrap:anywhere}
 .uh-all9{background:#fff!important;border:1.5px dashed #E8613C!important;color:#E8613C!important;font-weight:700}
 .cf-q{display:flex;align-items:center;gap:9px;margin-top:12px;border:1.5px solid #C9CFCB;border-radius:14px;background:#F7F8F6;padding:0 14px}.cf-q:focus-within{border-color:#E8613C;background:#fff}
 .cf-q svg{width:18px;height:18px;fill:none;stroke:#2B2F2D;stroke-width:2.4;flex:none}.cf-q input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:13px;padding:12px 0;color:#2B2F2D}
@@ -773,7 +773,7 @@ body{letter-spacing:.01em}
 .uh-body .qac-tg{background:#fff;border:1px solid #DCE1DD;color:#2B2F2D;border-radius:8px}
 .uh-body .uh-box.qac.open .qac-b .qac-a{display:block}
 .uh-body .qac>.qac-go{display:block;width:100%;margin-top:14px;border-radius:10px;padding:14px;font-size:15px;text-align:center;color:#fff;background:#E8613C;border:0}
-.cc-ag{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px 4px}.cc-ag .cch{display:flex;flex-direction:column;align-items:center;background:none!important;border:0!important;padding:0!important;font-size:12px;font-weight:700;line-height:1.35;color:#2B2F2D;text-align:center;min-height:0;letter-spacing:-.02em}
+.cc-ag{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px 6px}.cc-ag .cch{display:flex;flex-direction:column;align-items:center;background:none!important;border:0!important;padding:0!important;font-size:12px;font-weight:700;line-height:1.35;color:#2B2F2D;text-align:center;min-height:0;letter-spacing:-.02em}
 .cc-ag .uh-ic{width:56px;height:56px;margin:0 auto 6px;border:1px solid #E3E7EA;border-radius:50%;overflow:hidden;background:#fff}.cc-ag .cch small{font-size:10px;color:#66706A}.cc-ag .cch.off{opacity:.55}
 
 /* 立候補したプロの一覧（12/7） */
@@ -851,7 +851,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=123;
+var APPVER_N=124;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1654,7 +1654,8 @@ function catPop(){var av=catAvail(),day=Math.floor(Date.now()/864e5),rnd=functio
   if(popReal()){var by=HOME.pop.by,f=function(x,y){return (by[y]||0)-(by[x]||0);};a=a.sort(f);rest=rest.sort(f);} // 依頼が20件以上たまったら、直近30日の依頼の数の順（11/24）
   return a.concat(rest).slice(0,8);}
 function popReal(){return !!(HOME&&HOME.pop&&HOME.pop.n>=20);}
-var CAT_IC={"建築・リフォーム": 3, "設計・測量・住宅調査": 29, "屋根・外壁・防水": 4, "塗装・左官・タイル": 5, "内装・家具・補修": 5, "建具・窓・ガラス": 6, "水漏れ・つまりの修理": 1, "水まわり設備の交換・取り付け": 1, "電気工事": 2, "アンテナ・通信・防犯": 23, "空調・換気・給湯": 2, "家電の修理": 22, "IT・オンラインサービス": 23, "鍵・防犯・調査": 7, "庭の手入れ": 9, "外構・エクステリア": 10, "解体・撤去": 8, "ハウスクリーニング": 12, "害虫・害獣駆除": 14, "片付け・回収・供養": 13, "引越し・運搬・保管": 15, "家事代行・便利屋": 18, "お墓の手入れ": 35, "写真・動画撮影": 25, "自動車": 24, "その他": 35, "不動産・管理": 31, "オフィス向けサービス": 34}; // 12/12：大カテゴリ→アイコン番号（新しい大カテゴリの絵ができるまで、近い旧アイコンを使う）
+var CAT_IC={"建築・リフォーム": 3, "設計・測量・住宅調査": 29, "屋根・外壁・防水": 4, "塗装・左官・タイル": 37, "内装・家具・補修": 5, "建具・窓・ガラス": 6, "水漏れ・つまりの修理": 1, "水まわり設備の交換・取り付け": 38, "電気工事": 36, "アンテナ・通信・防犯": 39, "空調・換気・給湯": 2, "家電の修理": 22, "IT・オンラインサービス": 23, "鍵・防犯・調査": 7, "庭の手入れ": 9, "外構・エクステリア": 10, "解体・撤去": 8, "ハウスクリーニング": 12, "害虫・害獣駆除": 14, "片付け・回収・供養": 13, "引越し・運搬・保管": 15, "家事代行・便利屋": 18, "お墓の手入れ": 40, "写真・動画撮影": 25, "自動車": 24, "その他": 35, "不動産・管理": 31, "オフィス向けサービス": 41}; // 12/12：大カテゴリ→アイコン番号（36〜41は12/12に足した絵）
+function catNm(c){return esc(c).replace(/・/g,'・<wbr>');} // 大カテゴリ名は「・」の後でだけ折り返す（12/12）
 function catIc(c){var i=CAT_IC[c];return i?'<img src="icons/c'+('0'+i).slice(-2)+'.webp" alt="" loading="lazy">':esc(c.charAt(0));}
 function catQHTML(){return '<form id="catF" onsubmit="return false"><input class="uh-q" id="catQ" type="search" enterkeyhint="send" placeholder="キーワード検索　例：エアコン、雨漏り" aria-label="キーワード検索"></form><div id="catR"></div>';}
 function catFind(noQ){var av=catAvail();return (noQ?'':catQHTML())+
