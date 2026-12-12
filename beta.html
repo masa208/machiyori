@@ -849,6 +849,7 @@ body{letter-spacing:.01em}
 
 /* 12/12：入力欄の文字は16px以上（iPhoneは16pxより小さい入力欄を押すと画面を拡大し、戻らないため） */
 input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{font-size:max(16px,1em)!important}
+.uh-nm{display:block;word-break:keep-all;overflow-wrap:anywhere} /* 12/12：カテゴリ名は「・」の後ろで改行し、言葉の途中で切らない */
 </style>
 </head>
 <body>
@@ -869,7 +870,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=138;
+var APPVER_N=139;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1235,7 +1236,7 @@ function blCard(v){var s=VST[v.state]||['',''],vn=v.vendor||{name:'業者'},vc=v
   return '<button type="button" class="bl-c'+(s[1]==='off'?' off':'')+'" data-bb="'+v.id+'"><span class="bl-bd '+s[1]+'">'+s[0]+'</span>'+(v.unread?'<b class="bl-un" aria-label="未読'+v.unread+'件">'+v.unread+'</b>':'')+
     '<span class="bl-top">'+av+'<span class="bl-nm"><b>'+esc(nm)+'</b><span class="bl-rv">'+rv+'</span></span></span>'+fc+tg+ms+pr+'</button>';}
 function ccHead(t,id){return '<div class="cc-h"><h2>'+t+'</h2>'+(id?'<button type="button" class="cc-more" id="'+id+'">すべて見る</button>':'')+'</div>';}
-function catFind2(){var av=catAvail();return ccHead('カテゴリから探す','catAll')+'<div class="uh-grid uh-g3">'+catPop().slice(0,8).map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b>'+esc(c)+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
+function catFind2(){var av=catAvail();return ccHead('カテゴリから探す','catAll')+'<div class="uh-grid uh-g3">'+catPop().slice(0,8).map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b><span class="uh-nm">'+esc(c).replace(/・/g,'・<wbr>')+'</span>'+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
   '<div class="cf-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="cfQ" type="search" enterkeyhint="search" placeholder="その他のカテゴリー 例：引越し、クリーニング" aria-label="その他のカテゴリーを探す"></div><div id="cfR"></div>';}
 function ccCase(x){var h=caseLine(x),tag=(h.match(/<span class="tag"[^>]*>([^<]*)<\/span>/)||[])[1]||'',m=(h.match(/<span class="meta"><span>([^<]*)<\/span>/)||[])[1]||'';
   return '<button type="button" class="cc-row" data-c="'+x.c.id+'"><span class="cc-t"><span class="cc-tag'+(/やること/.test(tag)?' hot':'')+'">'+tag+'</span><b>'+esc(x.c.title)+'</b><small>'+m+'</small></span><i aria-hidden="true">›</i></button>';}
@@ -1686,7 +1687,7 @@ $('bell').onclick=function(){
 var QT=['業者とのトラブル','業者から返事がない・対応してくれない','お金・キャンセルについて','アプリの使い方','機能改善の要望','登録・退会について','その他'];
 /* ===== 依頼する（下のメニューの真ん中） ===== */
 /* 依頼者のホーム：検索窓と人気のカテゴリ（11/23・home2_mock.png）。人気のカテゴリは地域で頼める分野を優先し、数字が取れるまではその中からランダム（1日ごと） */
-function catAvail(){return HOME&&HOME.avail||[];}
+function catAvail(){return Object.keys(CAT_IC);} // 12/11：「準備中」は出さない（業者がいなくても依頼でき、預かりで受ける）。HOME.avail は使わない
 function catPop(){var av=catAvail(),day=Math.floor(Date.now()/864e5),rnd=function(a){return a.map(function(c,i){var h=0;for(var k=0;k<c.length;k++)h=(h*31+c.charCodeAt(k)+day)%9973;return [h,c];}).sort(function(x,y){return x[0]-y[0];}).map(function(x){return x[1];});};
   var a=rnd(av.slice()),rest=SVC.map(function(c){return c[0];}).filter(function(c){return av.indexOf(c)<0&&c!=='その他';});
   if(popReal()){var by=HOME.pop.by,f=function(x,y){return (by[y]||0)-(by[x]||0);};a=a.sort(f);rest=rest.sort(f);} // 依頼が20件以上たまったら、直近30日の依頼の数の順（11/24）
@@ -1697,7 +1698,7 @@ function catNm(c){return esc(c).replace(/・/g,'・<wbr>');} // 大カテゴリ�
 function catIc(c){var i=CAT_IC[c];return i?'<img src="icons/c'+('0'+i).slice(-2)+'.webp" alt="" loading="lazy">':esc(c.charAt(0));}
 function catQHTML(){return '<form id="catF" onsubmit="return false"><input class="uh-q" id="catQ" type="search" enterkeyhint="send" placeholder="キーワード検索　例：エアコン、雨漏り" aria-label="キーワード検索"></form><div id="catR"></div>';}
 function catFind(noQ){var av=catAvail();return (noQ?'':catQHTML())+
-  '<div class="uh-sec">'+(popReal()?'依頼が多いカテゴリ':'よく頼まれるカテゴリ')+'</div><div class="uh-grid">'+catPop().map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b>'+esc(c)+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
+  '<div class="uh-sec">'+(popReal()?'依頼が多いカテゴリ':'よく頼まれるカテゴリ')+'</div><div class="uh-grid">'+catPop().map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b><span class="uh-nm">'+esc(c).replace(/・/g,'・<wbr>')+'</span>'+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
   '<button type="button" class="uh-all" id="catAll">すべての分野を見る</button>';}
 function catGo(c,item){hStart({cat:c,item:item||''});}
 /* ===== ヒアリングを質問の表どおりに1問ずつ聞く（11/23）=====
@@ -1795,7 +1796,7 @@ function bindFind(root){var q=root.querySelector('#catQ'),r=root.querySelector('
     each('.uh-hit',r,function(b){b.onclick=function(){catGo(b.dataset.c,b.dataset.i);};});};
   var cf=root.querySelector('#catF');if(cf)cf.onsubmit=function(e){e.preventDefault();var v=q.value.trim();if(v){q.blur();conc('どうされましたか？',v);}return false;}; // 入力して決定（Enter）を押したら、まちこのチャットを開く（11/24）
   var al=root.querySelector('#catAll');if(al)al.onclick=catAllSheet;}
-function catAllSheet(){var av=catAvail();openSheet('<h3>すべての分野</h3>'+SVGRP.map(function(g){return '<div class="svg">'+esc(g[0])+'</div><div class="ch2 cc-ag">'+g[1].map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="cch'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b>'+esc(c)+(off?' <small>準備中</small>':'')+'</button>';}).join('')+'</div>';}).join('')+'<p class="uh-hn">準備中の分野もご相談いただけます。対応できる専門家が見つかり次第、お知らせします。</p>','tall');
+function catAllSheet(){var av=catAvail();openSheet('<h3>すべての分野</h3>'+SVGRP.map(function(g){return '<div class="svg">'+esc(g[0])+'</div><div class="ch2 cc-ag">'+g[1].map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="cch'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b><span class="uh-nm">'+esc(c).replace(/・/g,'・<wbr>')+'</span>'+(off?' <small>準備中</small>':'')+'</button>';}).join('')+'</div>';}).join('')+'<p class="uh-hn">準備中の分野もご相談いただけます。対応できる専門家が見つかり次第、お知らせします。</p>','tall');
   each('.cch',sheet,function(b){b.onclick=function(){closeSheet();catChoose(b.dataset.k);};});}
 function catTiles(){return CATS.map(function(x){return '<button type="button" class="uh-t" data-k="'+x[1].replace(/<br>/g,'')+'"><b>'+x[0]+'</b>'+x[1]+'</button>';}).join('');}
 function bindCats(root){bindFind(root);each('.uh-t',root,function(x){x.onclick=function(){if(x.dataset.k==='その他はこちら'){conc('どんなことでお困りですか？');return;}catGo(x.dataset.k);};});}
