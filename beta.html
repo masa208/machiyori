@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>まち頼（テスト版）</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
@@ -846,6 +846,9 @@ body{letter-spacing:.01em}
 .tr2{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:8px}.tr2 input{width:84px;text-align:right;margin:0}.tr2 .t-y{width:100px}.tr2 .prc-x{margin-left:auto}
 .ct-pr span small{display:block;font-size:12px;color:#66706A;margin-top:2px}.ct-pr b{white-space:nowrap;text-align:right}
 .ct-dis{margin-top:10px;background:#FFF8E8;border-radius:8px;padding:10px;font-size:12px;line-height:1.7;color:#6B5426}.ct-dis b{display:block}
+
+/* 12/12：入力欄の文字は16px以上（iPhoneは16pxより小さい入力欄を押すと画面を拡大し、戻らないため） */
+input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{font-size:max(16px,1em)!important}
 </style>
 </head>
 <body>
@@ -866,7 +869,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=137;
+var APPVER_N=138;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
