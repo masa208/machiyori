@@ -605,7 +605,8 @@ input.bad,textarea.bad,select.bad{border-color:#C23B22!important;background:#FFF
 .uh-ic{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 5px;background:#fde7df;color:#E8613C;font-weight:800;line-height:34px;font-size:14px}.uh-t.off{opacity:.55}.uh-t small{display:block;font-size:12px;color:#66706A}
 .uh-all{display:block;width:100%;margin-top:10px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit;font-weight:700;color:#E8613C;font-size:14px;cursor:pointer}
 .ch2{display:flex;flex-wrap:wrap;gap:6px}.cch{border:1.5px solid #E8613C;color:#E8613C;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.cch.on{background:#E8613C;color:#fff}.cch.gy{border-color:#bbb;color:#66706A}.cch.off{border-color:#DCE1DD;color:#66706A}.cch small{font-size:12px;font-weight:400}
-.svend{display:flex;flex-direction:column;gap:8px;margin-top:14px}.svend .big{margin:0}.kseg{display:flex;gap:8px}.kseg label{flex:1;cursor:pointer}.kseg input{position:absolute;opacity:0}.kseg span{display:block;text-align:center;background:#fff;border:1.5px solid #d9d5cc;border-radius:12px;padding:11px;font-weight:700;font-size:14px}.kseg input:checked+span{border-color:#2F6B45;background:#e9f3ec;color:#2F6B45}.ksec{font-size:13px;font-weight:700;color:#66706A;margin:16px 0 4px;border-top:1px solid #e3ddd2;padding-top:10px}.pnv{background:#fff;border-radius:12px;padding:10px 12px;font-weight:700}.pnchg{background:none;border:0;color:#E8613C;font:inherit;font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}.pcsc{background:#EAF2EC;border-radius:12px;padding:12px 14px;margin:14px 0 4px}
+.svend{display:flex;flex-direction:column;gap:8px;margin-top:14px}.svend .big{margin:0}.kseg{display:flex;gap:8px}.kseg label{flex:1;cursor:pointer}.kseg input{position:absolute;opacity:0}.kseg span{display:block;text-align:center;background:#fff;border:1.5px solid #d9d5cc;border-radius:12px;padding:11px;font-weight:700;font-size:14px}.kseg input:checked+span{border-color:#2F6B45;background:#e9f3ec;color:#2F6B45}.ksec{font-size:13px;font-weight:700;color:#66706A;margin:16px 0 4px;border-top:1px solid #e3ddd2;padding-top:10px}.pnv{background:#fff;border-radius:12px;padding:10px 12px;font-weight:700}.pnchg{background:none;border:0;color:#E8613C;font:inherit;font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}.svsave{position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(244,244,242,0),#F4F4F2 30%);z-index:2}
+.pcsc{background:#EAF2EC;border-radius:12px;padding:12px 14px;margin:14px 0 4px}
 .pcsc span{display:block;font-size:12px;color:#2F6B45;font-weight:700;margin-bottom:6px}
 .pcsc b{display:block;font-size:14px;font-weight:600;line-height:1.5;padding-left:14px;position:relative;margin:3px 0}
 .pcsc b:before{content:'';position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#2F6B45}
@@ -861,7 +862,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=128;
+var APPVER_N=129;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -2062,7 +2063,7 @@ function licNudge(j){if(!j||!j.lic)return;var n=j.lic.filter(function(x){return 
 /* 対応サービスの変更（審査あり） */
 function svcPane(){var st=PRO.svc,base=(st.pending||st.list).slice(),urls=[];var allSv=[].concat.apply([],SVC.map(svItems));base=base.filter(function(x){return allSv.indexOf(x)>=0;});SU={i:4,d:{svc:base,allc:(st.allc||[]).slice()},noStore:true};
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>対応サービス</b><span>今の大カテゴリの中の作業は、すぐ変えられます</span></div></div><div class="arw su">'+(st.pending?'<div class="pmg"><b>大カテゴリの追加を審査中です</b><small>審査が終わるまでは、前の内容で依頼が届きます。もう一度変えると、申請を出し直します。</small></div>':'')+
-    '<p class="note2" style="margin-top:0">できる作業を選んでください。今の大カテゴリの中の作業は、すぐ変わります。新しい大カテゴリを足すときは、対応業務が確認できるページのURLを付けて審査になります。</p>'+svPickHtml()+'<form class="pf pf2" id="svUrl" onsubmit="return false"></form><button type="button" class="big" id="svReq">保存する</button></div>',function(){SV_HOOK=null;closePane();});
+    '<p class="note2" style="margin-top:0">できる作業を選んでください。今の大カテゴリの中の作業は、すぐ変わります。新しい大カテゴリを足すときは、対応業務が確認できるページのURLを付けて審査になります。</p>'+svPickHtml()+'<form class="pf pf2" id="svUrl" onsubmit="return false"></form><div class="svsave"><button type="button" class="big" id="svReq">保存する</button></div></div>',function(){SV_HOOK=null;closePane();});
   var fresh=function(){if(st.demo)return [];return svCatsOf(SU.d.svc).filter(function(c){return (st.cats||[]).indexOf(c)<0;});}; // テスト用の業者はURLなしですぐ保存（12/12）
   SV_HOOK=function(){if($('svUrl').querySelector('.uurl'))urls=urlRead($('svUrl'));var f=fresh();$('svUrl').innerHTML=urlBlock(f.length>0,urls);$('svReq').textContent=f.length?'追加を申請する（審査あり）':'保存する';};SV_HOOK();
   svBindGrid();
@@ -2494,7 +2495,7 @@ function svDraw(){var box=$('svP');if(!box)return;var d=SU.d,allc=svAllc();
     box.innerHTML='<button type="button" class="svbk" id="svBk">‹ 大カテゴリの一覧へ</button><h3 class="svh">'+esc(C[0])+'</h3>'+
       '<label class="svall2"><span>この大カテゴリの作業を全部選ぶ<small>あとで作業が増えたときも、自動で入ります</small></span><input type="checkbox" id="svAllT"'+(all?' checked':'')+'><i class="sw"></i></label>'+
       C[1].map(function(g,gi){return (g[0]?'<div class="svgh"><b>'+esc(g[0])+'</b><button type="button" class="svga" data-g="'+gi+'">まとめて選ぶ</button></div>':'')+'<div class="svlist">'+g[1].map(function(x){return svRow(x);}).join('')+'</div>';}).join('')+(lk?'<p class="pc-n">「書類が必要」の作業は、登録のあとで資格の書類を出し、審査が済むと依頼が届きます。</p>':'')+
-      '<div class="svend"><button type="button" class="ghost2" id="svBk2">選んで一覧へ戻る</button><button type="button" class="big" id="svDone">'+($('svReq')?'選び終わって保存する':'選び終わって次へ')+'</button></div>';
+      '<div class="svend"><button type="button" class="ghost2" id="svBk2">選んで一覧へ戻る</button>'+($('svReq')?'':'<button type="button" class="big" id="svDone">選び終わって次へ</button>')+'</div>';
   }else{
     var sel=svCatsOf(d.svc);
     box.innerHTML='<input class="svq" id="svQ" type="search" placeholder="作業をさがす　例：エアコン、剪定" value="'+esc(SVV.q)+'"><div id="svR"></div>';
