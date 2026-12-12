@@ -308,7 +308,8 @@ h2{font-size:18px;margin:0 0 10px}
 .cho span{font-size:13px;color:var(--sb)}.cho b{display:block;font-size:16px;color:var(--tx);margin-bottom:2px}
 .fi{width:64px;height:64px;border-radius:50%;background:var(--ml);color:var(--m)!important;font-size:28px!important;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hav{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#fff}
-.ai2{display:flex;gap:6px;align-items:flex-start}.av2{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#fff;border:1px solid var(--bd);flex-shrink:0}
+.ai2{display:flex;gap:6px;align-items:flex-start}.avf{object-position:50% 45%!important}
+.av2{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#fff;border:1px solid var(--bd);flex-shrink:0}
 .rq,.op{font-style:normal;font-size:12px;font-weight:700;border-radius:6px;padding:0 5px;margin-left:4px}.rq{color:#fff;background:#C23B22}.op{color:var(--sb);background:#DCE1DD}
 .thumbs{display:flex;gap:6px;margin-top:6px}.tb{position:relative;width:72px;height:72px;border-radius:6px;overflow:hidden;background:#ddd}.tb img,.tb video{width:100%;height:100%;object-fit:cover}.tb button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:20px;padding:0;cursor:pointer}
 .warn{font-size:12px;color:#C23B22;margin:4px 0 0}
@@ -851,7 +852,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=124;
+var APPVER_N=125;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1286,7 +1287,7 @@ function conc(op,firstText){
   cSay(op,0);
   if(firstText){if(C.req)hClassify(firstText);else cSend(firstText);}
 }
-function cSay(t,me){var box=$('cl');if(!box)return;if(!me)t=String(t).replace(/\*\*/g,'').replace(/\[\[PLACE\]\]/g,'');var d=document.createElement('div');d.className='mg'+(me?' me':' ai2');d.innerHTML=(me?'':charaImg())+'<div class="bb">'+esc(t).replace(/\n/g,'<br>')+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
+function cSay(t,me){var box=$('cl');if(!box)return;var fc=0;if(!me){t=String(t).replace(/\*\*/g,'').replace(/\[\[PLACE\]\]/g,'').replace(/\[\[SEARCH\]\][^\n]*/g,'').replace(/\[\[FACE:(\d)\]\]/g,function(m,n){fc=+n;return '';}).trim();}var d=document.createElement('div');d.className='mg'+(me?' me':' ai2');d.innerHTML=(me?'':(fc>=1&&fc<=6?'<img class="av2 avf" src="faces/f'+fc+'.webp" alt="">':charaImg()))+'<div class="bb">'+esc(t).replace(/\n/g,'<br>')+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function cSend(v){
   C.sent=true;var rl=$('rcLine');if(rl)rl.remove();cSay(v,1);C.busy=true;var box=$('cl'),w=document.createElement('div');w.className='typing';w.textContent=charaName()+'が入力中…';box.appendChild(w);box.scrollTop=box.scrollHeight;
   var data={text:v};if(C.tid)data.threadId=C.tid;else data.opening=C.opening;if(C.tip)data.tipId=C.tip;
@@ -1421,7 +1422,7 @@ function postpone(){
 /* ===== 業者とのチャット ===== */
 var CH=null;
 function stopChat(){clearInterval(chatT);chatT=null;}
-if(location.hostname==='app.local')window.__t={openChat:openChat,cSend:function(t){cSend(t);},openCase:function(id){openCase(id);},hInvOpen:function(id){hInvOpen(id);},licPane:function(){licPane();},su:function(){return SU;},sheetCard:function(s){conc('テスト');sheetCard(s,true);},svcPane:function(){if(PRO)svcPane();else api('proHome').then(function(j){PRO=j;svcPane();});},licCat:function(c){licCat(c);},suFile:function(f){return suFile(f);},openPro:function(id){return openPro(id);},setMode:function(m){setMode(m);}}; // 自動テスト用（本番のURLでは何もしない）
+if(location.hostname==='app.local')window.__t={conc:function(t,o){conc(t,o);},openChat:openChat,cSend:function(t){cSend(t);},openCase:function(id){openCase(id);},hInvOpen:function(id){hInvOpen(id);},licPane:function(){licPane();},su:function(){return SU;},sheetCard:function(s){conc('テスト');sheetCard(s,true);},svcPane:function(){if(PRO)svcPane();else api('proHome').then(function(j){PRO=j;svcPane();});},licCat:function(c){licCat(c);},suFile:function(f){return suFile(f);},openPro:function(id){return openPro(id);},setMode:function(m){setMode(m);}}; // 自動テスト用（本番のURLでは何もしない）
 function openChat(bidId,back){
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>読み込み中…</b></div></div><div class="msgs" id="vm"></div>');
   api('getChat',{bidId:bidId}).then(function(j){CH=j;CH.back=back;drawChat();}).catch(function(e){fail(e);closePane();});
