@@ -866,7 +866,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=136;
+var APPVER_N=137;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1198,9 +1198,12 @@ function fvHTML(op){return '<div class="fv-sc" role="img" aria-label="松本城�
   '<div class="fv-sign"><button type="button" class="fv-bd" id="uhQa"><i class="fv-pin l"></i><i class="fv-pin r"></i><span class="fv-q" aria-hidden="true">Q</span><span class="fv-sp">地元のプロが<br>暮らしのお困り事に<br>答えます</span><span class="fv-go">Q&Aを見る ▶</span></button></div>'+
   '</div><div class="fv-win"><img class="fv-chara" src="chara.png" alt=""><i class="fv-tail" aria-hidden="true"></i><span class="fv-nm">'+esc(charaName())+'</span>'+
   '<div class="fv-msg" id="uhBub" role="button" tabindex="0">'+esc(op.replace(/\|/g,'')).replace(/。(?=.)/g,'。<br>')+'</div><div id="fvCont"></div>'+catQHTML()+'</div>';}
-function fvCont(){api('threads').then(function(j){var b=$('fvCont');if(!b)return;var n=(j.items||[]).length;if(!n){b.innerHTML='';return;}
+/* 相談の続き（12/12）：前回の件数を覚えておき、ホームを開いたらすぐ出す。サーバーの返事で正しい数に直す */
+function fvCont(){var draw=function(n){var b=$('fvCont');if(!b)return;if(!n){b.innerHTML='';return;}
   b.innerHTML='<button type="button" class="fv-cont" id="fvContB" aria-label="相談の続き（'+n+'件）"><span class="fv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>'+n+'</b></span><small>相談の続き</small></button>';
-  $('fvContB').onclick=recentPane;}).catch(function(){});}
+  $('fvContB').onclick=recentPane;};
+  var c0=0;try{c0=+(localStorage.getItem('mchy_thn_'+(ME&&ME.id||''))||0);}catch(e){}if(c0)draw(c0);
+  api('threads').then(function(j){var n=(j.items||[]).length;try{localStorage.setItem('mchy_thn_'+(ME&&ME.id||''),String(n));}catch(e){}draw(n);}).catch(function(){});}
 /* カテゴリ：よく頼まれる5つ＋すべての分野、その下に分野の検索。押すと「チャットでつくる／フォームに入力」を選ぶ */
 /* ===== 進行中の依頼：立候補したプロの一覧（12/7・ミツモア風）。「すべて見る」から開く。依頼はタブで切りかえ ===== */
 var BLC=null;
