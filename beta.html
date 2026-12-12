@@ -861,7 +861,7 @@ body{letter-spacing:.01em}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=126;
+var APPVER_N=127;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1009,9 +1009,9 @@ function finishLine(){
 /* ===== 起動 ===== */
 function boot(){
   var q=new URLSearchParams(location.search);
-  var dm=q.get('demo')||(((q.get('liff.state')||'').match(/demo(?:%3D|=)(pro|user)/)||[])[1]); // 説明用のデモ（12/5）：?demo=pro で業者、?demo=user で依頼者としてログインなしで入る（テスト版だけ）
-  if(dm==='pro'||dm==='user'){try{history.replaceState(null,'',location.pathname);localStorage.setItem('machiyori_mode2',dm==='pro'?'pro':'user');}catch(e){}MODE=dm==='pro'?'pro':'user';ph.dataset.mode=MODE;
-    api('demoLogin',{as:dm}).then(function(j){saveLogin(j);setTimeout(function(){toast(dm==='pro'?'デモ工務店（業者）として見ています':'デモ（依頼者）として見ています');},600);}).catch(function(x){toast(x.message);lg.hidden=false;});return;}
+  var dm=q.get('demo')||(((q.get('liff.state')||'').match(/demo(?:%3D|=)(pro[1-5]?|user)/)||[])[1]); // 説明用のデモ（12/5）：?demo=pro で業者、?demo=user で依頼者としてログインなしで入る（テスト版だけ）
+  var dp=/^pro[1-5]?$/.test(dm||'');if(dp||dm==='user'){try{history.replaceState(null,'',location.pathname);localStorage.setItem('machiyori_mode2',dp?'pro':'user');}catch(e){}MODE=dp?'pro':'user';ph.dataset.mode=MODE;
+    api('demoLogin',{as:dm}).then(function(j){saveLogin(j);setTimeout(function(){toast(dm==='pro'?'デモ工務店（業者）として見ています':dp?'テスト業者'+dm.slice(3)+'として見ています':'デモ（依頼者）として見ています');},600);}).catch(function(x){toast(x.message);lg.hidden=false;});return;}
   var hv=q.get('hinv')||(((q.get('liff.state')||'').match(/hinv(?:%3D|=)([\w-]+)/)||[])[1]);
   if(hv){try{history.replaceState(null,'',location.pathname);}catch(e){}if(!TOKEN){lg.hidden=false;lg.innerHTML='<div class="hout"><div class="ic">!</div><h3>このリンクはアプリの中で開いてください</h3><p>会員の応援の依頼は、安全のため、まち頼のアプリの中で、依頼を受けた会員だけが開けます。</p><a class="big" href="'+LIFF_URL+'" style="background:#2E3431;text-decoration:none;display:block;text-align:center">まち頼を開く</a></div>';return;}setTimeout(function(){hInvOpen(hv);},2500);}
   if(q.get('entry')==='1'||/entry(?:%3D|=)1/.test(q.get('liff.state')||'')){try{history.replaceState(null,'',location.pathname);}catch(e){}entryTest();return;}
