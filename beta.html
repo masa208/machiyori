@@ -876,7 +876,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=143;
+var APPVER_N=144;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1307,7 +1307,7 @@ var C={tid:null,opening:'',busy:false};
 var CK='mchy_conc';function concKeep(tid){try{if(tid)localStorage.setItem(CK,JSON.stringify({tid:tid,at:Date.now(),u:ME&&ME.id}));else localStorage.removeItem(CK);}catch(e){}}
 function concRestore(){try{var o=JSON.parse(localStorage.getItem(CK)||'null');if(!o||!o.tid||o.u!==(ME&&ME.id)||Date.now()-o.at>12*3600e3||MODE!=='user'){if(o)localStorage.removeItem(CK);return;}setTimeout(function(){if(!pane.classList.contains('on'))concResume(o.tid);},400);}catch(e){}}
 function concPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button>'+charaImg('hav')+'<div class="pt"><b>'+charaName()+'</b><span id="cTitle">まち頼 コンシェルジュ</span></div></div><div class="msgs" id="cl"></div><div class="crs"><button type="button" id="cRs">最初からやり直す</button></div><form class="cmp" id="cf"><input id="atx" placeholder="メッセージを入力" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>',function(){concKeep('');hKeep(null);H=null;closePane();});
-  $('cf').onsubmit=function(e){e.preventDefault();var i=$('atx'),v=i.value.trim();if(!v||C.busy)return;i.value='';if(H&&H.on)return hText(v);if(C.req&&!C.tid&&!C.cls)return hClassify(v);cSend(v);};
+  $('cf').onsubmit=function(e){e.preventDefault();var i=$('atx'),v=i.value.trim();if(!v||C.busy)return;i.value='';if(H&&H.on)return hText(v);if(C.req&&(!C.tid||C.gr)&&!C.cls)return hClassify(v);cSend(v);}; // C.gr：あいさつだけの会話なら、次の入力もまた見分ける（12/13）
   $('cRs').onclick=function(){openSheet('<h3>最初からやり直しますか？</h3><p class="sp s2">新しい相談として始めます。今までの会話は「最近の会話」に残ります。</p><button type="button" class="big" id="cRsY">最初からやり直す</button><button type="button" class="ghost2" id="cRsN" style="margin-top:8px">続ける</button>');
     $('cRsN').onclick=closeSheet;$('cRsY').onclick=function(){var op=C.opening||'どんなことでお困りですか？',ft=C.first;closeSheet();concKeep('');if(C.restart)C.restart();else conc(op,ft);};};}
 function concResume(tid){C={tid:tid,opening:'',busy:false};concKeep(tid);concPane();concExtras(false);var box=$('cl');box.innerHTML='<div class="typing">読み込み中…</div>';
@@ -1785,7 +1785,13 @@ function hDone(){H.on=false;var A=H.ans,qs=H.g?H.g.q:H_GEN,lines=[];
 /* 短い言葉だけのとき（12/12）：決めつけずに、その言葉を含む作業から選んでもらう（例：「エアコン」→取り付け／修理／業務用／クリーニング） */
 function hPickItems(v){var q=v.replace(/[\s　。、！？!?]/g,'');if(!q||q.length>15)return [];var out=[];
   SVC.forEach(function(C){svItems(C).forEach(function(x){if(x.indexOf(q)>=0&&out.indexOf(x)<0)out.push(x);});});return out;}
-function hClassify(v){var np=C.nfPick;if(np){C.nfPick=null;np.answer=v;api('nofit',np).catch(function(){});$('atx').placeholder='メッセージを入力';}var its=np?[]:hPickItems(v);
+/* あいさつ・お礼などは依頼として扱わず、ふつうの会話にする（12/13：「こんにちは」が「その他の相談」になっていた） */
+var GREET_RE=/^(こんにち[はわ]|こんばん[はわ]|おはよう(ございます)?|はじめまして|初めまして|よろしく(お願い|おねがい)?(します|いたします)?|ありがとう(ございます|ございました)?|どうも|やあ|ハロー|もしもし|お疲れ(様|さま)(です)?|おつかれ(さま)?(です)?|hello|hi|hey|test|テスト|てすと)$/i;
+function isGreet(v){var q=String(v).replace(/[\s　。、．，！？!?ー～〜~wｗ笑♪☆★…・]/g,'');return q.length<=1||GREET_RE.test(q);}
+function hClassify(v){var np=C.nfPick;if(np){C.nfPick=null;np.answer=v;api('nofit',np).catch(function(){});$('atx').placeholder='メッセージを入力';}
+  if(!np&&isGreet(v)){C.gr=1;return cSend(v);}
+  C.gr=0;
+  var its=np?[]:hPickItems(v);
   if(its.length===1){C.cls=1;return hStart({text:v,item:its[0],cat:hCatOf(its[0])});}
   if(its.length>1){C.cls=1;cSay(v,1);var q=v.replace(/[\s　。、！？!?]/g,'');cSay(q+'に関するご相談ですね。どんなご依頼ですか？',0);
     var box=$('cl'),b=document.createElement('div');b.className='chs cbt';b.innerHTML=its.slice(0,8).map(function(x){return '<button type="button" data-v="'+esc(x)+'">'+esc(x)+'</button>';}).join('')+'<button type="button" class="gr" data-nf="1">どれも当てはまらない</button>';box.appendChild(b);box.scrollTop=box.scrollHeight;
@@ -1795,6 +1801,7 @@ function hClassify(v){var np=C.nfPick;if(np){C.nfPick=null;np.answer=v;api('nofi
   var tm=new Promise(function(ok,ng){setTimeout(function(){ng(new Error('TIMEOUT'));},20000);});
   var ai=function(){w.remove();var ms=box.querySelectorAll('.mg.me');var lm=ms[ms.length-1];if(lm)lm.remove();cSend(v);};
   Promise.race([api('hearClassify',{text:v}),tm]).then(function(j){w.remove();var c=(j.cats||[])[0]||'';
+    if(j.req===false){C.cls=0;C.gr=1;return ai();} // 依頼ではない文：ふつうの会話にして、次の入力でまた見分ける
     if(j.item&&hfFind(j.item))return hStart({text:v,item:j.item,cat:c});
     if(c&&HF.some(function(g){return g.c===c;}))return hStart({text:v,cat:c});
     ai();}).catch(ai);}
