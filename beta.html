@@ -183,6 +183,10 @@ h2{font-size:18px;margin:0 0 10px}
 .mbad{color:#C23B22;border:1.5px solid #C23B22;border-radius:6px;padding:1px 6px;font-size:12px}
 .msetup{background:#fff;margin:12px 0;border-radius:12px;padding:14px;border:1.5px solid #2F6B45}
 .msetup b{font-size:16px}.msetup small{font-size:13px;color:#66706A}
+.msetup .msu{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;font-size:14px}
+.msetup button.msu{border:1.5px solid #C9D3CC;background:#fff;font:inherit;font-size:14px;color:inherit;text-align:left}
+.msetup .msu.dn{color:#66706A;background:#F4F6F4}.msetup .msu.dn span{font-size:12px}
+.msetup .msd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C0392B;margin-right:8px;vertical-align:1px}
 .mbar{height:8px;background:#DCE1DD;border-radius:6px;margin:8px 0 4px;overflow:hidden}.mbar i{display:block;height:100%;background:#2F6B45}
 .pfm{background:#fff;border-radius:12px;padding:14px;margin:10px 0}
 .pflb{font-size:14px;font-weight:700;margin:16px 0 6px;display:flex;align-items:center;gap:6px}.pflb:first-child{margin-top:0}
@@ -876,7 +880,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=144;
+var APPVER_N=145;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1674,6 +1678,7 @@ function renderMy(){var lv=level(Number(ME.points)||0);
       $('tcOk').onclick=function(){var v=$('tcN').value.trim();if(!v)return toast('名前を入れてください');this.disabled=true;api('tClean',{name:v}).then(function(j){closeSheet();toast(j.msg);ME.callName=v;HOME.clean=false;MB=null;HOME_AT=0;refresh();}).catch(function(e){$('tcOk').disabled=false;fail(e);});};}
     if(k==='lic')licPane();
     if(k==='pf')profPane();
+    if(k==='ft')profPane('ft');
     if(k==='blg')blogPane();
     if(k==='prc')prcPane();
     if(k==='wrk')wrkPane();
@@ -2136,13 +2141,15 @@ function licGroups(){var L=PRO&&PRO.lic||[],sel=(PRO&&PRO.svc&&PRO.svc.list)||[]
 /* Proのマイページ（11/23・案②）：はじめの設定／集客の設定／アカウントの設定 */
 function proMyBlk(row){var v=PRO&&PRO.vendor||{},sv=PRO&&PRO.svc&&PRO.svc.can,lic=PRO&&PRO.lic&&PRO.lic.length;
   var bad=function(t){return '<b class="mbad">'+t+'</b>';};
-  var chk=[!!v.intro,!!(PRO&&PRO.areas&&PRO.areas.length)].concat(sv?[!!PRO.svc.list.length]:[]).concat(lic?[PRO.lic.every(function(x){return x.optional||x.status==='approved';})]:[]);
-  var dn=chk.filter(Boolean).length,n=chk.length;
-  return (PRO&&dn<n?'<div class="msetup"><b>はじめの設定　'+dn+' / '+n+'</b><div class="mbar"><i style="width:'+Math.round(dn/n*100)+'%"></i></div><small>赤い印の項目を設定すると、依頼者に安心して選ばれやすくなります</small></div>':'')+
-    '<div class="sec">集客の設定</div><div class="list mset">'+[['pf','プロフィール',PRO?(v.intro?'写真・紹介文・お店の印':bad('未設定')):'読み込み中…'],['va','対応エリア',esc(PRO?areaSum(PRO.areas):'読み込み中…')],['blg','お役立ち情報','記事を書く・一覧'],['prc','料金設定','作業ごとの料金の目安・出張費'],['wrk','実績の写真・従業員数','プロ情報に出ます']].concat(sv?[['vsv','対応サービス',PRO.svc.pending?'追加の審査中':PRO.svc.list.length+'件']]:[]).map(row).join('')+'</div>'+
+  /* はじめの設定（12/13）：残りの項目を押すと、その設定が開く */
+  var stp=[['pf','プロフィール（自己紹介の文）',!!v.intro],['va','対応エリア',!!(PRO&&PRO.areas&&PRO.areas.length)]].concat(sv?[['vsv','対応サービス',!!PRO.svc.list.length]]:[]).concat(lic?[['lic','資格の書類',PRO.lic.every(function(x){return x.optional||x.status==='approved';})]]:[]);
+  var dn=stp.filter(function(x){return x[2];}).length,n=stp.length,nf=0;try{nf=(typeof v.feats==='string'?JSON.parse(v.feats||'[]'):(v.feats||[])).length;}catch(e){}
+  return (PRO&&dn<n?'<div class="msetup"><b>はじめの設定　'+dn+' / '+n+'</b><div class="mbar"><i style="width:'+Math.round(dn/n*100)+'%"></i></div><small>残りの設定（押すと開きます）</small>'+
+      stp.map(function(x){return x[2]?'<div class="msu dn">✓ '+x[1]+'<span>済み</span></div>':'<button type="button" class="mrow msu" data-m="'+x[0]+'"><span><i class="msd"></i>'+x[1]+'</span><i>›</i></button>';}).join('')+'</div>':'')+
+    '<div class="sec">集客の設定</div><div class="list mset">'+[['pf','プロフィール',PRO?(v.intro?'写真・紹介文・お店の印':bad('未設定')):'読み込み中…'],['ft','お店の印',PRO?(nf?nf+' / 5':'まだ選んでいません'):'読み込み中…'],['va','対応エリア',esc(PRO?areaSum(PRO.areas):'読み込み中…')],['blg','お役立ち情報','記事を書く・一覧'],['prc','料金設定','作業ごとの料金の目安・出張費'],['wrk','実績の写真・従業員数','プロ情報に出ます']].concat(sv?[['vsv','対応サービス',PRO.svc.pending?'追加の審査中':PRO.svc.list.length+'件']]:[]).map(row).join('')+'</div>'+
     (lic?'<div class="sec">アカウントの設定</div><div class="list mset">'+[['lic','<i class="exm">!</i> 資格の書類',licSum(PRO.lic)||'任意の書類のみ']].map(row).join('')+'</div>':'');}
 /* プロフィールの設定（案③）：写真・紹介文・特徴。緑の印はまち頼が自動で付ける */
-function profPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>プロフィール</b><span>依頼者に見える内容です</span></div></div><div class="arw"><div class="empty">読み込み中…</div></div>');
+function profPane(focus){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>プロフィール</b><span>依頼者に見える内容です</span></div></div><div class="arw"><div class="empty">読み込み中…</div></div>');
   api('proProfile').then(function(P){var ph=P.photo,du='',FMX=P.FMAX||5,FCD=P.FCARD||3;
     /* お店の印（12/13）：種類ごとに選ぶ・5つまで・先頭3つが立候補カードに出る */
     var drawF=function(){var B=$('pfFt');if(!B)return;var n=P.feats.length;
@@ -2167,7 +2174,7 @@ function profPane(){setPane('<div class="ph2"><button type="button" class="bk" a
         if(!P.ins){btn.disabled=false;btn.textContent='保存する';e.textContent='損害賠償保険に入っているかを選んでください';e.hidden=false;return;}
         var d={name:$('pfN').value,ins:P.ins,intro:$('pfI').value,feats:P.feats,exp:P.exp||'',best:P.best||[]};if(du)d.dataUrl=du;else if(!ph)d.photo='';
         api('proProfileSave',d).then(function(){toast('プロフィールを保存しました');PRO=null;closePane();}).catch(function(x){btn.disabled=false;btn.textContent='保存する';e.textContent=(x&&x.message)||'保存できませんでした';e.hidden=false;});};};
-    draw();}).catch(function(e){fail(e);closePane();});}
+    draw();if(focus==='ft'){var ft=$('pfFt');if(ft&&ft.previousElementSibling&&ft.previousElementSibling.previousElementSibling)ft.previousElementSibling.previousElementSibling.scrollIntoView({block:'start'});}}).catch(function(e){fail(e);closePane();});}
 function licPane(){api('proHome').then(function(j){PRO=j;licDraw();}).catch(function(){licDraw();});}
 function licDraw(){var G=licGroups();
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>資格の書類</b><span>大カテゴリごとに審査します</span></div></div><div class="arw su">'+
