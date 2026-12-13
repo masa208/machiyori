@@ -201,6 +201,7 @@ h2{font-size:18px;margin:0 0 10px}
 .pfin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #DCE1DD;border-radius:12px}
 .pfm textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;border:1.5px solid #DCE1DD;border-radius:12px}
 .pfch{display:flex;flex-wrap:wrap;gap:6px}
+.bl-fxw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.bl-fx{font-size:12px;padding:2px 8px;border-radius:6px;background:#FFF3DC;color:#7A4E00;border:1px solid #F0D49A}.bl-tr{font-size:12px;padding:2px 8px;border-radius:6px;background:#F1F3F2;color:#3E4641}
 .pfch button{font:inherit;font-size:13px;border:1.5px solid #DCE1DD;border-radius:12px;padding:5px 11px;color:#66706A;background:#fff}
 .pfch button.on{border-color:#2F6B45;background:#EAF2EC;color:#2F6B45;font-weight:700}
 .pfg{font-size:12px;color:#66706A;margin:12px 0 6px}
@@ -883,7 +884,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=147;
+var APPVER_N=148;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1246,10 +1247,11 @@ function blCard(v){var s=VST[v.state]||['',''],vn=v.vendor||{name:'業者'},vc=v
   var rv=+vn.reviews?'<span class="bl-st" aria-hidden="true">'+'★★★★★'.slice(0,Math.round(+vn.star||0))+'<i>'+'★★★★★'.slice(Math.round(+vn.star||0))+'</i></span><em>'+esc(vn.star||'-')+'</em>口コミ'+vn.reviews+'件':'口コミはまだありません';
   var fc=(vc.facts||[]).length?'<div class="bl-fc">'+vc.facts.map(function(f){return '<span>✓ '+esc(f)+'</span>';}).join('')+'</div>':'';
   var tg=(vc.tags||[]).concat(vc.items||[]);tg=tg.length?'<div class="bl-tg">'+tg.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+(vc.more?'<span>他'+vc.more+'</span>':'')+'</div>':'';
+  var fx=(v.fit&&v.fit.out?'<span class="bl-fx">エリア外</span>':'')+(v.fit&&v.fit.alt?'<span class="bl-fx">近い業種</span>':'')+(v.trip?'<span class="bl-tr">出張費：'+esc(v.trip)+'</span>':'');fx=fx?'<div class="bl-fxw">'+fx+'</div>':'';
   var ms=v.first?'<div class="bl-ms">'+esc(v.first.replace(/^[^\n]{0,30}?様、/,'').replace(/^はじめまして。/,'').replace(/\s*\n+\s*/g,' '))+'</div>':'';
   var pr=v.price?'<div class="bl-pr"><small>'+(v.price.k==='est'?'見積もり（税込）':'概算（税込）')+'</small><b>'+esc(v.price.t)+'</b></div>':'<div class="bl-pr"><span>金額はチャットで相談中</span></div>';
   return '<button type="button" class="bl-c'+(s[1]==='off'?' off':'')+'" data-bb="'+v.id+'"><span class="bl-bd '+s[1]+'">'+s[0]+'</span>'+(v.unread?'<b class="bl-un" aria-label="未読'+v.unread+'件">'+v.unread+'</b>':'')+
-    '<span class="bl-top">'+av+'<span class="bl-nm"><b>'+esc(nm)+'</b><span class="bl-rv">'+rv+'</span></span></span>'+fc+tg+ms+pr+'</button>';}
+    '<span class="bl-top">'+av+'<span class="bl-nm"><b>'+esc(nm)+'</b><span class="bl-rv">'+rv+'</span></span></span>'+fc+tg+fx+ms+pr+'</button>';}
 function ccHead(t,id){return '<div class="cc-h"><h2>'+t+'</h2>'+(id?'<button type="button" class="cc-more" id="'+id+'">すべて見る</button>':'')+'</div>';}
 function catFind2(){var av=catAvail();return ccHead('カテゴリから探す','catAll')+'<div class="uh-grid uh-g3">'+catPop().slice(0,8).map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b><span class="uh-nm">'+esc(c).replace(/・/g,'・<wbr>')+'</span>'+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
   '<div class="cf-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="cfQ" type="search" enterkeyhint="search" placeholder="その他のカテゴリー 例：引越し、クリーニング" aria-label="その他のカテゴリーを探す"></div><div id="cfR"></div>';}
@@ -1397,7 +1399,7 @@ function postConfirm(s){
     lnHTML('pcLn')+sNorm(s)+
     SK.map(function(k){if(k[0]==='building')return '<label for="pc_building">建物の種類</label><select id="pc_building"><option value="">わからない・選ばない</option>'+BTYPES.map(function(x){return '<option'+(s.building===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select>';return '<label for="pc_'+k[0]+'">'+k[1]+'</label>'+(k[0]==='detail'?'<textarea id="pc_'+k[0]+'" rows="3">'+esc(s[k[0]]||'')+'</textarea>':'<input id="pc_'+k[0]+'" value="'+esc(s[k[0]]||'')+'">');}).join('')+
     '<div class="pcopt"><span>オプション（ご希望の場合のみ）</span><label><input type="checkbox" id="pc_est"'+(s.estOnly&&s.estOnly!=='svy'?' checked':'')+'><b>見積もりのみ希望</b></label><label><input type="checkbox" id="pc_svy"'+(s.estOnly==='svy'?' checked':'')+'><b>現地調査のみ希望</b></label></div>'+
-    scopeHTML(s)+'<label>現状の写真を送れます（3枚まで）</label><div class="phs" id="pcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="pcIn" hidden></label></div>'+
+    '<label>現状の写真を送れます（3枚まで）</label><div class="phs" id="pcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="pcIn" hidden></label></div>'+
     '<p class="err" id="pcE" hidden></p><button class="big" type="submit" id="pcB">この内容で依頼する</button></form>');
   var pcDraw=function(){var w=$('pcPh');each('.hpw',w,function(x){x.remove();});photos.forEach(function(u,i){var sp=document.createElement('span');sp.className='hpw';sp.innerHTML='<img src="'+u+'" alt="添付する写真"><button type="button" class="hpx" aria-label="この写真を消す">×</button>';sp.querySelector('.hpx').onclick=function(){photos.splice(i,1);pcDraw();};w.insertBefore(sp,w.lastChild);});w.lastChild.hidden=photos.length>=3;};pcDraw(); /* ×で消せる（12/12） */
   $('pc_est').onchange=function(){if(this.checked)$('pc_svy').checked=false;};$('pc_svy').onchange=function(){if(this.checked)$('pc_est').checked=false;};
@@ -1406,7 +1408,7 @@ function postConfirm(s){
     var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.scope=s.scope||'';data.addItems=s.addItems||[];
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
       .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v});})
-      .then(function(j){concKeep('');hKeep(null);closeSheet();cSay(j.hold?'ご依頼をお預かりしました。'+j.due+'までに対応できる専門家が見つかったら、ご依頼をお届けしてお知らせします。':'ご依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast(j.hold?'ご依頼をお預かりしました':'ご依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
+      .then(function(j){concKeep('');hKeep(null);closeSheet();cSay(j.hold?'ご依頼を受け付けました。運営でも専門家を探しています。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎのところ、少しお時間をいただくことがあります。':''):'ご依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast('ご依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
       .catch(function(x){$('pcE').textContent=x.message;$('pcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};
 }
 
@@ -1441,7 +1443,7 @@ function drawCase(){
     var av=vc.photo?'<img class="vav" src="'+esc(vc.photo)+'" alt="">':'<span class="vav in">'+esc(ini)+'</span>';
     var rv=+vn.reviews?'<b>★ '+esc(vn.star||'-')+'</b>　口コミ'+vn.reviews+'件':'口コミはまだありません';
     var facts=(vc.facts||[]).length?'<div class="vfacts">'+vc.facts.map(function(f){return '<span>'+CK2+esc(f)+'</span>';}).join('')+'</div>':'';
-    var tg=(vc.tags||[]).concat(vc.items||[]);var tags=tg.length?'<div class="vtags">'+tg.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+(vc.more?'<i>他'+vc.more+'</i>':'')+'</div>':'';
+    var tg=(vc.tags||[]).concat(vc.items||[]);var tags=tg.length?'<div class="vtags">'+tg.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+(vc.more?'<i>他'+vc.more+'</i>':'')+'</div>':'';var fx=(v.fit&&v.fit.out?'<span class="bl-fx">エリア外</span>':'')+(v.fit&&v.fit.alt?'<span class="bl-fx">近い業種</span>':'')+(v.trip?'<span class="bl-tr">出張費：'+esc(v.trip)+'</span>':'');tags+=fx?'<div class="bl-fxw">'+fx+'</div>':'';
     var pr=v.price?'<div class="vpr"><small>'+(v.price.k==='est'?'見積もり（税込）':'概算（税込）')+'</small><b>'+esc(v.price.t)+'</b></div>':'<div class="vpr"><span>金額はチャットで相談中</span></div>';
     return '<div class="vc2'+(s[1]==='off'?' off':'')+'" data-v="'+v.id+'" role="button" tabindex="0"><div class="vtop">'+av+'<div class="vnm"><div><b>'+esc(nm)+'</b><span class="vst '+s[1]+'">'+s[0]+'</span></div><span class="vrv">'+rv+'</span></div>'+(v.unread?'<span class="unr">'+v.unread+'</span>':'')+'</div>'+
       facts+tags+(v.first?'<div class="vfirst vf3">'+esc(v.first.replace(/^[^\n]{0,30}?様、/,'').replace(/^はじめまして。/,''))+'</div>':'')+pr+'<span class="vbtn">チャットを開く</span></div>';}).join('')+'<p class="vnote">緑の印は、まち頼が書類などで確かめた事実です。灰色の札は、業者の申告にもとづく表示です。<br>業者の並び順は、立候補した順です（評価で並べ替えません）。</p>':'<div class="empty">まだ立候補はありません</div>';
@@ -2229,12 +2231,17 @@ function bidMsg2(c,P){openSheet('<button type="button" class="shbk" id="shBk" ar
   '<div class="lab" style="margin-top:12px">ひとこと足す <em class="op">任意</em></div>'+
   ((c.hints||[]).length?'<div class="bmh"><small>押すと入力欄に入ります</small><div class="pfch">'+c.hints.map(function(h){return '<button type="button" data-h="'+esc(h)+'">'+esc(h)+'</button>';}).join('')+'</div></div>':'')+
   '<textarea id="bmT" rows="3" maxlength="400" placeholder="例：すきま風は、窓まわりの調整で直ることが多いです" style="width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid #DCE1DD;border-radius:12px;box-sizing:border-box"></textarea>'+
+  (c.outA?'<div class="lab" style="margin-top:14px">出張費 <em class="rq">必須</em></div><p class="sp s2" style="margin:2px 0 6px">対応エリアの外の依頼です。依頼者に出張費を伝えます</p><div class="pfch" id="bmTr">'+['かからない','かかる','見積もりに含める'].map(function(k){return '<button type="button" data-tr="'+k+'">'+k+'</button>';}).join('')+'</div><div id="bmTa" hidden style="margin-top:8px"><input id="bmTv" inputmode="numeric" maxlength="7" placeholder="例：3000" style="width:9em;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #DCE1DD;border-radius:10px"> 円くらい</div>':'')+
   '<p class="err" id="bmE" hidden></p><button type="button" class="big" id="bmB" style="background:#2F6B45">立候補する</button>','tall');
+  var TR='';each('[data-tr]',sheet,function(b){b.onclick=function(){TR=b.dataset.tr;each('[data-tr]',sheet,function(x){x.classList.toggle('on',x===b);});$('bmTa').hidden=TR!=='かかる';$('bmE').hidden=true;};});
   $('shBk').onclick=function(){newCase(c);};$('bmP').onclick=function(){this.parentNode.hidden=true;$('bmV').hidden=true;$('bmEd').hidden=false;$('bmI').focus();};
   each('[data-h]',sheet,function(b){b.onclick=function(){var t=$('bmT'),h=b.dataset.h+'について、教えていただけますか？',p=t.selectionStart==null?t.value.length:t.selectionStart;t.value=t.value.slice(0,p)+h+t.value.slice(p);t.focus();b.classList.add('on');};});
   $('bmB').onclick=function(){var t=$('bmT').value.trim(),e=$('bmE'),ed=!$('bmEd').hidden,it=ed?$('bmI').value.trim():'';var wy=hasContact(t+' '+it);if(wy){e.textContent=wy+'は書けません。やり取りはチャットでお願いします';e.hidden=false;return;}
     if(ed&&!it){e.textContent='自己紹介の文を入れてください';e.hidden=false;return;}
-    var btn=this;btn.disabled=true;btn.textContent='送っています…';api('proBid',{caseId:c.id,intro:1,extra:t,introText:ed&&it!==P.intro?it:'',saveIntro:ed&&$('bmSv').checked?1:0}).then(function(j){closeSheet();jobSub='run';openPro(j.bidId);}).catch(function(x){btn.disabled=false;btn.textContent='立候補する';fail(x);});};}
+    var ta=c.outA&&TR==='かかる'?z2h($('bmTv').value).replace(/[^\d]/g,''):'';
+    if(c.outA&&!TR){e.textContent='出張費を選んでください';e.hidden=false;return;}
+    if(c.outA&&TR==='かかる'&&!(+ta>0)){e.textContent='出張費のおおよその金額を入れてください';e.hidden=false;return;}
+    var btn=this;btn.disabled=true;btn.textContent='送っています…';api('proBid',{caseId:c.id,intro:1,extra:t,introText:ed&&it!==P.intro?it:'',saveIntro:ed&&$('bmSv').checked?1:0,trip:c.outA?TR:'',tripAmt:ta}).then(function(j){closeSheet();jobSub='run';openPro(j.bidId);}).catch(function(x){btn.disabled=false;btn.textContent='立候補する';fail(x);});};}
 /* 自己紹介の文を2問で作る（登録済みの業者が最初に立候補するとき／プロフィールから作り直すとき） */
 function introSetup(P,done,fromProf,c){var st={exp:P.exp||'',best:(P.best||[]).slice()};
   var NOSV=!(P.svc||[]).length,BO=NOSV?SVC.map(function(x){return x[0];}):P.svc; // テスト版などで対応サービスがないときは、大きな分類から選ぶ（11/24）
