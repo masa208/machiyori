@@ -182,6 +182,9 @@ h2{font-size:18px;margin:0 0 10px}
 .hpi{display:flex;gap:6px;flex-wrap:wrap}.hpi img{width:84px;height:84px;object-fit:cover;border-radius:6px}
 .mbad{color:#C23B22;border:1.5px solid #C23B22;border-radius:6px;padding:1px 6px;font-size:12px}
 .msetup{background:#fff;margin:12px 0;border-radius:12px;padding:14px;border:1.5px solid #2F6B45}
+.sub1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%;margin:12px 0;padding:12px 14px 10px;border:1.5px solid #2F6B45;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left}
+.sub1t{font-size:15px;font-weight:700}.sub1g{font-size:14px;color:#2F6B45;font-weight:700}
+.sub1b{display:block;flex-basis:100%;height:5px;border-radius:3px;background:#E3E8E4;margin-top:8px;overflow:hidden}.sub1b i{display:block;height:100%;background:#2F6B45}
 .msetup b{font-size:16px}.msetup small{font-size:13px;color:#66706A}
 .msetup .msu{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;font-size:14px}
 .msetup button.msu{border:1.5px solid #C9D3CC;background:#fff;font:inherit;font-size:14px;color:inherit;text-align:left}
@@ -880,7 +883,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=145;
+var APPVER_N=146;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1667,6 +1670,7 @@ function renderMy(){var lv=level(Number(ME.points)||0);
     (HOME&&HOME.test?'<div class="sec">テスト用 <small>本番では表示されません</small></div><div class="list mset tset">'+[['t1','業者登録をやり直す','申し込み・資格・会員の状態を消す'],['t2','自分の申し込みを承認する','運営の承認の代わり'],['t3','自分の資格の書類を承認する','運営の承認の代わり'],['t4','自分の大カテゴリの追加を承認する','運営の承認の代わり']].concat(HOME.clean?[['tc','テスト用アカウントを整理','一度だけ使えます']]:[]).map(row).join('')+'</div>':'')+
     '<div class="sec">そのほか</div><div class="list mset">'+[['qa','運営への問い合わせ',''],['rs','テストを最初からやり直す','テスト版のみ（版 '+APPVER+'・起動 '+(BOOTMS/1000).toFixed(1)+'秒・前回の通信 '+LASTAPI+'）'],['al','通信の記録','直近の通信にかかった秒数（テスト版のみ）'],['en','入口から確かめる','ログアウトして「はじめての方」の画面へ（テスト版のみ）'],['lo','ログアウト',''],['out','退会する','']].map(row).join('')+'</div><div style="height:16px"></div></div>';
   function row(x){return '<button type="button" class="mrow" data-m="'+x[0]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small><i>›</i></button>';}
+  setupBind(scr);
   each('.mrow',scr,function(b){b.onclick=function(){var k=b.dataset.m;
     if(k==='ln'){openSheet('<h3>苗字</h3><input class="nmi" id="lnI" value="'+esc(ME.lastName||'')+'" maxlength="10" autocomplete="family-name" placeholder="例：滝澤" aria-label="苗字"><p class="sp s2" style="font-size:13px">ご依頼のとき、専門家へのお知らせに「〇〇さんから」と出ます</p><button type="button" class="big" id="lnS">保存する</button>');$('lnS').onclick=function(){var lv=lnVal('lnI');if(!lv.ok){toast(lv.msg);return;}prof({lastName:lv.v});};} // 苗字（12/12）
     if(k==='nm'){openSheet('<h3>呼ばれたい名前</h3><input class="nmi" id="nmI" value="'+esc(ME.callName||'')+'" maxlength="8" aria-label="呼ばれたい名前"><button type="button" class="big" id="nmS">保存する</button>');$('nmS').onclick=function(){var v=$('nmI').value.trim();if(v)prof({callName:v});};}
@@ -2108,10 +2112,10 @@ function renderPro(){if(tab==='pqa'){renderProQa();return;}if(tab==='me'){render
     if(MODE!=='pro'||tab==='me'||pane.classList.contains('on')||same)return;paintPro(j);
   }).catch(function(e){fail(e);if(!had)showErr(e);});}
 function paintPro(j){licNudge(j);var f=j.fresh,r=j.run;
-    scr.innerHTML='<div class="jseg" role="tablist"><button type="button" role="tab" data-s="new" aria-selected="'+(jobSub==='new')+'">新着 <small>'+f.length+'</small></button><button type="button" role="tab" data-s="run" aria-selected="'+(jobSub==='run')+'">進行中 <small>'+r.length+'</small></button></div><div class="mp" style="padding-top:4px">'+
+    scr.innerHTML=(setupBar(j)?'<div style="padding:10px 14px 0">'+setupBar(j)+'</div>':'')+'<div class="jseg" role="tablist"><button type="button" role="tab" data-s="new" aria-selected="'+(jobSub==='new')+'">新着 <small>'+f.length+'</small></button><button type="button" role="tab" data-s="run" aria-selected="'+(jobSub==='run')+'">進行中 <small>'+r.length+'</small></button></div><div class="mp" style="padding-top:4px">'+
       (jobSub==='new'?(f.length?'<div class="list">'+f.map(function(c){return '<button type="button" class="card bp" data-nc="'+c.id+'"><span class="tag">新着</span>'+(c.outA?'<span class="tag gy">エリア外</span>':c.altI?'<span class="tag gy">近い業種</span>':'')+'<b>'+esc(c.title)+'</b><span class="meta"><span>'+esc(c.place||'')+'　'+esc(c.item||c.bunya||'')+'</span></span></button>';}).join('')+'</div>':'<div class="empty">新着の依頼はありません。<br>依頼者モードで相談を投稿すると、ここに出ます（テスト版）</div>')+(j.outside?'<p class="adesc" style="margin-top:10px">対応エリアの外の依頼が'+j.outside+'件あります（マイページの「対応エリア」で変えられます）</p>':''):
       (r.length?'<div class="list">'+r.map(function(x){return '<button type="button" class="card bp" data-pb="'+x.id+'"><span class="tag"'+(x.state==='lost'||x.state==='other'||x.state==='expired'?' style="background:#DCE1DD;color:var(--sb)"':'')+'>'+PLAB(x)+'</span>'+(x.unread?'<span class="unr runr">'+x.unread+'</span>':'')+'<b>'+esc(x.c.title)+'</b><span class="meta"><span>'+(x.cname?esc(x.cname)+'さん・':'')+esc(x.c.place||'')+'</span></span>'+(x.last?'<span class="rlast'+(x.unread?' on':'')+'">'+(x.last.me?'あなた：':'')+esc(x.last.t)+'<i>'+esc(mdhm(x.last.at))+'</i></span>':'')+'</button>';}).join('')+'</div>':'<div class="empty">進行中の案件はありません</div>'))+'</div>';
-    each('.jseg button',scr,function(b){b.onclick=function(){jobSub=b.dataset.s;paintPro(PRO);};});
+    each('.jseg button',scr,function(b){b.onclick=function(){jobSub=b.dataset.s;paintPro(PRO);};});setupBind(scr);
     each('[data-nc]',scr,function(b){b.onclick=function(){newCase(f.filter(function(c){return c.id===b.dataset.nc;})[0]);};});
     each('[data-pb]',scr,function(b){b.onclick=function(){openPro(b.dataset.pb);};});
 }
@@ -2139,13 +2143,18 @@ function licGroups(){var L=PRO&&PRO.lic||[],sel=(PRO&&PRO.svc&&PRO.svc.list)||[]
   G.forEach(function(g){var rq=g.items.filter(function(x){return !x.optional;}),has=function(st){return rq.some(function(x){return x.status===st;});};g.st=!rq.length?(g.items.every(function(x){return x.status==='approved';})?'approved':'opt'):has('rejected')?'rejected':has('none')?'none':has('pending')?'pending':'approved';});
   return G;}
 /* Proのマイページ（11/23・案②）：はじめの設定／集客の設定／アカウントの設定 */
+/* はじめの設定（12/13）：必須。終わるまで案件とマイページの上に1行で出し、押すと次の設定が開く */
+function setupSteps(j){if(!j||!j.vendor)return [];var v=j.vendor,sv=j.svc&&j.svc.can,lic=j.lic&&j.lic.length;
+  return [['pf',!!v.intro],['va',!!(j.areas&&j.areas.length)]].concat(sv?[['vsv',!!j.svc.list.length]]:[]).concat(lic?[['lic',j.lic.every(function(x){return x.optional||x.status==='approved';})]]:[]);}
+function setupBar(j){var st=setupSteps(j),dn=st.filter(function(x){return x[1];}).length,n=st.length;if(!n||dn>=n)return '';
+  return '<button type="button" class="sub1" data-su="1"><span class="sub1t">はじめの設定　'+dn+' / '+n+'</span><span class="sub1g">続きを入力する ›</span><i class="sub1b"><i style="width:'+Math.round(dn/n*100)+'%"></i></i></button>';}
+function setupGo(){var st=setupSteps(PRO).filter(function(x){return !x[1];})[0];if(!st)return;var k=st[0];
+  if(k==='pf')profPane();else if(k==='va')areaPane();else if(k==='vsv')svcPane();else if(k==='lic')licPane();}
+function setupBind(el){each('[data-su]',el,function(b){b.onclick=setupGo;});}
 function proMyBlk(row){var v=PRO&&PRO.vendor||{},sv=PRO&&PRO.svc&&PRO.svc.can,lic=PRO&&PRO.lic&&PRO.lic.length;
   var bad=function(t){return '<b class="mbad">'+t+'</b>';};
-  /* はじめの設定（12/13）：残りの項目を押すと、その設定が開く */
-  var stp=[['pf','プロフィール（自己紹介の文）',!!v.intro],['va','対応エリア',!!(PRO&&PRO.areas&&PRO.areas.length)]].concat(sv?[['vsv','対応サービス',!!PRO.svc.list.length]]:[]).concat(lic?[['lic','資格の書類',PRO.lic.every(function(x){return x.optional||x.status==='approved';})]]:[]);
-  var dn=stp.filter(function(x){return x[2];}).length,n=stp.length,nf=0;try{nf=(typeof v.feats==='string'?JSON.parse(v.feats||'[]'):(v.feats||[])).length;}catch(e){}
-  return (PRO&&dn<n?'<div class="msetup"><b>はじめの設定　'+dn+' / '+n+'</b><div class="mbar"><i style="width:'+Math.round(dn/n*100)+'%"></i></div><small>残りの設定（押すと開きます）</small>'+
-      stp.map(function(x){return x[2]?'<div class="msu dn">✓ '+x[1]+'<span>済み</span></div>':'<button type="button" class="mrow msu" data-m="'+x[0]+'"><span><i class="msd"></i>'+x[1]+'</span><i>›</i></button>';}).join('')+'</div>':'')+
+  var nf=0;try{nf=(typeof v.feats==='string'?JSON.parse(v.feats||'[]'):(v.feats||[])).length;}catch(e){}
+  return setupBar(PRO)+
     '<div class="sec">集客の設定</div><div class="list mset">'+[['pf','プロフィール',PRO?(v.intro?'写真・紹介文・お店の印':bad('未設定')):'読み込み中…'],['ft','お店の印',PRO?(nf?nf+' / 5':'まだ選んでいません'):'読み込み中…'],['va','対応エリア',esc(PRO?areaSum(PRO.areas):'読み込み中…')],['blg','お役立ち情報','記事を書く・一覧'],['prc','料金設定','作業ごとの料金の目安・出張費'],['wrk','実績の写真・従業員数','プロ情報に出ます']].concat(sv?[['vsv','対応サービス',PRO.svc.pending?'追加の審査中':PRO.svc.list.length+'件']]:[]).map(row).join('')+'</div>'+
     (lic?'<div class="sec">アカウントの設定</div><div class="list mset">'+[['lic','<i class="exm">!</i> 資格の書類',licSum(PRO.lic)||'任意の書類のみ']].map(row).join('')+'</div>':'');}
 /* プロフィールの設定（案③）：写真・紹介文・特徴。緑の印はまち頼が自動で付ける */
