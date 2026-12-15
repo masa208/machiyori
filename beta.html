@@ -885,7 +885,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=149;
+var APPVER_N=150;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -2148,11 +2148,16 @@ function licGroups(){var L=PRO&&PRO.lic||[],sel=(PRO&&PRO.svc&&PRO.svc.list)||[]
 /* Proのマイページ（11/23・案②）：はじめの設定／集客の設定／アカウントの設定 */
 /* はじめの設定（12/13）：必須。終わるまで案件とマイページの上に1行で出し、押すと次の設定が開く */
 function setupSteps(j){if(!j||!j.vendor)return [];var v=j.vendor,sv=j.svc&&j.svc.can,lic=j.lic&&j.lic.length;
-  return [['pf',!!v.intro],['va',!!(j.areas&&j.areas.length)]].concat(sv?[['vsv',!!j.svc.list.length]]:[]).concat(lic?[['lic',j.lic.every(function(x){return x.optional||x.status==='approved';})]]:[]);}
+  var tp='';try{tp=(typeof v.prices==='string'?JSON.parse(v.prices||'{}'):(v.prices||{})).trip||'';}catch(e){}
+  return [['pf',!!v.intro],['va',!!(j.areas&&j.areas.length)],['trp',!!tp]].concat(sv?[['vsv',!!j.svc.list.length]]:[]).concat(lic?[['lic',j.lic.every(function(x){return x.optional||x.status==='approved';})]]:[]);}
 function setupBar(j){var st=setupSteps(j),dn=st.filter(function(x){return x[1];}).length,n=st.length;if(!n||dn>=n)return '';
   return '<button type="button" class="sub1" data-su="1"><span class="sub1t">はじめの設定　'+dn+' / '+n+'</span><span class="sub1g">続きを入力する ›</span><i class="sub1b"><i style="width:'+Math.round(dn/n*100)+'%"></i></i></button>';}
 function setupGo(){var st=setupSteps(PRO).filter(function(x){return !x[1];})[0];if(!st)return;var k=st[0];
-  if(k==='pf')profPane();else if(k==='va')areaPane();else if(k==='vsv')svcPane();else if(k==='lic')licPane();}
+  if(k==='pf')profPane();else if(k==='va')areaPane();else if(k==='vsv')svcPane();else if(k==='lic')licPane();else if(k==='trp')tripPane();}
+/* 出張費（12/15）：はじめの設定で必ず選ぶ。あとから料金設定でも変えられる */
+function tripPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>出張費</b><span>必須</span></div></div><div class="arw"><p class="qanote">見積もりに出張費をどう書くかを選んでください。立候補したときのカードと「プロ情報」に出ます。対応エリアの外の依頼では、立候補のときにもう一度選びます。あとから料金設定で変えられます。</p><div id="tpL">'+tripBtns('')+'</div><p class="warn" id="tpE" hidden></p><button type="button" class="big" id="tpS">保存する</button></div>');
+  var T='';each('[data-tr]',$('tpL'),function(b){b.onclick=function(){T=b.dataset.tr;each('[data-tr]',$('tpL'),function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});$('tpE').hidden=true;};});
+  $('tpS').onclick=function(){if(!T){$('tpE').textContent='どちらかを選んでください';$('tpE').hidden=false;return;}var bt=this;bt.disabled=true;api('proExtraSave',{trip:T}).then(function(){toast('出張費を保存しました');PRO=null;closePane();}).catch(function(e){bt.disabled=false;fail(e);});};}
 function setupBind(el){each('[data-su]',el,function(b){b.onclick=setupGo;});}
 function proMyBlk(row){var v=PRO&&PRO.vendor||{},sv=PRO&&PRO.svc&&PRO.svc.can,lic=PRO&&PRO.lic&&PRO.lic.length;
   var bad=function(t){return '<b class="mbad">'+t+'</b>';};
@@ -2392,7 +2397,7 @@ function prcPane(){setPane('<div class="ph2"><button type="button" class="bk" ar
       var rs=[].map.call($('prL').children,prcRead).filter(function(r){return r[0]||r[2]||r[3];});
       var bad=rs.filter(function(r){return !r[0]||!(r[2]>0)||(r[1]==='range'&&!(r[3]>r[2]));})[0];
       if(bad){E.textContent=!bad[0]?'作業の名前を入れてください':bad[1]==='range'?'「〇〜〇円」は、右の金額を左より大きくしてください':'金額を入れてください';E.hidden=false;return;}
-      api('proExtraSave',{prices:{rows:rs,trip:TRP}}).then(function(){toast('保存しました');closePane();}).catch(fail);};}).catch(fail);}
+      api('proExtraSave',{prices:{rows:rs,trip:TRP}}).then(function(){toast('保存しました');PRO=null;closePane();}).catch(fail);};}).catch(fail);}
 function wrkPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="もどる">‹</button><div class="pt"><b>実績の写真・従業員数</b><span>任意</span></div></div><div class="arw" id="wkB"><div class="load">読み込み中…</div></div>');
   api('proProfile').then(function(P){var B=$('wkB');if(!B)return;var im=(P.works||[]).slice(),nw=[];
     B.innerHTML='<p class="qanote">これまでの工事の写真を6枚まで出せます。依頼者が見る「プロ情報」のいちばん上に並びます。お客さまの顔や表札、住所が分かるものは写さないでください。</p><form class="pf pf2" id="wkF" novalidate><div class="lab">実績の写真（6枚まで）</div><input type="file" accept="image/*" id="wkP" multiple><div class="rf-ph" id="wkL"></div>'+
