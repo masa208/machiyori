@@ -885,7 +885,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=150;
+var APPVER_N=151;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1398,15 +1398,18 @@ function postConfirm(s){
   var photos=(s.photos||[]).slice(0,3);
   openSheet('<h3>ご依頼内容の確認</h3><p class="sp s2">この内容で、対応できる地元の専門家にご依頼をお届けします。苗字のほかのお名前とご住所の詳細は、現地調査の日程が決まるまで専門家には開示されません。</p><form class="fm" id="pcF">'+
     lnHTML('pcLn')+sNorm(s)+
+    '<label for="pc_title">タイトル <em class="rq">必須</em></label><input id="pc_title" maxlength="30" value="'+esc(s.title||'')+'" placeholder="'+(s.title?'':'タイトルを作っています…')+'"><p class="pfh" style="margin:2px 0 8px">専門家の新着一覧に出ます（30文字まで）。直してもかまいません</p>'+
     SK.map(function(k){if(k[0]==='building')return '<label for="pc_building">建物の種類</label><select id="pc_building"><option value="">わからない・選ばない</option>'+BTYPES.map(function(x){return '<option'+(s.building===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select>';return '<label for="pc_'+k[0]+'">'+k[1]+'</label>'+(k[0]==='detail'?'<textarea id="pc_'+k[0]+'" rows="3">'+esc(s[k[0]]||'')+'</textarea>':'<input id="pc_'+k[0]+'" value="'+esc(s[k[0]]||'')+'">');}).join('')+
     '<div class="pcopt"><span>オプション（ご希望の場合のみ）</span><label><input type="checkbox" id="pc_est"'+(s.estOnly&&s.estOnly!=='svy'?' checked':'')+'><b>見積もりのみ希望</b></label><label><input type="checkbox" id="pc_svy"'+(s.estOnly==='svy'?' checked':'')+'><b>現地調査のみ希望</b></label></div>'+
     '<label>現状の写真を送れます（3枚まで）</label><div class="phs" id="pcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="pcIn" hidden></label></div>'+
     '<p class="err" id="pcE" hidden></p><button class="big" type="submit" id="pcB">この内容で依頼する</button></form>');
   var pcDraw=function(){var w=$('pcPh');each('.hpw',w,function(x){x.remove();});photos.forEach(function(u,i){var sp=document.createElement('span');sp.className='hpw';sp.innerHTML='<img src="'+u+'" alt="添付する写真"><button type="button" class="hpx" aria-label="この写真を消す">×</button>';sp.querySelector('.hpx').onclick=function(){photos.splice(i,1);pcDraw();};w.insertBefore(sp,w.lastChild);});w.lastChild.hidden=photos.length>=3;};pcDraw(); /* ×で消せる（12/12） */
+  /* タイトル（12/16）：会話の内容からサーバーのAIが作る。依頼者が先に書きはじめていたら上書きしない */
+  if(!s.title){var tEd=false;$('pc_title').oninput=function(){tEd=true;};api('caseTitle',{item:s.item||'',what:s.what||'',detail:s.detail||''}).then(function(j){var el=$('pc_title');if(el&&!tEd&&!el.value&&j.title){el.value=j.title;s.title=j.title;}if(el)el.placeholder='例：エアコンの水漏れを直したい';}).catch(function(){var el=$('pc_title');if(el&&!el.value){el.value=String(s.item||s.what||'').slice(0,30);}if(el)el.placeholder='例：エアコンの水漏れを直したい';});}
   $('pc_est').onchange=function(){if(this.checked)$('pc_svy').checked=false;};$('pc_svy').onchange=function(){if(this.checked)$('pc_est').checked=false;};
   $('pcIn').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f||photos.length>=3)return;shrink(f).then(function(u){photos.push(u);pcDraw();});};
-  $('pcF').onsubmit=function(e){e.preventDefault();var lv=lnVal('pcLn');if(!lv.ok){toast(lv.msg);lv.el.focus();return;}var b=$('pcB');b.disabled=true;b.textContent='送っています…';
-    var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.scope=s.scope||'';data.addItems=s.addItems||[];
+  $('pcF').onsubmit=function(e){e.preventDefault();var lv=lnVal('pcLn');if(!lv.ok){toast(lv.msg);lv.el.focus();return;}var tt=$('pc_title').value.trim();if(!tt){$('pcE').textContent='タイトルを入れてください';$('pcE').hidden=false;$('pc_title').focus();return;}var b=$('pcB');b.disabled=true;b.textContent='送っています…';
+    var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.title=tt;
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
       .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v});})
       .then(function(j){concKeep('');hKeep(null);closeSheet();cSay(j.hold?'ご依頼を受け付けました。運営でも専門家を探しています。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎのところ、少しお時間をいただくことがあります。':''):'ご依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast('ご依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
