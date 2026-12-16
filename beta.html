@@ -885,7 +885,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=151;
+var APPVER_N=152;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1366,7 +1366,7 @@ function placeBtns(){var box=$('cl');each('.cbt',box,function(x){x.remove();});v
 /* 建物の種類は4つのどれか（11/24）。AIが「居間の窓」などを入れても、ここで詳しい内容へ移す */
 var BTYPES=['一戸建て','マンション・アパート','店舗・事務所','その他'];
 function bNorm(v){v=String(v||'').trim();if(!v)return '';if(BTYPES.indexOf(v)>=0)return v;if(/^(一戸建て?|戸建て?|一軒家|持ち家|木造(住宅)?)(（.*）)?$/.test(v))return '一戸建て';if(/^(マンション|アパート|集合住宅|団地|賃貸(マンション|アパート)?)(（.*）)?$/.test(v))return 'マンション・アパート';if(/^(店舗|事務所|オフィス|会社|工場|倉庫|お店)(（.*）)?$/.test(v))return '店舗・事務所';return '';}
-var SK=[['bunya','分野'],['what','依頼したいこと'],['place','場所'],['building','建物の種類'],['when','希望時期'],['detail','詳しい内容'],['ask','専門家に確認したいこと']];
+var SK=[['bunya','分野'],['detail','依頼したいこと'],['place','場所'],['building','建物の種類'],['when','希望時期'],['ask','専門家に確認したいこと']];
 function sNorm(s){var bn=bNorm(s.building);if(s.building&&!bn)s.detail=(s.detail?s.detail+'\n':'')+'建物・場所：'+s.building;s.building=bn;if(/^\s*(なし|特になし|特に無し|無し|ない)\s*$/.test(s.ask||''))s.ask='';return '';}
 function sheetCard(s,btns){var box=$('cl'),d=document.createElement('div');sNorm(s);d.className='mg ai2 wide';
   d.innerHTML=charaImg()+'<div class="sht">'+SK.map(function(k){return s[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(s[k[0]])+'</b></div>':'';}).join('')+estLbl(s)+'</div>';
@@ -1409,7 +1409,7 @@ function postConfirm(s){
   $('pc_est').onchange=function(){if(this.checked)$('pc_svy').checked=false;};$('pc_svy').onchange=function(){if(this.checked)$('pc_est').checked=false;};
   $('pcIn').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f||photos.length>=3)return;shrink(f).then(function(u){photos.push(u);pcDraw();});};
   $('pcF').onsubmit=function(e){e.preventDefault();var lv=lnVal('pcLn');if(!lv.ok){toast(lv.msg);lv.el.focus();return;}var tt=$('pc_title').value.trim();if(!tt){$('pcE').textContent='タイトルを入れてください';$('pcE').hidden=false;$('pc_title').focus();return;}var b=$('pcB');b.disabled=true;b.textContent='送っています…';
-    var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.title=tt;
+    var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.title=tt;data.what=tt; /* 短い「依頼したいこと」はタイトルと同じにする（AIの振り分けなどで使う・12/16） */
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
       .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v});})
       .then(function(j){concKeep('');hKeep(null);closeSheet();cSay(j.hold?'ご依頼を受け付けました。運営でも専門家を探しています。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎのところ、少しお時間をいただくことがあります。':''):'ご依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast('ご依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
@@ -2228,7 +2228,7 @@ function licCat(cat){var G=licGroups(),g=G.filter(function(x){return x.cat===cat
         .then(function(got){return api('vLicSubmit',{key:jb.x.key,lname:jb.nm,cats:c,files:got});});}))
     .then(function(rs){PRO.lic=rs[rs.length-1].lic;toast('書類を出しました。審査をお待ちください');licCat(cat);}).catch(function(e){bt.disabled=false;bt.textContent='提出する';fail(e);});};}
 function PLAB(x){return {chat:'立候補',prop:'提案の返事待ち',fixd:'現地調査',est:'見積もりの返事待ち',won:'工事',done:'完了',lost:'見送り',other:'他社で決定',expired:'連絡がなく終了'}[x.state]||x.state;}
-var SKP=[['bunya','分野'],['what','依頼したいこと'],['place','場所'],['building','建物の種類'],['when','希望時期'],['detail','詳しい内容'],['ask','確認したいこと']];
+var SKP=[['bunya','分野'],['detail','依頼したいこと'],['place','場所'],['building','建物の種類'],['when','希望時期'],['ask','確認したいこと']];
 function newCase(c){openSheet('<h3>'+esc(c.title)+'</h3><div class="sht">'+SKP.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('')+estLbl(c)+'</div><p class="note2">立候補すると、依頼者とチャットできます。'+(c.estOnly?'この依頼は「'+(c.estOnly==='svy'?'現地調査だけ':'見積もりだけ')+'」なので、立候補料はかかりません。':'依頼者からメッセージが届くと、立候補料（500円）がかかります。')+'</p><button type="button" class="big" id="bidB" style="background:#2F6B45">立候補する</button>');
   $('bidB').onclick=function(){bidMsg(c);};}
 /* 立候補するときは、最初のメッセージを書いてもらう（依頼者の一覧で、業者ごとのあいさつとして見せる・11/23） */
