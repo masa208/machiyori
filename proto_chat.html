@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer}
 /* 相談画面 */
 .cp{position:fixed;left:0;right:0;top:0;height:100%;z-index:20;background:#F5F6F4;display:none;flex-direction:column;max-width:480px;margin:0 auto}
 .cp.open{display:flex}
-.cp-hd{display:flex;align-items:center;padding:max(8px,env(safe-area-inset-top)) 8px 8px;background:#fff;border-bottom:1px solid #E6E9E6;flex-shrink:0}
+.cp-hd{position:relative;z-index:5;display:flex;align-items:center;padding:max(8px,env(safe-area-inset-top)) 8px 8px;background:#fff;border-bottom:1px solid #E6E9E6;flex-shrink:0}
 .cp-hd button{border:0;background:none;font-size:26px;width:44px;height:40px;color:#66706A;line-height:1}
 .cp-hd b{flex:1;text-align:center;font-size:15px}
 .cp-top{flex-shrink:0;order:2;padding:0 12px calc(10px + env(safe-area-inset-bottom));margin-top:-80px;position:relative;z-index:2;pointer-events:none}.cp-top .card{pointer-events:auto}
@@ -77,6 +77,7 @@ button{font:inherit;cursor:pointer}
   <div class="nav"><span>ホーム</span><span>依頼する</span><span>マイページ</span></div>
 </div>
 
+<input id="px" type="text" aria-hidden="true" tabindex="-1" style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0">
 <div class="cp" id="cp" role="dialog" aria-label="まちこに相談">
   <div class="cp-hd"><button type="button" id="back" aria-label="戻る">‹</button><b>まちこに相談</b><span style="width:44px"></span></div>
   <div class="cp-top"><div class="card"><img class="chara" src="chara.png" alt=""><span class="tail"></span><span class="nm">まちこ</span>
@@ -112,12 +113,18 @@ function flip(from,to,el,rev,done){var a=from,b=to,dx=a.left-b.left,dy=a.top-b.t
   var k=[{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+')'},{transform:'none'}];if(rev)k.reverse();
   el.style.transformOrigin='top left';var an=el.animate(k,{duration:RM?1:440,easing:EZ,fill:rev?'forwards':'none'});an.onfinish=function(){if(done)done();};}
 function fade(els,rev,ms){els.forEach(function(e){var k=[{opacity:0},{opacity:1}];if(rev)k.reverse();e.animate(k,{duration:RM?1:ms,easing:'ease-out',fill:rev?'forwards':'none'});});}
-function open(){var cp=$('cp'),hc=hcard(),from=hc.getBoundingClientRect();step=0;busy=false;$('log').innerHTML='';$('cm').innerHTML=OPEN;$('cc').innerHTML='';cp.classList.remove('chat');cp.classList.add('open');fit();
-  $('cq').value='';$('cq').placeholder='お困りごとを入力';$('cq').focus({preventScroll:true});document.body.style.overflow='hidden';
-  hc.style.visibility='hidden';
-  cp.animate([{backgroundColor:'rgba(245,246,244,0)'},{backgroundColor:'rgba(245,246,244,1)'}],{duration:RM?1:300,easing:'ease-out'});
+function open(){var cp=$('cp'),hc=hcard(),from=hc.getBoundingClientRect(),cc=ccard();step=0;busy=false;$('log').innerHTML='';$('cm').innerHTML=OPEN;$('cc').innerHTML='';cp.classList.remove('chat');
+  $('px').focus({preventScroll:true}); /* 先にダミーの入力欄でキーボードを出しておく（iPhoneは押した瞬間しかキーボードを出せない） */
+  cp.classList.add('open');fit();$('cq').value='';$('cq').placeholder='お困りごとを入力';document.body.style.overflow='hidden';hc.style.visibility='hidden';
+  cp.animate([{backgroundColor:'rgba(245,246,244,0)'},{backgroundColor:'rgba(245,246,244,1)'}],{duration:RM?1:300,easing:'ease-out',fill:'none'});
   fade([document.querySelector('.cp-hd'),$('log')],false,320);
-  flip(from,ccard().getBoundingClientRect(),ccard(),false);}
+  /* キーボードが出きって画面の高さが決まるまで、ブロックはホームの位置で待つ */
+  var t0=cc.getBoundingClientRect(),dx=from.left-t0.left,dy=from.top-t0.top,sx=from.width/t0.width;cc.style.transformOrigin='top left';cc.style.transform='translate('+dx+'px,'+dy+'px) scale('+sx+')';
+  var go=false,start=function(){if(go)return;go=true;fit();cc.style.transform='';var to=cc.getBoundingClientRect();
+    flip(from,to,cc,false,function(){$('cq').focus({preventScroll:true});});};
+  var t1=Date.now(),last=t1,moved=false,vv=window.visualViewport,h=vv?vv.height:0,iv=setInterval(function(){var nh=vv?vv.height:0;if(nh!==h){h=nh;last=Date.now();moved=true;fit();}
+    if((moved&&Date.now()-last>160)||(!moved&&Date.now()-t1>650)){clearInterval(iv);start();}},40);
+  setTimeout(function(){clearInterval(iv);start();},900);}
 function close(){var cp=$('cp'),hc=hcard();document.activeElement&&document.activeElement.blur();
   if(cp.classList.contains('chat')){cp.classList.remove('open');hc.style.visibility='';document.body.style.overflow='';return;}
   var to=hc.getBoundingClientRect(),cc=ccard();
