@@ -892,7 +892,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=160;
+var APPVER_N=161;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -2178,7 +2178,7 @@ function proMyBlk(row){var v=PRO&&PRO.vendor||{},sv=PRO&&PRO.svc&&PRO.svc.can,li
     '<div class="sec">集客の設定</div><div class="list mset">'+[['pf','プロフィール',PRO?(v.intro?'写真・自己紹介文・特徴':bad('未設定')):'読み込み中…'],['ft','サービスの特徴',PRO?(nf?nf+' / 5':'未選択'):'読み込み中…'],['va','対応エリア',esc(PRO?areaSum(PRO.areas):'読み込み中…')],['blg','お役立ち情報','記事の作成・一覧'],['prc','料金設定','作業ごとの料金の目安・出張費'],['wrk','実績の写真・従業員数','専門家情報に表示']].concat(sv?[['vsv','対応サービス',PRO.svc.pending?'追加の審査中':PRO.svc.list.length+'件']]:[]).map(row).join('')+'</div>'+
     (lic?'<div class="sec">アカウントの設定</div><div class="list mset">'+[['lic','<i class="exm">!</i> 資格の書類',licSum(PRO.lic)||'任意書類のみ']].map(row).join('')+'</div>':'');}
 /* プロフィールの設定（案③）：写真・自己紹介文・特徴。緑の印はまち頼が自動で付ける */
-function profPane(focus){setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>プロフィール</b><span>依頼者に見える内容です</span></div></div><div class="arw"><div class="empty">読み込み中…</div></div>');
+function profPane(focus){setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>プロフィール</b><span>依頼者に表示される内容です</span></div></div><div class="arw"><div class="empty">読み込み中…</div></div>');
   api('proProfile').then(function(P){var ph=P.photo,du='',FMX=P.FMAX||5,FCD=P.FCARD||3;
     /* サービスの特徴（12/13）：種類ごとに選ぶ・5つまで・先頭3つが応募カードに出る */
     var drawF=function(){var B=$('pfFt');if(!B)return;var n=P.feats.length;
@@ -2551,7 +2551,7 @@ if(SU.tm){clearInterval(SU.tm);SU.tm=0;}var st=SU_STEPS[SU.i],inStep=SU_STEPS.fi
   pane.innerHTML='<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>専門家として登録</b><span>中断しても、続きから再開できます</span></div></div>'+
     '<div class="sustep"><span><em>Step '+st[0]+' / 3</em> '+st[1]+'</span><small>'+(SU_STEPS.length-1-SU.i?'あと'+(SU_STEPS.length-1-SU.i)+'画面':'これで最後です')+'</small><div class="subar"><i style="width:'+((SU.i+1)/SU_STEPS.length*100)+'%"></i></div></div>'+
     '<div class="arw su"><h3 class="suh">'+st[2]+'</h3>'+suBody(SU.i)+'<p class="warn" id="suW" hidden></p></div>'+
-    '<div class="njbar"><button type="button" class="ghost" id="suB">'+(SU.i>1?'戻る':'やめる')+'</button><button type="button" class="big" id="suN">'+(SU.i===SU_STEPS.length-1?'登録を申し込む':'次へ')+'</button></div>';
+    '<div class="njbar"><button type="button" class="ghost" id="suB">'+(SU.i>1?'戻る':'中断')+'</button><button type="button" class="big" id="suN">'+(SU.i===SU_STEPS.length-1?'登録を申し込む':'次へ')+'</button></div>';
   pane.classList.add('on');pane.querySelector('.arw').scrollTop=0;suStore();
   var back=function(){if(SU.tm){clearInterval(SU.tm);SU.tm=0;}if(SU.i<=1){pane.classList.remove('on');return;}suSave();SU.i--;if(SU.i===2&&ME&&ME.email&&SU.d.mail===String(ME.email).toLowerCase())SU.i--;suDraw();};
   pane.querySelector('.bk').onclick=back;$('suB').onclick=back;
