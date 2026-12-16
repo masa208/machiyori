@@ -892,7 +892,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{fo
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* 新しい版が出ていたら自動で読み直す（ページの写しが古いまま残るのを防ぐ） */
-var APPVER_N=156;
+var APPVER_N=157;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -2182,14 +2182,14 @@ function profPane(focus){setPane('<div class="ph2"><button type="button" class="
   api('proProfile').then(function(P){var ph=P.photo,du='',FMX=P.FMAX||5,FCD=P.FCARD||3;
     /* サービスの特徴（12/13）：種類ごとに選ぶ・5つまで・先頭3つが立候補カードに出る */
     var drawF=function(){var B=$('pfFt');if(!B)return;var n=P.feats.length;
-      B.innerHTML=(P.FEATG||[{g:'',f:P.FEATS}]).map(function(G){return '<div class="pfg">'+esc(G.g)+'</div><div class="pfch">'+G.f.map(function(f){return '<button type="button" class="'+(P.feats.indexOf(f)>=0?'on':'')+'" data-f="'+esc(f)+'" aria-pressed="'+(P.feats.indexOf(f)>=0)+'">'+esc(f)+'</button>';}).join('')+'</div>';}).join('')+
+      var INS=P.ins==='入っている';B.innerHTML='<div class="pfg">損害賠償保険（5つの枠とは別・入っていればカードにいつも出ます）</div><div class="pfch"><button type="button" data-ins1 class="'+(INS?'on':'')+'" aria-pressed="'+INS+'">損害賠償保険に入っている</button></div>'+(P.FEATG||[{g:'',f:P.FEATS}]).map(function(G){return '<div class="pfg">'+esc(G.g)+'</div><div class="pfch">'+G.f.map(function(f){return '<button type="button" class="'+(P.feats.indexOf(f)>=0?'on':'')+'" data-f="'+esc(f)+'" aria-pressed="'+(P.feats.indexOf(f)>=0)+'">'+esc(f)+'</button>';}).join('')+'</div>';}).join('')+
         '<div class="pfsel"><div class="pfsh">選んだ印　<b>'+n+' / '+FMX+'</b></div>'+(n?P.feats.map(function(f,i){return '<div class="pfsr"><span>'+esc(f)+'</span>'+(i<FCD?'<em>✓ カードに出る</em>':'<button type="button" class="undo" data-up="'+i+'">カードに出す</button>')+'</div>';}).join('')+'<p class="pfh">「✓ カードに出る」の'+FCD+'つが、立候補したときのカードに出ます。全部の特徴はプロフィールに出ます</p>':'<p class="pfh">まだ選んでいません</p>')+'</div>';
       each('[data-f]',B,function(b){b.onclick=function(){var f=b.dataset.f,i=P.feats.indexOf(f);if(i>=0)P.feats.splice(i,1);else{if(P.feats.length>=FMX){toast('サービスの特徴は'+FMX+'つまでです。どれかを外してください');return;}P.feats.push(f);}drawF();};});
+      each('[data-ins1]',B,function(b){b.onclick=function(){P.ins=P.ins==='入っている'?'':'入っている';drawF();};});
       each('[data-up]',B,function(b){b.onclick=function(){var i=+b.dataset.up,f=P.feats.splice(i,1)[0];P.feats.splice(FCD-1,0,f);drawF();};});};
     var draw=function(){var av=du||ph?'<img class="vav" src="'+esc(du||ph)+'" alt="">':'<span class="vav in">'+esc(String(P.name||'業').charAt(0))+'</span>';
       pane.querySelector('.arw').innerHTML='<div class="pfm"><div class="pflb">写真 <span class="op">任意</span></div><div class="pfpic">'+av+'<div><label class="pfbtn">写真を選ぶ<input type="file" accept="image/*" id="pfF" hidden></label>'+(du||ph?'<button type="button" class="undo" id="pfX">写真を外す</button>':'')+'<p class="pfh">顔写真か会社のロゴ。顔が見えると安心して選ばれやすくなります</p></div></div>'+
         '<div class="pflb">依頼者に表示する名前 <span class="rq2">必須</span></div><input id="pfN" maxlength="30" value="'+esc(P.name)+'" class="pfin"><p class="pfh">屋号・会社名など。30文字まで</p>'+
-        '<div class="pflb">損害賠償保険 <span class="rq2">必須</span></div><div class="pfch pfins">'+['入っている','入っていない'].map(function(x){return '<button type="button" data-ins="'+x+'" class="'+(P.ins===x?'on':'')+'">'+x+'</button>';}).join('')+'</div><p class="pfh">「入っている」を選ぶと、依頼者に「損害賠償保険あり（申告）」と表示されます</p>'+
         '<div class="pflb">自己紹介の文 <span class="rq2">必須</span></div><p class="pfh" style="margin-top:0">立候補したときに、依頼者へ最初に届くメッセージです（頭に「〇〇様、はじめまして。」が付きます）</p><textarea id="pfI" rows="8" maxlength="400" placeholder="例：松本市で30年、窓・サッシとリフォームを中心に請け負っています。小さな修理でもお気軽にご相談ください。">'+esc(P.intro)+'</textarea><p class="pfh">400文字まで。電話番号・メール・URLは書けません</p><button type="button" class="undo" id="pfG" style="margin-left:0">質問に答えて、自動で作り直す</button>'+
         '<div class="pflb">サービスの特徴 <span class="op">任意・'+FMX+'つまで</span></div><p class="pfh" style="margin-top:0">依頼者がプロを選ぶときに見る情報です。当てはまるものを'+FMX+'つまで選んでください。本当のことだけ選んでください。違っていた場合は、運営が外すことがあります</p><div id="pfFt"></div>'+
         '<div class="pflb">まち頼が付ける印 <span class="op">自動</span></div><div class="pfauto">本人確認済み／資格確認済み／まち頼で完了◯件 は、書類や記録をもとに、まち頼が自動で付けます。自分では選べません。<br>今の印：'+((P.card.facts||[]).length?esc(P.card.facts.join('・')):'まだありません')+'</div></div>'+
@@ -2198,10 +2198,8 @@ function profPane(focus){setPane('<div class="ph2"><button type="button" class="
       var x=$('pfX');if(x)x.onclick=function(){du='';ph='';draw();};
       drawF();
       $('pfI').oninput=function(){P.intro=this.value;};$('pfG').onclick=function(){introSetup(P,function(t){P.intro=t;draw();},1);};$('pfN').oninput=function(){P.name=this.value;};
-      each('[data-ins]',pane,function(b){b.onclick=function(){P.ins=b.dataset.ins;each('[data-ins]',pane,function(x){x.classList.toggle('on',x===b);});};});
       $('pfS').onclick=function(){var e=$('pfE'),btn=this;e.hidden=true;btn.disabled=true;btn.textContent='保存しています…';
-        if(!P.ins){btn.disabled=false;btn.textContent='保存する';e.textContent='損害賠償保険に入っているかを選んでください';e.hidden=false;return;}
-        var d={name:$('pfN').value,ins:P.ins,intro:$('pfI').value,feats:P.feats,exp:P.exp||'',best:P.best||[]};if(du)d.dataUrl=du;else if(!ph)d.photo='';
+        var d={name:$('pfN').value,ins:P.ins==='入っている'?'入っている':'',intro:$('pfI').value,feats:P.feats,exp:P.exp||'',best:P.best||[]};if(du)d.dataUrl=du;else if(!ph)d.photo='';
         api('proProfileSave',d).then(function(){toast('プロフィールを保存しました');PRO=null;closePane();}).catch(function(x){btn.disabled=false;btn.textContent='保存する';e.textContent=(x&&x.message)||'保存できませんでした';e.hidden=false;});};};
     draw();if(focus==='ft'){var ft=$('pfFt');if(ft&&ft.previousElementSibling&&ft.previousElementSibling.previousElementSibling)ft.previousElementSibling.previousElementSibling.scrollIntoView({block:'start'});}}).catch(function(e){fail(e);closePane();});}
 function licPane(){api('proHome').then(function(j){PRO=j;licDraw();}).catch(function(){licDraw();});}
@@ -2532,7 +2530,7 @@ function genIntro(o){var sv=(o.svc||[]).slice(0,3),best=(o.best||[]).slice(0,2),
 function introBox(t,hl){var h=esc(t);if(hl)h=h.replace(esc(hl),'<mark>'+esc(hl)+'</mark>');return '<div class="inbx">はじめまして。'+h+'</div>';}
 function suChips(root){each('.suc',root,function(g){each('button',g,function(b){b.onclick=function(){var mx=+g.dataset.max||1,d=SU?SU.d:null;if(mx===1){each('button',g,function(x){x.classList.toggle('on',x===b);});}else{if(!b.classList.contains('on')&&g.querySelectorAll('.on').length>=mx)return toast(mx+'つまで選べます');b.classList.toggle('on');}
   var vals=Array.prototype.map.call(g.querySelectorAll('.on'),function(x){return x.dataset.v;});if(d&&root===pane)d[g.dataset.g]=mx===1?(vals[0]||''):vals;if(g.onpick)g.onpick(vals);};});});}
-var SU=null,SU_STEPS=[[1,'事業者の情報','会員の確認'],[1,'事業者の情報','基本情報'],[1,'事業者の情報','メールの確認'],[1,'事業者の情報','利用規約'],[2,'仕事の設定','対応サービス'],[2,'仕事の設定','営業日と経験'],[2,'仕事の設定','会社情報'],[2,'仕事の設定','対応エリア'],[3,'確認と提出','保険と補償'],[3,'確認と提出','自己紹介の文'],[3,'確認と提出','重要事項の確認'],[3,'確認と提出','書類の提出'],[3,'確認と提出','お支払いカード']];
+var SU=null,SU_STEPS=[[1,'事業者の情報','会員の確認'],[1,'事業者の情報','基本情報'],[1,'事業者の情報','メールの確認'],[1,'事業者の情報','利用規約'],[2,'仕事の設定','対応サービス'],[2,'仕事の設定','営業日と経験'],[2,'仕事の設定','会社情報'],[2,'仕事の設定','対応エリア'],[3,'確認と提出','自己紹介の文'],[3,'確認と提出','重要事項の確認'],[3,'確認と提出','書類の提出'],[3,'確認と提出','お支払いカード']];
 var SU_AC={u_nm:'organization',u_zip:'postal-code',u_ad:'address-line1',u_bl:'address-line2',u_ln:'family-name',u_fn:'given-name',u_tel:'tel',u_mail:'email',u_mln:'family-name',u_mfn:'given-name',u_mtel:'tel',u_pn:'organization'};
 var SU_ERR=[[/電話番号/,['u_tel','u_mtel']],[/メールアドレス/,['u_mail']],[/郵便番号/,['u_zip']],[/ふりがな/,['u_lk','u_fk']],[/インボイス/,['u_inv2']],[/法人番号/,['u_corp']],[/会社名/,['u_pn']]];
 function suKey(){return 'mchy_su_'+(ME&&ME.id||'');}
@@ -2543,7 +2541,7 @@ function vendorSignup(){try{localStorage.removeItem('mchy_biz');}catch(e){}close
   SU=sv&&sv.d?{i:sv.i||0,d:sv.d,resumed:sv.i>0}:{i:0,d:{svc:[],area:[],days:[1,2,3,4,5,6],from:'8:00',to:'18:00',exp:10,emp:3,agree:[],tos:false,ins:'',dmg:'',docs:{}}};
   var allSv=[].concat.apply([],SVC.map(svItems));SU.d.svc=(SU.d.svc||[]).filter(function(x){return allSv.indexOf(x)>=0;}); // 一覧が変わったときの古い名前を外す
   if(!SU.d.allc)SU.d.allc=[];
-  if(!SU.i)SU.i=1; // 会員の確認の画面は使わない（会員は会員の入口で確認済み・11/22）
+  if(!SU.i)SU.i=1;if(SU.i>=SU_STEPS.length)SU.i=SU_STEPS.length-1; /* 12/16：保険と補償の画面を外した */ // 会員の確認の画面は使わない（会員は会員の入口で確認済み・11/22）
   var mm=HOME&&HOME.meMember;if(mm&&!SU.d.ln){SU.d.ln=mm.ln;SU.d.fn=mm.fn;SU.d.lk=mm.lk;SU.d.fk=mm.fk;SU.d.tel=mm.tel;SU.d.nm=SU.d.nm||mm.company;if(!SU.d.yago&&!SU.d.cname){SU.d.yago=mm.company;SU.d.cname=mm.company;}}
   if(!SU.d.mail&&ME&&ME.email)SU.d.mail=ME.email;if(SU.d.mailok&&SU.d.mailok!==SU.d.mail)SU.d.mailok='';suDraw();}
 function suStore(){if(SU&&SU.noStore)return;try{localStorage.setItem(suKey(),JSON.stringify({i:SU.i,d:SU.d}));}catch(e){}}
@@ -2642,20 +2640,18 @@ function suBody(i){var d=SU.d;
     '<div class="lab">従業員数 <em class="rq">必須</em></div><div class="surg"><input type="range" id="u_emp" min="1" max="100" value="'+d.emp+'"><b><span id="u_empv">'+d.emp+'</span> 人</b></div><p class="pc-n">営業日と時間は、依頼者が現地調査の候補日を選ぶときの目安になります。</p><p class="pc-n">従業員数は、依頼者には表示されません（運営の確認用です）。</p>';}
   if(i===6)return '<p class="note2" style="margin-top:0">依頼者に表示する名前です。写真・自己紹介・実績などは、登録のあとマイページで入れられます。</p><form class="pf pf2" onsubmit="return false">'+'<div class="lab">依頼者に表示する名前</div><div class="pnv" id="pnV">'+esc(d.pn||d.nm)+'</div><button type="button" class="pnchg" id="pnC"'+(d.pn&&d.pn!==d.nm?' hidden':'')+'>依頼者に表示する名前を変える</button><div id="pnE"'+(d.pn&&d.pn!==d.nm?'':' hidden')+'>'+suFld('u_pn','表示する名前',1,d.pn||d.nm,'')+'</div>'+urlBlock(svCatsOf(d.svc).length>0,d.urls)+'</form>';
   if(i===7)return '<p class="note2" style="margin-top:0">仕事を受けられる市町村を選んでください。この地域の依頼が届きます。</p>'+areaPicker(d.area);
-  if(i===8)return '<form class="pf pf2" onsubmit="return false"><div class="lab">損害賠償保険に入っていますか？ <em class="rq">必須</em></div>'+['入っている','入っていない'].map(function(x){return '<label class="agr"><input type="radio" name="u_ins" value="'+x+'"'+(d.ins===x?' checked':'')+'><span>'+x+'</span></label>';}).join('')+
-    '<div class="lab">作業中に、過失で物を汚したり壊したりしたときの対応 <em class="rq">必須</em></div>'+['依頼者と話し合い、実費を弁償する（保険を使う場合を含む）','自社で修繕する'].map(function(x){return '<label class="agr"><input type="radio" name="u_dmg" value="'+x+'"'+(d.dmg===x?' checked':'')+'><span>'+x+'</span></label>';}).join('')+'</form>';
-  if(i===9){var G=genIntro({pn:d.pn||d.nm,city:d.city,svc:d.svc,exp:d.expR,best:d.best,ins:d.ins});if(!d.introEdit)d.intro=G.text;
+  if(i===8){var G=genIntro({pn:d.pn||d.nm,city:d.city,svc:d.svc,exp:d.expR,best:d.best,ins:d.ins});if(!d.introEdit)d.intro=G.text;
     return '<p class="note2" style="margin-top:0">立候補したときに、依頼者へ最初に届くメッセージになります。登録の内容から自動で作りました。</p>'+introBox(d.intro,d.introEdit?'':G.hl)+
       '<p class="sudnote">'+(d.introEdit?'自分で直した文です。':'黄色の部分が、経験年数と得意なものから入る文です。')+'</p><div class="intx"><button type="button" class="lnk" id="inE">文を直す ›</button>'+(d.introEdit?'<button type="button" class="lnk" id="inR">自動の文に戻す</button>':'')+'</div>'+
       '<textarea id="u_intro" rows="9" maxlength="400" hidden>'+esc(d.intro)+'</textarea><p class="pc-n">あとからマイページの「プロフィール」でも直せます。電話番号・メール・URLは書けません。</p>';}
-  if(i===10)return '<p class="note2" style="margin-top:0">下にスクロールして、すべて読んでください。</p><div class="agbox" tabindex="0">'+AGREE.map(function(t,k){return '<p><b>'+(k+1)+'.</b> '+t+'</p>';}).join('')+'</div><label class="agr obag"><input type="checkbox" id="u_agall"'+(d.agree.length===AGREE.length?' checked':'')+'><span>上の重要事項をすべて確認し、同意します</span></label>';
-  if(i===11){var lks=suLocks();return '<form class="pf pf2" onsubmit="return false">'+
+  if(i===9)return '<p class="note2" style="margin-top:0">下にスクロールして、すべて読んでください。</p><div class="agbox" tabindex="0">'+AGREE.map(function(t,k){return '<p><b>'+(k+1)+'.</b> '+t+'</p>';}).join('')+'</div><label class="agr obag"><input type="checkbox" id="u_agall"'+(d.agree.length===AGREE.length?' checked':'')+'><span>上の重要事項をすべて確認し、同意します</span></label>';
+  if(i===10){var lks=suLocks();return '<form class="pf pf2" onsubmit="return false">'+
     '<div class="lab">本人確認書類 <em class="rq">必須</em></div>'+ID_T.map(function(t){return '<label class="agr"><input type="radio" name="u_idt" value="'+t[0]+'"'+(d.idt===t[0]?' checked':'')+'><span>'+t[1]+'</span></label>';}).join('')+
     '<div id="idD"'+(d.idt?'':' hidden')+'>'+suDocRow('id','表面',1,'')+'<div id="idB"'+(d.idt==='my'?' hidden':'')+'>'+suDocRow('idb','裏面',1,'')+'</div><p class="warn" id="idMy"'+(d.idt==='my'?'':' hidden')+'>マイナンバーカードは表面だけを出してください。裏面には個人番号が書かれているため、出さないでください。</p></div><p class="pc-n">運営の確認にだけ使い、確認が終わったら削除します。</p>'+
     (d.kind==='法人'?suDocRow('reg','履歴事項全部証明書（発行から3か月以内）',1,''):'')+
     (lks.length?'<div class="pmg"><b>初期登録後、マイページから下記の資料を提出してください。</b><ul style="margin:6px 0 0;padding-left:18px;font-size:calc(14px*var(--fz,1))">'+svDocs().map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>':'')+
 '<div class="lab" style="margin-top:18px">そのほかの資格・許可の書類</div><p class="pc-n" style="margin-top:0">登録した作業に付随して資格・許可が必要になることがあります（例：防犯カメラの設置で配線の工事を伴うときは電気工事の資格）。持っている資格・許可の書類があれば、ここに出してください。何枚でも選べます。あとからマイページ＞資格の書類でも出せます。</p>'+suDocRow('ext','資格証・許可証',0,'',1)+'<p class="pc-n">写真は、文字が読める画質のまま自動で小さくして送ります（大きさの心配はいりません）。PDFは1つ8MBまでです。提出した書類は、運営だけが見られる場所に保存します。</p></form>';}
-  if(i===12)return '<p class="note2" style="margin-top:0">立候補料と紹介手数料のお支払いに使うカードを登録します。カード番号はまち頼には保存されず、決済会社（Stripe）が管理します。</p><button type="button" class="big" id="u_card">'+(d.card?'✓ 登録済み（テスト版の見本）':'カードを登録する（テスト版は見本）')+'</button><p class="pc-n">テスト版ではカードの登録はしません。ボタンを押すと「登録済み」になります。登録しても、依頼者から連絡が来るまで料金はかかりません。</p>';
+  if(i===11)return '<p class="note2" style="margin-top:0">立候補料と紹介手数料のお支払いに使うカードを登録します。カード番号はまち頼には保存されず、決済会社（Stripe）が管理します。</p><button type="button" class="big" id="u_card">'+(d.card?'✓ 登録済み（テスト版の見本）':'カードを登録する（テスト版は見本）')+'</button><p class="pc-n">テスト版ではカードの登録はしません。ボタンを押すと「登録済み」になります。登録しても、依頼者から連絡が来るまで料金はかかりません。</p>';
   return '';}
 /* 郵便番号→住所：まずブラウザから郵便番号検索（zipcloud）、だめならサーバー経由 */
 function zipLookup(z){return new Promise(function(ok,ng){var cb='zc'+Date.now(),sc=document.createElement('script'),done=false,fin=function(){done=true;try{delete window[cb];}catch(e){window[cb]=undefined;}sc.remove();};
@@ -2679,11 +2675,11 @@ function suBind(i){var d=SU.d;
   if(i===6&&$('pnC'))$('pnC').onclick=function(){this.hidden=true;$('pnE').hidden=false;$('u_pn').focus();};
   if(i===5){each('.sud',pane,function(b){b.onclick=function(){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));};});suChips(pane);$('u_emp').oninput=function(){$('u_empv').textContent=this.value;};}
   if(i===7)bindArea(pane);
-  if(i===9){$('inE').onclick=function(){this.hidden=true;$('u_intro').hidden=false;pane.querySelector('.inbx').hidden=true;$('u_intro').focus();};var r=$('inR');if(r)r.onclick=function(){d.introEdit=false;suDraw();};}
+  if(i===8){$('inE').onclick=function(){this.hidden=true;$('u_intro').hidden=false;pane.querySelector('.inbx').hidden=true;$('u_intro').focus();};var r=$('inR');if(r)r.onclick=function(){d.introEdit=false;suDraw();};}
 
-  if(i===11)each('[data-doc]',pane,function(inp){inp.addEventListener('change',function(){suUp(inp);});});
-  if(i===11)each('[name=u_idt]',pane,function(r){r.onchange=function(){suIdSw();SU.d.idt=r.value;each('[data-doc^=id]',pane,function(inp){if(inp.files.length&&!(inp.dataset.doc==='idb'&&r.value==='my'))suUp(inp);});if(r.value==='my'){var b=pane.querySelector('[data-doc=idb]');if(b){b.value='';b.dispatchEvent(new Event('change'));}}};});
-  if(i===12)$('u_card').onclick=function(){d.card=1;suStore();this.textContent='✓ 登録済み（テスト版の見本）';};}
+  if(i===10)each('[data-doc]',pane,function(inp){inp.addEventListener('change',function(){suUp(inp);});});
+  if(i===10)each('[name=u_idt]',pane,function(r){r.onchange=function(){suIdSw();SU.d.idt=r.value;each('[data-doc^=id]',pane,function(inp){if(inp.files.length&&!(inp.dataset.doc==='idb'&&r.value==='my'))suUp(inp);});if(r.value==='my'){var b=pane.querySelector('[data-doc=idb]');if(b){b.value='';b.dispatchEvent(new Event('change'));}}};});
+  if(i===11)$('u_card').onclick=function(){d.card=1;suStore();this.textContent='✓ 登録済み（テスト版の見本）';};}
 function suSave(check){var d=SU.d,i=SU.i,v=function(id){var e=$(id);return e?e.value.trim():'';},need=function(ids){return ids.some(function(id){return !v(id);});};
   if(i===0){d.mln=v('u_mln');d.mfn=v('u_mfn');d.mtel=z2h(v('u_mtel')).replace(/[^0-9]/g,'');if(check&&(!d.mln||!d.mfn||!d.mtel))return 'お名前と電話番号を入れてください';}
   if(i===1){var kr=pane.querySelector('[name=u_kind]:checked');d.kind=kr?kr.value:'個人事業主';['yago','cname','rtitle','cln','cfn','zip','pref','city','ad','bl','ln','fn','lk','fk','tel','mail','inv2'].forEach(function(k){d[k]=v('u_'+k);});d.corp=z2h(v('u_corp')).replace(/[\s\-ー－]/g,'');d.same=$('u_same').checked;
@@ -2695,14 +2691,13 @@ function suSave(check){var d=SU.d,i=SU.i,v=function(id){var e=$(id);return e?e.v
   if(i===5){d.days=Array.prototype.filter.call(pane.querySelectorAll('.sud'),function(b){return b.classList.contains('on');}).map(function(b){return +b.dataset.d;});d.from=v('u_from');d.to=v('u_to');d.emp=+v('u_emp');if(check&&!d.days.length)return '曜日を1つ以上選んでください';if(check&&!d.expR)return '仕事を始めて何年か選んでください';if(check&&parseInt(d.from)>=parseInt(d.to))return '終わりの時間を、始まりより後にしてください';}
   if(i===6){d.pn=v('u_pn')||d.nm;d.base=d.city;d.urls=urlRead(pane);if(check){var ue=svCatsOf(d.svc).length?urlErr(d.urls):'';if(ue)return ue;if(!d.pn)return '会社名・屋号を入れてください';var why=hasContact(d.pn);if(why)return '「会社名・屋号」に'+why+'があります。公開の欄には書けません';}}
   if(i===7){d.area=Array.prototype.filter.call(pane.querySelectorAll('.arc'),function(c){return c.checked;}).map(function(c){return c.value;});if(check&&!d.area.length)return '市町村を1つ以上選んでください';}
-  if(i===8){var a=pane.querySelector('[name=u_ins]:checked'),b2=pane.querySelector('[name=u_dmg]:checked');d.ins=a?a.value:'';d.dmg=b2?b2.value:'';if(check){if(!d.ins||!d.dmg)return 'すべての質問に答えてください';}}
-  if(i===9){var ta=$('u_intro');if(ta&&!ta.hidden){var tv=ta.value.trim();if(tv!==d.intro){d.intro=tv;d.introEdit=true;}}if(check){if(!d.intro)return '自己紹介の文を入れてください';if(d.intro.length>400)return '自己紹介の文は400文字までです';var wy=hasContact(d.intro);if(wy)return '自己紹介の文に'+wy+'があります。書けません';}}
-  if(i===10){d.agree=$('u_agall').checked?AGREE.map(function(x,k){return k;}):[];if(check&&!d.agree.length)return '重要事項を確認して、同意にチェックを入れてください';}
-  if(i===11){var it=pane.querySelector('[name=u_idt]:checked');var oldT=d.idt;d.idt=it?it.value:'';if(oldT&&oldT!==d.idt){delete d.docs.id;delete d.docs.idb;}if(d.idt==='my')delete d.docs.idb;
+  if(i===8){var ta=$('u_intro');if(ta&&!ta.hidden){var tv=ta.value.trim();if(tv!==d.intro){d.intro=tv;d.introEdit=true;}}if(check){if(!d.intro)return '自己紹介の文を入れてください';if(d.intro.length>400)return '自己紹介の文は400文字までです';var wy=hasContact(d.intro);if(wy)return '自己紹介の文に'+wy+'があります。書けません';}}
+  if(i===9){d.agree=$('u_agall').checked?AGREE.map(function(x,k){return k;}):[];if(check&&!d.agree.length)return '重要事項を確認して、同意にチェックを入れてください';}
+  if(i===10){var it=pane.querySelector('[name=u_idt]:checked');var oldT=d.idt;d.idt=it?it.value:'';if(oldT&&oldT!==d.idt){delete d.docs.id;delete d.docs.idb;}if(d.idt==='my')delete d.docs.idb;
     if(check){var bad='',has=function(k){var inp=pane.querySelector('[data-doc="'+k+'"]');return (inp&&inp.files.length)||(d.docs[k]||[]).length;};
       each('input[type=file]',pane,function(inp){Array.prototype.forEach.call(inp.files||[],function(f){if(!bad&&!/^image\//.test(f.type)&&f.type!=='application/pdf')bad='「'+f.name+'」は使えない形式です（画像かPDFにしてください）';if(!bad&&f.type==='application/pdf'&&f.size>8*1024*1024)bad='「'+f.name+'」が大きすぎます（8MBまで）';});});
       if(bad)return bad;if(!d.idt)return '本人確認書類の種類を選んでください';if(!has('id'))return '本人確認書類の表面を選んでください';if(d.idt!=='my'&&!has('idb'))return '本人確認書類の裏面を選んでください';if(d.kind==='法人'&&!has('reg'))return '履歴事項全部証明書を選んでください';}}
-  if(i===12&&check&&!d.card)return 'カードを登録してください';
+  if(i===11&&check&&!d.card)return 'カードを登録してください';
   suStore();return '';}
 /* 写真は長い辺2000pxのJPEGに縮めて送る。8MBを超えるときは、画質→大きさの順に少しずつ下げる（文字が読める範囲） */
 /* 書類は選んだ時点で裏で送り始める。複数は同時に送る（11/23：次へで待たせない） */
@@ -2719,7 +2714,7 @@ function suFile(f){return new Promise(function(ok,ng){var rd=new FileReader();rd
   rd.onload=function(){var im=new Image();im.onload=function(){var L=2000,q=.88,b64='';for(var t=0;t<8;t++){var s=Math.min(1,L/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);b64=c.toDataURL('image/jpeg',q).split(',')[1];if(b64.length*3/4<=SU_MAX)break;if(q>.7)q-=.08;else L=Math.round(L*.85);}ok({mime:'image/jpeg',b64:b64});};im.onerror=function(){ng(new Error('「'+f.name+'」を開けませんでした。写真を撮り直すか、PDFにしてください'));};im.src=rd.result;};rd.readAsDataURL(f);});}
 function suAsync(i){var d=SU.d;
   if(i===0)return api('vMember',{name:d.mln+d.mfn,tel:d.mtel}).then(function(j){d.member=j.member.name;if(!d.ln){d.ln=d.mln;d.fn=d.mfn;d.tel=d.mtel;}if(!d.nm&&j.member.company)d.nm=j.member.company;toast('会員の確認ができました');});
-  if(i===11){var jobs=[];each('input[type=file]',pane,function(inp){var k=inp.dataset.doc;if(!k||!inp.files.length)return;if(k==='idb'&&d.idt==='my')return;
+  if(i===10){var jobs=[];each('input[type=file]',pane,function(inp){var k=inp.dataset.doc;if(!k||!inp.files.length)return;if(k==='idb'&&d.idt==='my')return;
       var u=SUUP[k];if(!u||!suSame(u,inp,d))u=suUp(inp);jobs.push(u.p);});
     if(!jobs.length)return Promise.resolve();$('suN').textContent='書類を送っています…';return Promise.all(jobs).then(function(){suStore();});}
   return Promise.resolve();}
