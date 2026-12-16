@@ -62,6 +62,18 @@ button{font:inherit;cursor:pointer}
 .bar input:focus{border-color:#E8613C}
 .bar button{border:0;background:#E8613C;color:#fff;font-weight:700;border-radius:999px;padding:0 16px}
 .end{margin:6px auto;background:#E8613C;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:700}
+
+/* キーボード中は畳む（顔アイコン＋質問＋入力欄だけ） */
+.face{display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#FBEDE6;flex-shrink:0}
+.mrow{display:flex;gap:10px;align-items:flex-start}
+.cp.kb .cp-top{margin-top:0;padding-top:8px;padding-bottom:8px}
+.cp.kb .cp-top::before{top:0}
+.cp.kb .cp-top .card{padding:10px 12px 12px;border-radius:16px;box-shadow:0 -2px 10px rgba(20,30,40,.08)}
+.cp.kb .cp-top .chara,.cp.kb .cp-top .tail,.cp.kb .cp-top .nm,.cp.kb .chs{display:none}
+.cp.kb .face{display:block}
+.cp.kb .cp-top .msg{font-size:14px;min-height:0;line-height:1.6}
+.cp.kb .cp-top .q{margin-top:10px}
+.cp.kb .log{padding-bottom:12px}
 </style></head>
 <body>
 <div class="app home" id="home">
@@ -81,7 +93,7 @@ button{font:inherit;cursor:pointer}
 <div class="cp" id="cp" role="dialog" aria-label="まちこに相談">
   <div class="cp-hd"><button type="button" id="back" aria-label="戻る">‹</button><b>まちこに相談</b><span style="width:44px"></span></div>
   <div class="cp-top"><div class="card"><img class="chara" src="chara.png" alt=""><span class="tail"></span><span class="nm">まちこ</span>
-    <div class="msg" id="cm"></div><div class="chs" id="cc"></div>
+    <div class="mrow"><img class="face" src="chara.png" alt=""><div class="msg" id="cm"></div></div><div class="chs" id="cc"></div>
     <form class="q" id="cf"><input id="cq" type="text" enterkeyhint="send" autocomplete="off" placeholder="お困りごとを入力"><button class="send" type="submit">送信</button></form></div></div>
   <div class="log" id="log"></div>
   <form class="bar" id="bf"><input id="bq" type="text" enterkeyhint="send" autocomplete="off" placeholder="メッセージを入力"><button type="submit">送信</button></form>
@@ -145,13 +157,18 @@ function send(v){v=String(v||'').trim();if(!v||busy)return;busy=true;var f=FLOW[
   if(MODE==='A'){ /* 案A：今の吹き出しの言葉を下の記録へ移し、吹き出しは次の返事に入れ替える */
     
     logMk($('cm').innerHTML);}
-  logMe(v);$('cq').value='';$('bq').value='';$('cc').innerHTML='';
+  logMe(v);$('cq').value='';$('bq').value='';$('cc').innerHTML='';if(MODE==='A')$('cq').blur();
   var wait;if(MODE==='A'){$('cm').innerHTML='<span class="dots">●●●</span>';}else{wait=logMk('<span class="dots">●●●</span>');var old=document.querySelector('.log .chs');if(old)old.remove();}
   setTimeout(function(){var h=f.t(v);step++;busy=false;
     if(MODE==='A'){$('cm').innerHTML=h;chips($('cc'),f.c);$('cq').placeholder=f.end?'':'返信を入力';if(f.end)endBtn($('cc'));}
     else{wait.querySelector('div').innerHTML=h;if(f.c.length){var c=document.createElement('div');c.className='chs';c.style.marginLeft='42px';chips(c,f.c);$('log').appendChild(c);}if(f.end){var e=document.createElement('div');e.style.textAlign='center';endBtn(e);$('log').appendChild(e);}scrollLog();}
   },900);}
 function endBtn(el){var b=document.createElement('button');b.type='button';b.className='end';b.textContent='確認画面へ（試作はここまで）';b.onclick=close;el.appendChild(b);}
+
+/* 入力欄にフォーカスがある間＝キーボードが出ている間は畳む */
+var KBT=null;
+$('cq').addEventListener('focus',function(){clearTimeout(KBT);$('cp').classList.add('kb');setTimeout(scrollLog,60);});
+$('cq').addEventListener('blur',function(){clearTimeout(KBT);KBT=setTimeout(function(){$('cp').classList.remove('kb');setTimeout(scrollLog,60);},120);});
 $('cf').onsubmit=function(e){e.preventDefault();send($('cq').value);};
 $('bf').onsubmit=function(e){e.preventDefault();send($('bq').value);};
 </script>
