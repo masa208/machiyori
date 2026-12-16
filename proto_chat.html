@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>試作：まちこに相談</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;background:#F5F6F4;color:#2B2F2D;line-height:1.7;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;min-height:100%;background:#F5F6F4;position:relative;padding-bottom:70px}
+.hd{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 12px;background:#fff;box-shadow:inset 0 -4px 0 #E8613C;position:sticky;top:0;z-index:5}
+.logo{color:#E8613C;font-weight:700;font-size:22px}
+.tag{font-size:11px;background:#5E6B63;color:#fff;border-radius:6px;padding:2px 8px}
+.proto{background:#FFF7E0;border-bottom:1px solid #EAD9A6;padding:8px 14px;font-size:12px}
+.proto b{display:block;margin-bottom:6px}
+.seg{display:flex;background:#fff;border:1px solid #D8C68F;border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;padding:7px 4px;font-size:12px;color:#5B4A14}
+.seg button.on{background:#E8613C;color:#fff;font-weight:700}
+.fv-sc{position:relative;height:300px;background:url(top.jpg) 46% 0/auto 112% #7fb6e6}
+.fv-ttl{position:absolute;left:18px;top:18px;color:#fff;font-weight:700;font-size:20px;line-height:1.55;text-shadow:0 1px 2px rgba(20,40,70,.55),0 0 14px rgba(20,40,70,.45)}
+.card{position:relative;background:rgba(255,255,255,.98);border-radius:22px;padding:40px 16px 16px;box-shadow:0 10px 28px rgba(20,30,40,.22)}
+.card .chara{position:absolute;left:8px;top:-84px;width:78px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.card .tail{position:absolute;left:66px;top:-12px;width:26px;height:20px;background:rgba(255,255,255,.98);clip-path:polygon(0 100%,30% 0,100% 100%)}
+.card .nm{position:absolute;left:96px;top:-14px;background:#E8613C;color:#fff;font-weight:700;font-size:14px;padding:5px 18px;border-radius:10px}
+.msg{font-size:16px;font-weight:700;line-height:1.75;min-height:56px}
+.home .card{margin:-120px 12px 0;z-index:3}
+.q{display:flex;gap:8px;margin-top:14px}
+.q input{flex:1;min-width:0;border:1.5px solid #C9CFCB;border-radius:14px;background:#F7F8F6;font:inherit;font-size:16px;padding:11px 14px;outline:none}
+.q input:focus{border-color:#E8613C;background:#fff}
+.q .send{border:0;background:#E8613C;color:#fff;font-weight:700;border-radius:14px;padding:0 16px;font-size:15px}
+.sec{margin:22px 14px 10px;font-weight:700;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 14px}
+.grid div{background:#fff;border-radius:14px;padding:16px 10px;text-align:center;font-size:13px;border:1px solid #E6E9E6}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:#fff;border-top:1px solid #E1E4E1;font-size:12px;z-index:4}
+.nav span{flex:1;display:flex;align-items:center;justify-content:center;color:#66706A}
+/* 相談画面 */
+.cp{position:fixed;left:0;right:0;top:0;height:100%;z-index:20;background:#F5F6F4;display:none;flex-direction:column;max-width:480px;margin:0 auto}
+.cp.open{display:flex}
+.cp-hd{display:flex;align-items:center;padding:max(8px,env(safe-area-inset-top)) 8px 8px;background:#fff;border-bottom:1px solid #E6E9E6;flex-shrink:0}
+.cp-hd button{border:0;background:none;font-size:26px;width:44px;height:40px;color:#66706A;line-height:1}
+.cp-hd b{flex:1;text-align:center;font-size:15px}
+.cp-top{flex-shrink:0;background:linear-gradient(#FBEDE6,#F5F6F4);padding:92px 12px 12px}
+.cp-top .card{box-shadow:0 6px 18px rgba(20,30,40,.14)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chs button{border:1.5px solid #E8613C;background:#fff;color:#C24A26;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+.log{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.log .lb{font-size:11px;color:#8A928D;text-align:center;margin:2px 0}
+.me{align-self:flex-end;background:#E8613C;color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;max-width:80%;font-size:14px}
+.mk{align-self:flex-start;display:flex;gap:8px;max-width:88%;align-items:flex-start}
+.mk img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#FBEDE6;flex-shrink:0}
+.mk div{background:#fff;border:1px solid #E6E9E6;border-radius:4px 16px 16px 16px;padding:8px 12px;font-size:14px}
+.dots{display:inline-block;letter-spacing:3px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.3}}
+/* 案B：ふつうのチャット */
+.cp.chat .cp-top{display:none}
+.cp.chat .log{padding-top:14px}
+.bar{display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E6E9E6;flex-shrink:0}
+.cp.chat .bar{display:flex}
+.bar input{flex:1;min-width:0;border:1.5px solid #C9CFCB;border-radius:999px;font:inherit;font-size:16px;padding:9px 14px;outline:none}
+.bar input:focus{border-color:#E8613C}
+.bar button{border:0;background:#E8613C;color:#fff;font-weight:700;border-radius:999px;padding:0 16px}
+.end{margin:6px auto;background:#E8613C;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:700}
+</style></head>
+<body>
+<div class="app home" id="home">
+  <div class="hd"><span class="logo">まち頼</span><span class="tag">試作</span></div>
+  <div class="proto"><b>試作ページ（アプリには入っていません）。送信したあとの見せ方を切り替えて試せます</b>
+    <div class="seg" id="seg"><button type="button" data-m="A" class="on">案A 吹き出しで続ける</button><button type="button" data-m="B">案B チャット画面に切り替え</button></div></div>
+  <div class="fv-sc"><div class="fv-ttl">暮らしのそばに、<br>頼れる地元の<br>専門家がいる</div></div>
+  <div class="card"><img class="chara" src="chara.png" alt=""><span class="tail"></span><span class="nm">まちこ</span>
+    <div class="msg">今年もあと少しですね。<br>年末の大掃除、もう考えてます？</div>
+    <div class="q"><input id="hq" type="text" placeholder="まちこに相談　例：エアコンが効かない" readonly></div></div>
+  <div class="sec">カテゴリから探す</div>
+  <div class="grid"><div>空調・換気・給湯</div><div>水漏れ・つまりの修理</div><div>ハウスクリーニング</div><div>屋根・外壁・防水</div></div>
+  <div class="nav"><span>ホーム</span><span>依頼する</span><span>マイページ</span></div>
+</div>
+
+<div class="cp" id="cp" role="dialog" aria-label="まちこに相談">
+  <div class="cp-hd"><button type="button" id="back" aria-label="戻る">‹</button><b>まちこに相談</b><span style="width:44px"></span></div>
+  <div class="cp-top"><div class="card"><img class="chara" src="chara.png" alt=""><span class="tail"></span><span class="nm">まちこ</span>
+    <div class="msg" id="cm"></div><div class="chs" id="cc"></div>
+    <form class="q" id="cf"><input id="cq" type="text" enterkeyhint="send" autocomplete="off" placeholder="お困りごとを入力"><button class="send" type="submit">送信</button></form></div></div>
+  <div class="log" id="log"></div>
+  <form class="bar" id="bf"><input id="bq" type="text" enterkeyhint="send" autocomplete="off" placeholder="メッセージを入力"><button type="submit">送信</button></form>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i);};
+var MODE='A',step=0,busy=false;
+var OPEN='今年もあと少しですね。<br>年末の大掃除、もう考えてます？';
+/* 試作用の決まった返事（本番ではAIとヒアリング表が返す） */
+var FLOW=[
+ {t:function(v){return '「'+esc(v)+'」ですね。<br>冷房と暖房、どちらで困っていますか？';},c:['冷房','暖房','両方','わからない']},
+ {t:function(){return 'いつ頃からですか？';},c:['今日','数日前から','1週間以上前から']},
+ {t:function(){return 'エアコンは何年くらい使っていますか？';},c:['5年未満','5〜10年','10年以上','わからない']},
+ {t:function(){return 'ありがとうございます。<br>内容をまとめました。確認画面へ進んでください。';},c:[],end:true}];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+each=function(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f);};
+each('#seg button',function(b){b.onclick=function(){MODE=b.dataset.m;each('#seg button',function(x){x.classList.toggle('on',x===b);});};});
+
+/* 画面の高さをキーボードの上までに合わせる */
+function fit(){var vv=window.visualViewport,cp=$('cp');if(!vv){cp.style.height=window.innerHeight+'px';return;}cp.style.height=vv.height+'px';cp.style.top=vv.offsetTop+'px';}
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+
+function open(){var cp=$('cp');step=0;busy=false;$('log').innerHTML='';$('cm').innerHTML=OPEN;$('cc').innerHTML='';cp.classList.remove('chat');cp.classList.add('open');fit();
+  $('cq').value='';$('cq').placeholder='お困りごとを入力';$('cq').focus();document.body.style.overflow='hidden';}
+function close(){$('cp').classList.remove('open');document.body.style.overflow='';document.activeElement&&document.activeElement.blur();}
+$('hq').addEventListener('click',open);$('hq').addEventListener('focus',function(){$('hq').blur();open();});
+$('back').onclick=close;
+
+function logMe(v){var d=document.createElement('div');d.className='me';d.textContent=v;$('log').appendChild(d);scrollLog();}
+function logMk(h){var d=document.createElement('div');d.className='mk';d.innerHTML='<img src="chara.png" alt=""><div>'+h+'</div>';$('log').appendChild(d);scrollLog();return d;}
+function scrollLog(){var l=$('log');l.scrollTop=l.scrollHeight;}
+function chips(el,list){el.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){send(c);};el.appendChild(b);});}
+
+function send(v){v=String(v||'').trim();if(!v||busy)return;busy=true;var f=FLOW[Math.min(step,FLOW.length-1)];
+  if(MODE==='B'&&!$('cp').classList.contains('chat')){ /* 案B：最初の送信でふつうのチャット画面へ */
+    $('cp').classList.add('chat');logMk(OPEN);}
+  if(MODE==='A'){ /* 案A：今の吹き出しの言葉を下の記録へ移し、吹き出しは次の返事に入れ替える */
+    if(step===0){var lb=document.createElement('div');lb.className='lb';lb.textContent='これまでのやり取り';$('log').appendChild(lb);}
+    logMk($('cm').innerHTML);}
+  logMe(v);$('cq').value='';$('bq').value='';$('cc').innerHTML='';
+  var wait;if(MODE==='A'){$('cm').innerHTML='<span class="dots">●●●</span>';}else{wait=logMk('<span class="dots">●●●</span>');var old=document.querySelector('.log .chs');if(old)old.remove();}
+  setTimeout(function(){var h=f.t(v);step++;busy=false;
+    if(MODE==='A'){$('cm').innerHTML=h;chips($('cc'),f.c);$('cq').placeholder=f.end?'':'返信を入力';if(f.end)endBtn($('cc'));}
+    else{wait.querySelector('div').innerHTML=h;if(f.c.length){var c=document.createElement('div');c.className='chs';c.style.marginLeft='42px';chips(c,f.c);$('log').appendChild(c);}if(f.end){var e=document.createElement('div');e.style.textAlign='center';endBtn(e);$('log').appendChild(e);}scrollLog();}
+  },900);}
+function endBtn(el){var b=document.createElement('button');b.type='button';b.className='end';b.textContent='確認画面へ（試作はここまで）';b.onclick=close;el.appendChild(b);}
+$('cf').onsubmit=function(e){e.preventDefault();send($('cq').value);};
+$('bf').onsubmit=function(e){e.preventDefault();send($('bq').value);};
+</script>
+</body></html>
