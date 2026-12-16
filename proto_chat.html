@@ -104,9 +104,26 @@ each('#seg button',function(b){b.onclick=function(){MODE=b.dataset.m;each('#seg 
 function fit(){var vv=window.visualViewport,cp=$('cp');if(!vv){cp.style.height=window.innerHeight+'px';return;}cp.style.height=vv.height+'px';cp.style.top=vv.offsetTop+'px';}
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
 
-function open(){var cp=$('cp');step=0;busy=false;$('log').innerHTML='';$('cm').innerHTML=OPEN;$('cc').innerHTML='';cp.classList.remove('chat');cp.classList.add('open');fit();
-  $('cq').value='';$('cq').placeholder='お困りごとを入力';$('cq').focus();document.body.style.overflow='hidden';}
-function close(){$('cp').classList.remove('open');document.body.style.overflow='';document.activeElement&&document.activeElement.blur();}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,EZ='cubic-bezier(.2,.8,.2,1)';
+/* ホームのまちこブロックが、相談画面の下段へ移動して見えるようにする（FLIP） */
+function hcard(){return document.querySelector('#home .card');}
+function ccard(){return document.querySelector('#cp .card');}
+function flip(from,to,el,rev,done){var a=from,b=to,dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width;
+  var k=[{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+')'},{transform:'none'}];if(rev)k.reverse();
+  el.style.transformOrigin='top left';var an=el.animate(k,{duration:RM?1:440,easing:EZ,fill:rev?'forwards':'none'});an.onfinish=function(){if(done)done();};}
+function fade(els,rev,ms){els.forEach(function(e){var k=[{opacity:0},{opacity:1}];if(rev)k.reverse();e.animate(k,{duration:RM?1:ms,easing:'ease-out',fill:rev?'forwards':'none'});});}
+function open(){var cp=$('cp'),hc=hcard(),from=hc.getBoundingClientRect();step=0;busy=false;$('log').innerHTML='';$('cm').innerHTML=OPEN;$('cc').innerHTML='';cp.classList.remove('chat');cp.classList.add('open');fit();
+  $('cq').value='';$('cq').placeholder='お困りごとを入力';$('cq').focus({preventScroll:true});document.body.style.overflow='hidden';
+  hc.style.visibility='hidden';
+  cp.animate([{backgroundColor:'rgba(245,246,244,0)'},{backgroundColor:'rgba(245,246,244,1)'}],{duration:RM?1:300,easing:'ease-out'});
+  fade([document.querySelector('.cp-hd'),$('log')],false,320);
+  flip(from,ccard().getBoundingClientRect(),ccard(),false);}
+function close(){var cp=$('cp'),hc=hcard();document.activeElement&&document.activeElement.blur();
+  if(cp.classList.contains('chat')){cp.classList.remove('open');hc.style.visibility='';document.body.style.overflow='';return;}
+  var to=hc.getBoundingClientRect(),cc=ccard();
+  cp.animate([{backgroundColor:'rgba(245,246,244,1)'},{backgroundColor:'rgba(245,246,244,0)'}],{duration:RM?1:360,easing:'ease-in',fill:'forwards'});
+  fade([document.querySelector('.cp-hd'),$('log')],true,240);
+  flip(to,cc.getBoundingClientRect(),cc,true,function(){cp.classList.remove('open');cp.getAnimations({subtree:true}).forEach(function(a){a.cancel();});hc.style.visibility='';document.body.style.overflow='';});}
 $('hq').addEventListener('click',open);$('hq').addEventListener('focus',function(){$('hq').blur();open();});
 $('back').onclick=close;
 
