@@ -908,7 +908,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .cdock.kb .dk .cmp{border-radius:0 0 20px 20px;padding-bottom:12px}
 
 /* ようこそ画面（12/17） */
-.lg.wlm{padding:0;background:#fff url(welcome_bg.webp) center bottom/100% auto no-repeat}
+.lg.wlm:has(.wl){padding:0;background:#fff url(welcome_bg.webp) center bottom/100% auto no-repeat}
 .wl{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 24px calc(17vw + max(8px,env(safe-area-inset-bottom)))}
 .wl h1{font-size:calc(30px*var(--fz,1));margin:2vh 0 0}
 .wl-hero{width:min(86vw,44vh,400px);height:auto;aspect-ratio:1;margin:3vh 0 0}
@@ -949,7 +949,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=175;
+var APPVER_N=176;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1108,7 +1108,7 @@ function boot(){
   var dp=/^pro[1-5]?$/.test(dm||'');if(dp||dm==='user'){try{history.replaceState(null,'',location.pathname);localStorage.setItem('machiyori_mode2',dp?'pro':'user');}catch(e){}MODE=dp?'pro':'user';ph.dataset.mode=MODE;
     api('demoLogin',{as:dm}).then(function(j){saveLogin(j);setTimeout(function(){toast(dm==='pro'?'デモ工務店（専門家）として見ています':dp?'テスト専門家'+dm.slice(3)+'として見ています':'デモ（依頼者）として見ています');},600);}).catch(function(x){toast(x.message);lg.hidden=false;});return;}
   var hv=q.get('hinv')||(((q.get('liff.state')||'').match(/hinv(?:%3D|=)([\w-]+)/)||[])[1]);
-  if(hv){try{history.replaceState(null,'',location.pathname);}catch(e){}if(!TOKEN){lg.hidden=false;lg.innerHTML='<div class="hout"><div class="ic">!</div><h3>このリンクはアプリ内で開いてください</h3><p>会員への応援依頼は、安全のため、依頼を受けた会員がまち頼のアプリ内でのみ開けます。</p><a class="big" href="'+LIFF_URL+'" style="background:#2E3431;text-decoration:none;display:block;text-align:center">まち頼を開く</a></div>';return;}setTimeout(function(){hInvOpen(hv);},2500);}
+  if(hv){try{history.replaceState(null,'',location.pathname);}catch(e){}if(!TOKEN){lg.hidden=false;lg.classList.remove('wlm');lg.innerHTML='<div class="hout"><div class="ic">!</div><h3>このリンクはアプリ内で開いてください</h3><p>会員への応援依頼は、安全のため、依頼を受けた会員がまち頼のアプリ内でのみ開けます。</p><a class="big" href="'+LIFF_URL+'" style="background:#2E3431;text-decoration:none;display:block;text-align:center">まち頼を開く</a></div>';return;}setTimeout(function(){hInvOpen(hv);},2500);}
   if(q.get('entry')==='1'||/entry(?:%3D|=)1/.test(q.get('liff.state')||'')){try{history.replaceState(null,'',location.pathname);}catch(e){}entryTest();return;}
   var bz=q.get('biz')||(((q.get('liff.state')||'').match(/biz(?:%3D|=)(\d)/)||[])[1]);if(bz==='1'||bz==='2'){try{localStorage.setItem('mchy_biz',bz);}catch(e){}}
   if(q.get('agreed')==='1'||/agreed%3D1|agreed=1/.test(q.get('liff.state')||'')){try{localStorage.setItem('mchy_agree','1');}catch(e){}}
@@ -2634,7 +2634,7 @@ function suKey(){return 'mchy_su_'+(ME&&ME.id||'');}
 function hasContact(s){s=String(s||'');if(/[0-9０-９][0-9０-９\-ー－ ]{8,}[0-9０-９]/.test(s))return '電話番号';if(/[A-Za-z0-9._%+\-]+[@＠][A-Za-z0-9.\-]+\.[A-Za-z]{2,}/.test(s))return 'メールアドレス';if(/https?:|www\.|\.(com|jp|net)\b/i.test(s))return 'URL';return '';}
 function z2h(s){return String(s||'').replace(/[０-９Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);});}
 function vendorSignup(){try{localStorage.removeItem('mchy_biz');}catch(e){}closeSheet();
-  if(ME&&ME.role!=='vendor'&&ME.role!=='member'){try{localStorage.removeItem(suKey());}catch(e){}openSheet('<h3>専門家の登録はできません</h3><p class="sp s2">このアカウントは依頼者として登録されています。専門家として登録する場合は、ログアウト後に「はじめての方」→「仕事を受けたい」へ進み、別のLINEアカウントまたはメールアドレスで登録してください。</p><button type="button" class="big" id="nvOk">閉じる</button>');$('nvOk').onclick=function(){closeSheet();refresh();};return;}var sv=null;try{sv=JSON.parse(localStorage.getItem(suKey())||'null');}catch(e){}
+  if(ME&&ME.role!=='vendor'&&ME.role!=='member'){try{localStorage.removeItem(suKey());}catch(e){}openSheet('<h3>専門家の登録はできません</h3><p class="sp s2">このアカウントは依頼者として登録されています。専門家として登録する場合は、ログアウト後に「はじめる」→「仕事を受ける」へ進み、別のLINEアカウントまたはメールアドレスで登録してください。</p><button type="button" class="big" id="nvOk">閉じる</button>');$('nvOk').onclick=function(){closeSheet();refresh();};return;}var sv=null;try{sv=JSON.parse(localStorage.getItem(suKey())||'null');}catch(e){}
   SU=sv&&sv.d?{i:sv.i||0,d:sv.d,resumed:sv.i>0}:{i:0,d:{svc:[],area:[],days:[1,2,3,4,5,6],from:'8:00',to:'18:00',exp:10,emp:3,agree:[],tos:false,ins:'',dmg:'',docs:{}}};
   var allSv=[].concat.apply([],SVC.map(svItems));SU.d.svc=(SU.d.svc||[]).filter(function(x){return allSv.indexOf(x)>=0;}); // 一覧が変わったときの古い名前を外す
   if(!SU.d.allc)SU.d.allc=[];
@@ -2832,7 +2832,7 @@ function renderMember(){mFab(false);
   if(!MJ)return mJoinView();
   if(tab==='mem')return mMembersView();if(tab==='dm')return mDMsView();mBoardView();}
 function memberJoin(){try{localStorage.removeItem('mchy_biz');}catch(e){}closeSheet();
-  if(ME&&ME.role!=='member'&&ME.role!=='vendor'){openSheet('<h3>会員ページは利用できません</h3><p class="sp s2">このアカウントは依頼者として登録されています。会員の方は、ログアウト後に「はじめての方」→「会員の方」へ進み、別のLINEアカウントまたはメールアドレスで登録してください。</p><button type="button" class="big" id="mjOk">閉じる</button>');$('mjOk').onclick=function(){closeSheet();refresh();};return;}
+  if(ME&&ME.role!=='member'&&ME.role!=='vendor'){openSheet('<h3>会員ページは利用できません</h3><p class="sp s2">このアカウントは依頼者として登録されています。会員の方は、ログアウト後に「はじめる」→「会員の方はこちら」へ進み、別のLINEアカウントまたはメールアドレスで登録してください。</p><button type="button" class="big" id="mjOk">閉じる</button>');$('mjOk').onclick=function(){closeSheet();refresh();};return;}
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>会員の確認</b><span>会員ページの利用に必要です</span></div></div><div class="arw su"><p class="note2" style="margin-top:0">会員名簿と照合します。氏名と電話番号は、名簿の登録内容と同じものを入力してください。</p><form class="pf pf2" id="mjF" onsubmit="return false">'+
     '<div class="su2"><label>姓 <em class="rq">必須</em><input id="mj1" autocomplete="family-name" placeholder="山田"></label><label>名 <em class="rq">必須</em><input id="mj2" autocomplete="given-name" placeholder="太郎"></label></div>'+
     '<div class="su2"><label>せい <em class="rq">必須</em><input id="mj3" placeholder="やまだ"></label><label>めい <em class="rq">必須</em><input id="mj4" placeholder="たろう"></label></div>'+
@@ -2985,7 +2985,7 @@ function lastGet(){try{return JSON.parse(localStorage.getItem(LASTK)||'null');}c
 (function(){
   function wrap(f,kind){return function(id){if(id)lastSet({k:kind,id:id});return f.apply(this,arguments);};}
   openCase=wrap(openCase,'case');openChat=wrap(openChat,'chat');openPro=wrap(openPro,'pro');mOpenPost=wrap(mOpenPost,'mpost');mOpenDM=wrap(mOpenDM,'mdm');
-  if(window.__t){window.__t.openChat=openChat;window.__t.vendorSignup=function(){vendorSignup();};window.__t.postConfirm=function(x){postConfirm(x);};window.__t.suGo=function(i){SU.i=i;suDraw();};window.__t.su=function(){return SU;};window.__t.openPro=openPro;window.__t.openCase=openCase;window.__t.mOpenPost=mOpenPost;}
+  if(window.__t){window.__t.openChat=openChat;window.__t.memberJoin=function(){memberJoin();};__t.vendorSignup=function(){vendorSignup();};window.__t.postConfirm=function(x){postConfirm(x);};window.__t.suGo=function(i){SU.i=i;suDraw();};window.__t.su=function(){return SU;};window.__t.openPro=openPro;window.__t.openCase=openCase;window.__t.mOpenPost=mOpenPost;}
   var cp=closePane;closePane=function(){var r=cp.apply(this,arguments);lastSet({});return r;};
   var sm=setMode;setMode=function(){var r=sm.apply(this,arguments);lastSet({});return r;};
   nav.addEventListener('click',function(){setTimeout(function(){lastSet({});},0);});

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>まち頼 登録の流れ（体験版）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9EBE8;font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;color:#2B2F2D}
+.top{position:sticky;top:0;z-index:5;background:#2B2F2D;color:#fff;padding:max(8px,env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;gap:8px}
+.top b{font-size:13px;flex:1;line-height:1.4}
+.top small{display:block;font-size:10.5px;color:#C9CFCB;font-weight:400}
+.top button{font:inherit;font-size:12px;background:#fff;color:#2B2F2D;border:0;border-radius:999px;padding:6px 11px;cursor:pointer}
+.top button.g{background:transparent;color:#fff;border:1px solid #66706A}
+.path{max-width:480px;margin:0 auto;padding:8px 12px 0;font-size:11.5px;color:#66706A;line-height:1.6}
+.path i{font-style:normal;color:#2B2F2D;font-weight:700}
+.st{max-width:480px;margin:0 auto;padding:6px 12px 2px;font-size:15px;font-weight:700}
+.nt{max-width:480px;margin:0 auto;padding:0 12px 6px;font-size:12px;color:#66706A}
+.wrap{position:relative;max-width:420px;margin:6px auto 0;box-shadow:0 4px 18px rgba(0,0,0,.12);background:#fff}
+.wrap img{display:block;width:100%;height:auto}
+.hs{position:absolute;border:2px solid #E8613C;border-radius:12px;background:rgba(232,97,60,.08);cursor:pointer;padding:0;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{box-shadow:0 0 0 5px rgba(232,97,60,.18)}}
+@media (prefers-reduced-motion:reduce){.hs{animation:none}}
+.end{max-width:420px;margin:0 auto;background:#fff;border-top:3px solid #E8613C;padding:14px 14px 18px;font-size:14px;line-height:1.7}
+.end b{display:block;font-size:15px;margin-bottom:4px}
+.end button{margin-top:10px;width:100%;font:inherit;font-weight:700;background:#E8613C;color:#fff;border:0;border-radius:999px;padding:12px 0;cursor:pointer}
+.hint{max-width:420px;margin:10px auto 40px;font-size:11.5px;color:#66706A;padding:0 12px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2B2F2D;color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;max-width:88vw;line-height:1.6;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style></head>
+<body>
+<div class="top"><b>登録の流れ（体験版）<small>実際には登録されません。オレンジの枠を押して進みます</small></b><button type="button" class="g" id="bk">戻る</button><button type="button" id="rs">最初から</button></div>
+<div class="path" id="path"></div>
+<div class="st" id="st"></div>
+<div class="nt" id="nt"></div>
+<div class="wrap" id="wrap"><img id="im" alt=""></div>
+<div id="endBox"></div>
+<p class="hint">画面は、テスト版アプリ（版175以降）をそのまま撮影したものです。文字の入力や確認コードは省いています。</p>
+<div class="toast" id="toast"></div>
+<script>
+var S={},H=[],CUR='W',TT=null;
+function $(i){return document.getElementById(i);}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(TT);TT=setTimeout(function(){e.classList.remove('on');},2600);}
+var ROUTE={W:'ようこそ',R:'利用方法の選択',U1:'相談・依頼する',V1:'仕事を受ける',K1:'会員の方',L1:'ログイン',F1:'パスワードの再設定'};
+function show(id,push){var s=S[id];if(!s)return;if(push&&CUR!==id)H.push(CUR);CUR=id;
+  $('st').textContent=s.title;$('nt').textContent=s.note||'';
+  var im=$('im');im.src='flow/'+id+'.webp';im.alt=s.title;
+  [].slice.call(document.querySelectorAll('.hs')).forEach(function(x){x.remove();});
+  s.spots.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='hs';b.setAttribute('aria-label',p.to);
+    b.style.left=(p.x/s.w*100)+'%';b.style.top=(p.y/s.h*100)+'%';b.style.width=(p.w/s.w*100)+'%';b.style.height=(p.h/s.h*100)+'%';
+    b.onclick=function(){if(p.lab)toast(p.lab);show(p.to,true);window.scrollTo(0,0);};$('wrap').appendChild(b);});
+  $('endBox').innerHTML=s.end?'<div class="end"><b>ここまでで完了です</b>'+s.end+'<button type="button" id="again">最初から見る</button></div>':'';
+  if(s.end)$('again').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
+  var trail=H.concat([id]).map(function(k){return S[k].title;});$('path').innerHTML=trail.map(function(t,i){return i===trail.length-1?'<i>'+t+'</i>':t;}).join(' › ');}
+$('bk').onclick=function(){if(!H.length)return;var p=H.pop();show(p,false);window.scrollTo(0,0);};
+$('rs').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
+fetch('flow/flow.json?v=1').then(function(r){return r.json();}).then(function(j){S=j;show('W');});
+</script>
+</body></html>
