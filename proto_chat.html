@@ -94,9 +94,9 @@ button{font:inherit;cursor:pointer}
   <div class="cp-hd"><button type="button" id="back" aria-label="戻る">‹</button><b>まちこに相談</b><span style="width:44px"></span></div>
   <div class="cp-top"><div class="card"><img class="chara" src="chara.png" alt=""><span class="tail"></span><span class="nm">まちこ</span>
     <div class="mrow"><img class="face" src="chara.png" alt=""><div class="msg" id="cm"></div></div><div class="chs" id="cc"></div>
-    <form class="q" id="cf"><input id="cq" type="text" enterkeyhint="send" autocomplete="off" placeholder="お困りごとを入力"><button class="send" type="submit">送信</button></form></div></div>
+    <form class="q" id="cf"><input id="cq" type="text" enterkeyhint="send" autocomplete="off" placeholder="ここに入力"><button class="send" type="submit">送信</button></form></div></div>
   <div class="log" id="log"></div>
-  <form class="bar" id="bf"><input id="bq" type="text" enterkeyhint="send" autocomplete="off" placeholder="メッセージを入力"><button type="submit">送信</button></form>
+  <form class="bar" id="bf"><input id="bq" type="text" enterkeyhint="send" autocomplete="off" placeholder="ここに入力"><button type="submit">送信</button></form>
 </div>
 
 <script>
@@ -127,7 +127,7 @@ function flip(from,to,el,rev,done){var a=from,b=to,dx=a.left-b.left,dy=a.top-b.t
 function fade(els,rev,ms){els.forEach(function(e){var k=[{opacity:0},{opacity:1}];if(rev)k.reverse();e.animate(k,{duration:RM?1:ms,easing:'ease-out',fill:rev?'forwards':'none'});});}
 function open(){var cp=$('cp'),hc=hcard(),from=hc.getBoundingClientRect(),cc=ccard();step=0;busy=false;$('log').innerHTML='';$('cm').innerHTML=OPEN;$('cc').innerHTML='';cp.classList.remove('chat');
   $('px').focus({preventScroll:true}); /* 先にダミーの入力欄でキーボードを出しておく（iPhoneは押した瞬間しかキーボードを出せない） */
-  cp.classList.add('open');fit();$('cq').value='';$('cq').placeholder='お困りごとを入力';document.body.style.overflow='hidden';hc.style.visibility='hidden';
+  cp.classList.add('open');fit();$('cq').value='';$('cq').placeholder='ここに入力';document.body.style.overflow='hidden';hc.style.visibility='hidden';
   cp.animate([{backgroundColor:'rgba(245,246,244,0)'},{backgroundColor:'rgba(245,246,244,1)'}],{duration:RM?1:300,easing:'ease-out',fill:'none'});
   fade([document.querySelector('.cp-hd'),$('log')],false,320);
   /* キーボードが出きって画面の高さが決まるまで、ブロックはホームの位置で待つ */
@@ -160,7 +160,7 @@ function send(v){v=String(v||'').trim();if(!v||busy)return;busy=true;var f=FLOW[
   logMe(v);$('cq').value='';$('bq').value='';$('cc').innerHTML='';if(MODE==='A')$('cq').blur();
   var wait;if(MODE==='A'){$('cm').innerHTML='<span class="dots">●●●</span>';}else{wait=logMk('<span class="dots">●●●</span>');var old=document.querySelector('.log .chs');if(old)old.remove();}
   setTimeout(function(){var h=f.t(v);step++;busy=false;
-    if(MODE==='A'){$('cm').innerHTML=h;chips($('cc'),f.c);$('cq').placeholder=f.end?'':'返信を入力';if(f.end)endBtn($('cc'));}
+    if(MODE==='A'){$('cm').innerHTML=h;chips($('cc'),f.c);$('cq').placeholder=f.end?'':'ここに入力';if(f.end)endBtn($('cc'));}
     else{wait.querySelector('div').innerHTML=h;if(f.c.length){var c=document.createElement('div');c.className='chs';c.style.marginLeft='42px';chips(c,f.c);$('log').appendChild(c);}if(f.end){var e=document.createElement('div');e.style.textAlign='center';endBtn(e);$('log').appendChild(e);}scrollLog();}
   },900);}
 function endBtn(el){var b=document.createElement('button');b.type='button';b.className='end';b.textContent='確認画面へ（試作はここまで）';b.onclick=close;el.appendChild(b);}
