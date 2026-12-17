@@ -931,7 +931,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=167;
+var APPVER_N=168;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1824,7 +1824,7 @@ function hStart(o,keep){H={on:true,o:o,cat:o.cat||'',item:o.item||'',text:o.text
   else if(H.cat){var g1=HF.filter(function(g){return g.c===H.cat;});if(g1.length===1)H.g=g1[0];} // まとまりが1つだけのカテゴリは「どんなご依頼ですか？」を飛ばす
   if(keep)return hReplay(keep);hKeep(H);
   if(H.text)cSay(H.text,1);
-  cSay((H.item||H.cat?(H.item||H.cat)+'についてのご相談ですね。':'ありがとうございます。')+'状況を把握するために、いくつか確認させてください。',0); // 12/12：「〜のご依頼ですね」は決めつけに聞こえるので、やわらげた
+  cSay((H.item||H.cat?(H.item||H.cat)+'についてのご相談ですね。':'ありがとうございます。')+'状況を把握するために、いくつか質問させてください。',0); // 12/12：「〜のご依頼ですね」は決めつけに聞こえるので、やわらげた
   if(H.item||H.cat){var bx=$('cl'),cg=document.createElement('div');cg.className='hchg';cg.innerHTML='<button type="button">違う用件にする</button>';bx.appendChild(cg); // 用件を選びまちがえた・変えたいとき（11/24）
     cg.firstChild.onclick=function(){hKeep(null);conc('どんなことでお困りですか？','');var b2=$('cl'),d2=document.createElement('div');d2.className='hchg';d2.innerHTML='<button type="button">分野の一覧から選ぶ</button>';b2.appendChild(d2);d2.firstChild.onclick=catAllSheet;};}
   hNext();}
