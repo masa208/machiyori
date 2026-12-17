@@ -872,7 +872,41 @@ body{letter-spacing:.01em}
 /* 12/12：入力欄の文字は16px以上（iPhoneは16pxより小さい入力欄を押すと画面を拡大し、戻らないため） */
 input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{font-size:max(16px,1em)!important}
 .uh-nm{display:block;word-break:keep-all;overflow-wrap:anywhere} /* 12/12：カテゴリ名は「・」の後ろで改行し、言葉の途中で切らない */
-body.kb .nav{display:none}body.kb .scr{bottom:0}</style>
+body.kb .nav{display:none}body.kb .scr{bottom:0}
+/* まちこの相談画面（12/17）：下段のまちこブロック */
+.pane2.noslide{transition:none}
+.cdock .msgs{padding-bottom:0}
+.dk{position:sticky;bottom:0;margin-top:auto;padding:84px 0 10px;z-index:2;pointer-events:none}
+.dk>*{pointer-events:auto}
+.dk::before{content:'';position:absolute;left:-10px;right:-10px;top:84px;bottom:0;background:linear-gradient(rgba(251,237,230,0),#FBEDE6 40%);z-index:-1}
+.dk-b,.dk .cmp,.dk .crs{background:#fff}
+.dk-b{border-radius:20px 20px 0 0;padding:34px 14px 2px;box-shadow:0 -4px 16px rgba(20,30,40,.08)}
+.dk .cmp{border:0;padding:8px 14px 6px;border-radius:0}
+.dk .crs{padding:0 14px 8px;border-radius:0 0 20px 20px;box-shadow:0 10px 16px rgba(20,30,40,.08)}
+.dk-chara{position:absolute;left:10px;top:2px;width:76px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22));pointer-events:none}
+.dk-tail{position:absolute;left:68px;top:74px;width:24px;height:12px;background:#fff;clip-path:polygon(0 100%,30% 0,100% 100%)}
+.dk-nm{position:absolute;left:96px;top:72px;background:var(--m);color:#fff;font-weight:700;font-size:calc(13px*var(--fz,1));padding:4px 16px;border-radius:10px}
+.dk-b .mg{max-width:100%}
+.dk-b .mg.ai2{display:block}
+.dk-b .mg.ai2>img{display:none}
+.dk-b .mg.ai2 .bb{background:none;border:0;padding:0;font-size:calc(15px*var(--fz,1));font-weight:700;line-height:1.75}
+.dk-b .chs{padding:8px 0 4px}
+.dk-b .typing{padding:2px 0}
+.dk.tall{position:static;padding-top:6px}
+.dk.tall::before{top:0}
+.dk.tall .dk-chara,.dk.tall .dk-tail,.dk.tall .dk-nm{display:none}
+.dk.tall .dk-b{padding-top:12px}
+.dk.tall .dk-b .mg.ai2{display:flex;gap:10px}
+.dk.tall .dk-b .mg.ai2>img{display:block}
+.cdock.kb .dk{padding-top:6px}
+.cdock.kb .dk::before{top:0}
+.cdock.kb .dk-chara,.cdock.kb .dk-tail,.cdock.kb .dk-nm,.cdock.kb .dk-b .chs,.cdock.kb .dk .crs{display:none}
+.cdock.kb .dk-b{padding:10px 14px 0}
+.cdock.kb .dk-b .mg.ai2{display:flex;gap:10px}
+.cdock.kb .dk-b .mg.ai2>img{display:block}
+.cdock.kb .dk-b .mg.ai2 .bb{font-size:calc(14px*var(--fz,1))}
+.cdock.kb .dk .cmp{border-radius:0 0 20px 20px;padding-bottom:12px}
+</style>
 </head>
 <body>
 <div class="phone" id="ph" data-mode="user">
@@ -897,7 +931,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}</style>
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=164;
+var APPVER_N=165;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -946,8 +980,8 @@ function fail(e){toast((e&&e.message)||'通信に失敗しました。電波の�
 function openSheet(html,cls){sheet.className='sheet'+(cls?' '+cls:'');sheet.innerHTML='<div class="grab"></div>'+html;ph.classList.add('open');}
 function closeSheet(){ph.classList.remove('open');ph.scrollTop=0;}
 $('shade').onclick=closeSheet;
-function setPane(html,onBack){stopChat();pane.classList.remove('sux','ct-other');pane.innerHTML=html;pane.classList.add('on');var b=pane.querySelector('.bk');if(b)b.onclick=onBack||closePane;}
-function closePane(){stopChat();pane.classList.remove('on','sux');refresh();}
+var NOSLIDE=0;function setPane(html,onBack){stopChat();vvOff();pane.classList.toggle('noslide',!!NOSLIDE);NOSLIDE=0;pane.classList.remove('sux','ct-other');pane.innerHTML=html;pane.classList.add('on');var b=pane.querySelector('.bk');if(b)b.onclick=onBack||closePane;}
+function closePane(){stopChat();vvOff();pane.classList.remove('noslide');pane.classList.remove('on','sux');refresh();}
 /* 写真を小さくしてから送る（長い辺1200px） */
 function shrink(file){return new Promise(function(ok,ng){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82));};im.onerror=ng;im.src=r.result;};r.onerror=ng;r.readAsDataURL(file);});}
 function charaName(){return 'まちこ';}
@@ -1230,7 +1264,7 @@ function openWx(){setPane('<div class="ph2"><button type="button" class="bk" ari
 function fvHTML(op){return '<div class="fv-sc" role="img" aria-label="松本城と北アルプスの風景"><div class="fv-ttl">暮らしのそばに、<br>頼れる地元の<br>プロがいる</div>'+
   '<div class="fv-sign"><button type="button" class="fv-bd" id="uhQa"><i class="fv-pin l"></i><i class="fv-pin r"></i><span class="fv-q" aria-hidden="true">Q</span><span class="fv-sp">地元のプロが<br>暮らしのお困り事に<br>答えます</span><span class="fv-go">Q&Aを見る ▶</span></button></div>'+
   '</div><div class="fv-win"><img class="fv-chara" src="chara.png" alt=""><i class="fv-tail" aria-hidden="true"></i><span class="fv-nm">'+esc(charaName())+'</span>'+
-  '<div class="fv-msg" id="uhBub" role="button" tabindex="0">'+esc(op.replace(/\|/g,'')).replace(/。(?=.)/g,'。<br>')+'</div><div id="fvCont"></div>'+catQHTML()+'</div>';}
+  '<div class="fv-msg" id="uhBub" role="button" tabindex="0">'+esc(op.replace(/\|/g,'')).replace(/。(?=.)/g,'。<br>')+'</div><div id="fvCont"></div><div id="catF"><input class="uh-q" id="fvQ" type="text" readonly placeholder="返信を入力" aria-label="まちこに返信"></div></div>';}
 /* 相談の続き（12/12）：前回の件数を覚えておき、ホームを開いたらすぐ出す。サーバーの返事で正しい数に直す */
 function fvCont(){var draw=function(n){var b=$('fvCont');if(!b)return;if(!n){b.innerHTML='';return;}
   b.innerHTML='<button type="button" class="fv-cont" id="fvContB" aria-label="相談の続き（'+n+'件）"><span class="fv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>'+n+'</b></span><small>相談の続き</small></button>';
@@ -1306,7 +1340,7 @@ function renderHome(){
     '<div class="uh-body">'+(ac.length?'<div class="uh-box">'+ccHead('進行中の依頼','acAll')+'<div class="cc-list">'+ac.map(ccCase).join('')+'</div></div>':'')+
     '<div class="uh-box">'+catFind2()+'</div>'+tipsHTML()+qaCardHTML()+'</div></div>';
   scr.scrollTop=keep;loadWx();bindQaHome();bindTips(scr);
-  var b=$('uhBub');b.onclick=function(){conc(op.replace(/\|/g,''));};b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick();}};
+  var b=$('uhBub'),fq=$('fvQ'),go=function(){fvOpen(op.replace(/\|/g,''));};b.onclick=go;if(fq){fq.onclick=go;fq.onfocus=function(){fq.blur();go();};}b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick();}};
   fvCont();bindFind(scr);bindCat2(scr);var aa=$('acAll');if(aa)aa.onclick=function(){bidsPane();};
   bindCases(scr);each('.cc-row[data-c]',scr,function(b){b.onclick=function(){caseTap(b.dataset.c);};});
 }
@@ -1328,16 +1362,51 @@ function uhCont(){api('threads').then(function(j){var b=$('uhCont');if(!b)return
 var C={tid:null,opening:'',busy:false};
 var CK='mchy_conc';function concKeep(tid){try{if(tid)localStorage.setItem(CK,JSON.stringify({tid:tid,at:Date.now(),u:ME&&ME.id}));else localStorage.removeItem(CK);}catch(e){}}
 function concRestore(){try{var o=JSON.parse(localStorage.getItem(CK)||'null');if(!o||!o.tid||o.u!==(ME&&ME.id)||Date.now()-o.at>12*3600e3||MODE!=='user'){if(o)localStorage.removeItem(CK);return;}setTimeout(function(){if(!pane.classList.contains('on'))concResume(o.tid);},400);}catch(e){}}
-function concPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button>'+charaImg('hav')+'<div class="pt"><b>'+charaName()+'</b><span id="cTitle">まち頼 コンシェルジュ</span></div></div><div class="msgs" id="cl"></div><div class="crs"><button type="button" id="cRs">最初からやり直す</button></div><form class="cmp" id="cf"><input id="atx" placeholder="メッセージを入力" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>',function(){concKeep('');hKeep(null);H=null;closePane();});
-  $('cf').onsubmit=function(e){e.preventDefault();var i=$('atx'),v=i.value.trim();if(!v||C.busy)return;i.value='';if(H&&H.on)return hText(v);if(C.req&&(!C.tid||C.gr)&&!C.cls)return hClassify(v);cSend(v);}; // C.gr：あいさつだけの会話なら、次の入力もまた見分ける（12/13）
+function concPane(){setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button>'+charaImg('hav')+'<div class="pt"><b>'+charaName()+'</b><span id="cTitle">まち頼 コンシェルジュ</span></div></div><div class="msgs" id="cl"></div><div class="crs"><button type="button" id="cRs">最初からやり直す</button></div><form class="cmp" id="cf"><input id="atx" placeholder="返信を入力" enterkeyhint="send" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>',function(){concKeep('');hKeep(null);H=null;closePane();});
+  $('cf').onsubmit=function(e){e.preventDefault();var i=$('atx'),v=i.value.trim();if(!v||C.busy)return;i.value='';if('ontouchstart' in window)i.blur();if(H&&H.on)return hText(v);if(C.req&&(!C.tid||C.gr)&&!C.cls)return hClassify(v);cSend(v);}; // C.gr：あいさつだけの会話なら、次の入力もまた見分ける（12/13）
   $('cRs').onclick=function(){openSheet('<h3>最初からやり直しますか？</h3><p class="sp s2">新しい相談として始めます。今までの会話は「最近の会話」に残ります。</p><button type="button" class="big" id="cRsY">最初からやり直す</button><button type="button" class="ghost2" id="cRsN" style="margin-top:8px">続ける</button>');
-    $('cRsN').onclick=closeSheet;$('cRsY').onclick=function(){var op=C.opening||'どんなことでお困りですか？',ft=C.first;closeSheet();concKeep('');if(C.restart)C.restart();else conc(op,ft);};};}
+    $('cRsN').onclick=closeSheet;$('cRsY').onclick=function(){var op=C.opening||'どんなことでお困りですか？',ft=C.first;closeSheet();concKeep('');if(C.restart)C.restart();else conc(op,ft);};};
+  cDockInit();}
+/* ===== まちこの相談画面（12/17）：最新のまちこの発言・選択肢・入力欄を、下段のまちこブロックにまとめる。それより前のやり取りは上に積む ===== */
+var DK=null,DKO=null;
+function cDockInit(){var cl=$('cl');if(!cl)return;pane.classList.add('cdock');
+  DK=document.createElement('div');DK.className='dk';DK.id='cDock';DK.innerHTML='<img class="dk-chara" src="chara.png" alt=""><i class="dk-tail" aria-hidden="true"></i><span class="dk-nm">'+esc(charaName())+'</span><div class="dk-b" id="cDockB"></div>';
+  var f=$('cf'),rs=pane.querySelector('.crs');DK.appendChild(f);if(rs)DK.appendChild(rs);cl.appendChild(DK);
+  if(DKO)DKO.disconnect();DKO=new MutationObserver(cDockSync);DKO.observe(cl,{childList:true});
+  var a=$('atx'),t=null;a.addEventListener('focus',function(){clearTimeout(t);pane.classList.add('kb');setTimeout(cDockFit,80);});a.addEventListener('blur',function(){clearTimeout(t);t=setTimeout(function(){pane.classList.remove('kb');cDockFit();},120);});
+  vvOn();}
+function cDockSync(){var cl=$('cl'),b=$('cDockB');if(!cl||!DK)return;DKO.disconnect();
+  if(!cl.contains(DK)){$('cDockB').innerHTML='';cl.appendChild(DK);} /* 会話を読み直したとき */
+  b=DK.querySelector('#cDockB');var af=[],n=DK.nextSibling;while(n){af.push(n);n=n.nextSibling;}
+  if(af.length){var lm=-1;af.forEach(function(x,i){if(x.classList&&x.classList.contains('me'))lm=i;});
+    if(lm>=0){while(b.firstChild)cl.insertBefore(b.firstChild,DK);for(var i=0;i<=lm;i++)cl.insertBefore(af[i],DK);af=af.slice(lm+1);}
+    af.forEach(function(x){b.appendChild(x);});}
+  DKO.observe(cl,{childList:true});cDockFit();}
+function cDockFit(){var cl=$('cl');if(!cl||!DK)return;DK.classList.remove('tall');var tall=DK.offsetHeight>cl.clientHeight*.72;DK.classList.toggle('tall',tall);cl.scrollTop=tall?Math.max(0,DK.offsetTop-cl.offsetTop-8):cl.scrollHeight;}
+/* キーボードが出たら、画面をキーボードの上までの高さに合わせる */
+var VVF=null;function vvOn(){var vv=window.visualViewport;if(!vv||VVF)return;VVF=function(){if(!pane.classList.contains('cdock')||!pane.classList.contains('on'))return;pane.style.top=vv.offsetTop+'px';pane.style.height=vv.height+'px';pane.style.bottom='auto';cDockFit();};vv.addEventListener('resize',VVF);vv.addEventListener('scroll',VVF);VVF();}
+function vvOff(){pane.style.top='';pane.style.height='';pane.style.bottom='';pane.classList.remove('cdock','kb');if(DKO){DKO.disconnect();DKO=null;}DK=null;}
+/* ホームのまちこブロックから開く：ブロックが下段へ移動して見える（FLIP）。iPhoneは押した瞬間しかキーボードを出せないので、先に見えない入力欄でキーボードを出しておく */
+function fvOpen(op){var w=document.querySelector('.fv-win'),px=$('kbpx');if(!px){px=document.createElement('input');px.id='kbpx';px.setAttribute('aria-hidden','true');px.tabIndex=-1;px.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0';document.body.appendChild(px);}
+  var touch='ontouchstart' in window;if(touch)px.focus({preventScroll:true});
+  var from=w?w.getBoundingClientRect():null,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  NOSLIDE=1;conc(op,null,true);var d=DK;if(!d)return;
+  if(!from||RM){if(touch)$('atx').focus();return;}
+  if(w)w.style.visibility='hidden';var hd=pane.querySelector('.ph2');
+  pane.animate([{backgroundColor:'rgba(245,246,244,0)'},{backgroundColor:'rgba(245,246,244,1)'}],{duration:300,easing:'ease-out'});if(hd)hd.animate([{opacity:0},{opacity:1}],{duration:320});
+  var t0=d.getBoundingClientRect();d.style.transformOrigin='top left';d.style.transform='translate('+(from.left-t0.left)+'px,'+(from.top-t0.top)+'px) scale('+(from.width/t0.width)+')';
+  var go=false,start=function(){if(go)return;go=true;if(VVF)VVF();d.style.transform='';var to=d.getBoundingClientRect();
+    var an=d.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+(from.width/to.width)+')'},{transform:'none'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish=function(){if(w)w.style.visibility='';if(touch&&$('atx'))$('atx').focus({preventScroll:true});};};
+  var vv=window.visualViewport,t1=Date.now(),last=t1,mv=false,h=vv?vv.height:0,iv=setInterval(function(){var nh=vv?vv.height:0;if(nh!==h){h=nh;last=Date.now();mv=true;if(VVF)VVF();}
+    if((mv&&Date.now()-last>160)||(!mv&&Date.now()-t1>(touch?650:60))){clearInterval(iv);start();}},40);
+  setTimeout(function(){clearInterval(iv);start();},900);}
 function concResume(tid){C={tid:tid,opening:'',busy:false};concKeep(tid);concPane();concExtras(false);var box=$('cl');box.innerHTML='<div class="typing">読み込み中…</div>';
   api('threadGet',{threadId:tid}).then(function(j){box.innerHTML='';$('cTitle').textContent=j.thread.title;var lastSheet=-1;j.items.forEach(function(m,i){if(m.sheet)lastSheet=i;});
     j.items.forEach(function(m,i){if(m.text)cSay(m.text,m.role==='user');if(m.sheet)sheetCard(m.sheet,i===lastSheet&&i===j.items.length-1);});
     var n=document.createElement('div');n.className='sys';n.textContent='前回の続きからお話しいただけます';box.appendChild(n);box.scrollTop=box.scrollHeight;}).catch(function(e){fail(e);closePane();});}
-function conc(op,firstText){
-  H=null;C={tid:null,opening:op,first:firstText,busy:false,req:op==='どんなことでお困りですか？'||op==='どうされましたか？'};
+function conc(op,firstText,req){
+  H=null;C={tid:null,opening:op,first:firstText,busy:false,req:!!req||op==='どんなことでお困りですか？'||op==='どうされましたか？'};
   concPane();concExtras(!firstText);
   cSay(op,0);
   if(firstText){if(C.req)hClassify(firstText);else cSend(firstText);}
@@ -1345,7 +1414,7 @@ function conc(op,firstText){
 function cSay(t,me){var box=$('cl');if(!box)return;var fc=0;if(!me){t=String(t).replace(/\*\*/g,'').replace(/\[\[PLACE\]\]/g,'').replace(/\[\[SEARCH\]\][^\n]*/g,'').replace(/\[\[FACE:(\d)\]\]/g,function(m,n){fc=+n;return '';}).trim();}var d=document.createElement('div');d.className='mg'+(me?' me':' ai2');d.innerHTML=(me?'':(fc>=1&&fc<=6?'<img class="av2 avf" src="faces/f'+fc+'.webp" alt="">':charaImg()))+'<div class="bb">'+esc(t).replace(/\n/g,'<br>')+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function cSend(v){
   C.sent=true;var rl=$('rcLine');if(rl)rl.remove();cSay(v,1);C.busy=true;var box=$('cl'),w=document.createElement('div');w.className='typing';w.textContent=charaName()+'が入力中…';box.appendChild(w);box.scrollTop=box.scrollHeight;
-  var data={text:v};if(C.tid)data.threadId=C.tid;else data.opening=C.opening;if(C.tip)data.tipId=C.tip;if(C.nofit){data.nofit=C.nofit;C.nofit=null;$('atx').placeholder='メッセージを入力';}
+  var data={text:v};if(C.tid)data.threadId=C.tid;else data.opening=C.opening;if(C.tip)data.tipId=C.tip;if(C.nofit){data.nofit=C.nofit;C.nofit=null;$('atx').placeholder='返信を入力';}
   var tm=new Promise(function(ok,ng){setTimeout(function(){ng(new Error('TIMEOUT'));},window.C_TO||45000);});
   Promise.race([api('concierge',data),tm]).then(cShow).catch(function(e){
     /* 応答が届かなかったとき：サーバーに返事が残っていればそれを出す。なければ送り直しのボタンを出す（11/23） */
@@ -1605,7 +1674,7 @@ function drawMsgs(){
     if(m.type==='extr')return '<div class="pc'+(b.done?'':' alert')+'"><div class="pc-h">工期延長の申請</div>'+(b.done?'':'<span class="tmx">'+esc(b.due)+'までに返答</span>')+'<dl><dt>新しい完了予定日</dt><dd><b>'+esc(b.md)+'</b></dd>'+(b.why?'<dt>理由</dt><dd>'+esc(b.why)+'</dd>':'')+'</dl>'+(b.done?done(b):'<p class="pc-n">不明点はメッセージでお問い合わせください。</p><div class="pc-b"><button type="button" class="g" data-id="'+m.id+'" data-op="ng">承諾しない</button><button type="button" data-id="'+m.id+'" data-op="ok">承諾する</button></div>')+'</div>';
     if(m.type==='stq')return '<div class="pc alert"><div class="pc-h">工事の状況</div><p class="pc-n" style="margin-top:0">完了予定日を過ぎましたが、専門家から完了報告が届いていません。</p>'+(b.done?done(b):'<div class="pc-v"><button type="button" data-id="'+m.id+'" data-op="fin">工事は完了した</button><button type="button" class="w" data-id="'+m.id+'" data-op="notyet">工事は完了していない</button><button type="button" class="g" data-id="'+m.id+'" data-op="nocontact">専門家と連絡が取れない</button></div>')+'</div>';
     if(m.type==='schc')return '<div class="pc mine"><div class="pc-h">希望の日程を送りました</div><dl>'+(b.wishes||[]).map(function(w,i){return '<dt>希望'+(i+1)+'</dt><dd>'+esc(w.date+' '+w.slot)+'</dd>';}).join('')+'</dl>'+(b.msg?'<p class="pc-m">'+esc(b.msg)+'</p>':'')+(b.done?done(b):'<p class="pc-ok">専門家が24時間以内に確定します</p>')+'</div>';
-    if(m.type==='cxr')return '<div class="pc mine"><div class="pc-h">キャンセルを成約</div><dl><dt>理由</dt><dd>'+esc(b.reason)+'</dd></dl>'+(b.done?done(b):'<p class="pc-ok">専門家からの返信待ち（'+esc(b.due)+'まで）</p>')+'<button type="button" class="rept" data-rep="1">専門家が対応しない場合は運営へ報告</button></div>';
+    if(m.type==='cxr')return '<div class="pc mine"><div class="pc-h">キャンセルを依頼しました</div><dl><dt>理由</dt><dd>'+esc(b.reason)+'</dd></dl>'+(b.done?done(b):'<p class="pc-ok">専門家からの返信待ち（'+esc(b.due)+'まで）</p>')+'<button type="button" class="rept" data-rep="1">専門家が対応しない場合は運営へ報告</button></div>';
     if(m.from===ME.id)return '<div class="mg me"><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="送った写真">':'')+esc(b.text||'')+'</div></div>';
     if(m.type==='text'||m.type==='img')return '<div class="mg"><span class="wn'+(b.hlp?' hlp':'')+'">'+esc(b.hlp||vn)+'</span><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+esc(b.text||'')+'</div></div>';
     return cardHTML(m);});}).join('');
@@ -1644,7 +1713,7 @@ function laterSheet(id){var ds=[];for(var i=1;i<=7;i++)ds.push(ymd(new Date(Date
   each('.days button',sheet,function(b){b.onclick=function(){closeSheet();cardDo(id,'later','',{until:b.dataset.d});};});}
 function cxReqSheet(){openSheet('<h3>キャンセルを依頼</h3><p class="sp s2">専門家にキャンセルの希望を伝えます。専門家がアプリで申請すると、キャンセルが確定します。</p><div class="lab">キャンセル理由</div>'+rdoList('cr',['日程の都合がつかなくなった','他の方法で解決した','費用の都合','その他'])+'<textarea id="crM" rows="2" placeholder="キャンセル理由（任意）"></textarea><p class="warn" style="margin:6px 0">見積もりの条件により、専門家からキャンセル料を請求される場合があります。請求・支払いは専門家との間で行います。</p><button type="button" class="big" id="crS" disabled>送信</button>');
   each('input[name=cr]',sheet,function(r){r.onchange=function(){$('crS').disabled=false;};});
-  $('crS').onclick=function(){var r=sheet.querySelector('input[name=cr]:checked');if(!r)return;this.disabled=true;api('cxReq',{bidId:CH.bid.id,reason:r.value,memo:$('crM').value.trim()}).then(function(j){closeSheet();CH.msgs=j.msgs;CH.bid=j.bid;drawChat();toast('専門家にキャンセルを成約');}).catch(function(e){closeSheet();fail(e);});};}
+  $('crS').onclick=function(){var r=sheet.querySelector('input[name=cr]:checked');if(!r)return;this.disabled=true;api('cxReq',{bidId:CH.bid.id,reason:r.value,memo:$('crM').value.trim()}).then(function(j){closeSheet();CH.msgs=j.msgs;CH.bid=j.bid;drawChat();toast('専門家にキャンセルを依頼しました');}).catch(function(e){closeSheet();fail(e);});};}
 function repSheet(){openSheet('<h3>運営へ報告</h3><p class="sp s2">専門家がキャンセルや連絡に対応しないときにお使いください。運営が1営業日以内にご連絡します。</p><label class="lab">状況（任意）</label><textarea id="rpT" rows="3"></textarea><button type="button" class="big" id="rpS">送信</button>');
   $('rpS').onclick=function(){api('cxReport',{bidId:CH.bid.id,text:$('rpT').value.trim()}).then(function(){closeSheet();toast('運営に報告しました');}).catch(fail);};}
 function reSheet(){var vn=(CH.vendor||{}).name||'専門家';openSheet('<h3>'+esc(vn)+'にまた頼む</h3><p class="sp s2">新規の依頼として、この専門家に直接届きます。他の専門家には届きません。</p><textarea id="reT" rows="4" placeholder="例：前回と同じエアコンの掃除をお願いしたいです"></textarea><button type="button" class="big" id="reS">送信</button>');
@@ -1783,7 +1852,7 @@ function hNext(){var qs=hQs(),n=0,q=null;for(var i=0;i<qs.length;i++){if(!(qs[i]
   if(q.m)$('hOk').onclick=function(){hAns(q,sel.slice());};if(nfb)$('hNf').onclick=function(){H.nf=1;this.remove();nfAsk();};box.scrollTop=box.scrollHeight;}
 /* ヒアリングの写真（12/12：選んだあとに×で消せる）。「これで次へ」を押すまでは、何度でも選び直せる */
 function hPhotos(){var box=$('cl'),b=box.querySelector('.cbt'),pv=$('hPv'),ps=H.photos;if(!b)return;
-  if(ps.length){if(!pv){pv=document.createElement('div');pv.className='mg me';pv.id='hPv';box.insertBefore(pv,b);}
+  if(ps.length){if(!pv){pv=document.createElement('div');pv.className='mg me';pv.id='hPv';b.parentNode.insertBefore(pv,b);}
     pv.innerHTML='<div class="bb hpi">'+ps.map(function(u,i){return '<span class="hpw"><img src="'+u+'" alt="選んだ写真"><button type="button" class="hpx" data-i="'+i+'" aria-label="この写真を消す">×</button></span>';}).join('')+'</div>';
     each('.hpx',pv,function(x){x.onclick=function(){H.photos.splice(+x.dataset.i,1);hPhotos();};});}
   else if(pv)pv.remove();
@@ -1791,7 +1860,7 @@ function hPhotos(){var box=$('cl'),b=box.querySelector('.cbt'),pv=$('hPv'),ps=H.
   var inp=b.querySelector('input');if(inp)inp.onchange=function(e){var fs=[].slice.call(e.target.files).slice(0,3-H.photos.length);e.target.value='';Promise.all(fs.map(shrink)).then(function(us){H.photos=H.photos.concat(us);hPhotos();});};
   var nx=b.querySelector('.pri');if(nx)nx.onclick=function(){var p=$('hPv');if(p){p.removeAttribute('id');each('.hpx',p,function(x){x.remove();});}hAns(H.q,H.photos.length+'枚',null,true);};
   var no=b.querySelector('[data-v]');if(no)no.onclick=function(){hAns(H.q,'なし','写真はありません');};box.scrollTop=box.scrollHeight;}
-function hAns(q,v,shown,silent){var box=$('cl');each('.cbt',box,function(x){x.remove();});if(!silent)cSay(shown||[].concat(v).join('・'),1);H.ans[q.k]=v;$('atx').placeholder='メッセージを入力';
+function hAns(q,v,shown,silent){var box=$('cl');each('.cbt',box,function(x){x.remove();});if(!silent)cSay(shown||[].concat(v).join('・'),1);H.ans[q.k]=v;$('atx').placeholder='返信を入力';
   if(q.k==='_g'){H.g=HF.filter(function(g){return g.n===v;})[0]||null;if(H.g&&H.g.i.length===1)H.item=H.g.i[0];}
   if(q.k==='_i'&&v!=='わからない')H.item=v;
   hKeep(H);setTimeout(hNext,250);}
@@ -1804,7 +1873,7 @@ function hReplay(k){H.ans=k.ans||{};H.item=k.item||H.item;H.cat=k.cat||H.cat;H.g
 function hRestore(){try{var k=JSON.parse(localStorage.getItem(HK)||'null');if(!k||k.u!==(ME&&ME.id)||MODE!=='user'||Date.now()-k.at>12*3600e3)return false;
   var l=lastGet();if(l&&l.at>k.at&&l.k)return false;var c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.at>k.at)return false;
   setTimeout(function(){if(!pane.classList.contains('on'))hStart(k.o||{},k);},300);return true;}catch(e){return false;}}
-function hText(v){if(!H||!H.q)return;var q=H.q;if(q.ph)return;if(H.nf){H.nf=0;$('atx').placeholder='メッセージを入力';api('nofit',{question:q.t||q.k,options:q.o,answer:v}).catch(function(){});} /* 「どれも当てはまらない」の答えを残す（12/12） */if(q.o.length&&!q.pl){cSay(v,1);H.ans[q.k]=v;each('.cbt',$('cl'),function(x){x.remove();});return setTimeout(hNext,250);}hAns(q,v);}
+function hText(v){if(!H||!H.q)return;var q=H.q;if(q.ph)return;if(H.nf){H.nf=0;$('atx').placeholder='返信を入力';api('nofit',{question:q.t||q.k,options:q.o,answer:v}).catch(function(){});} /* 「どれも当てはまらない」の答えを残す（12/12） */if(q.o.length&&!q.pl){cSay(v,1);H.ans[q.k]=v;each('.cbt',$('cl'),function(x){x.remove();});return setTimeout(hNext,250);}hAns(q,v);}
 function hDone(){H.on=false;var A=H.ans,qs=H.g?H.g.q:H_GEN,lines=[];
   qs.forEach(function(q){if(q.k in A)lines.push(q.k+'：'+[].concat(A[q.k]).join('・'));});
   var s={bunya:H.cat,cats:H.cat?[H.cat]:[],item:H.item||'',what:H.text||H.item||(H.g&&H.g.n)||A['困っていること']||H.cat||'ご相談',place:A['@場所']||'',building:A['@建物']||'',when:A['@時期']||'',detail:lines.join('\n'),ask:'',photos:H.photos,_h:1};
@@ -1816,7 +1885,7 @@ function hPickItems(v){var q=v.replace(/[\s　。、！？!?]/g,'');if(!q||q.len
 /* あいさつ・お礼などは依頼として扱わず、ふつうの会話にする（12/13：「こんにちは」が「その他の相談」になっていた） */
 var GREET_RE=/^(こんにち[はわ]|こんばん[はわ]|おはよう(ございます)?|はじめまして|初めまして|よろしく(お願い|おねがい)?(します|いたします)?|ありがとう(ございます|ございました)?|どうも|やあ|ハロー|もしもし|お疲れ(様|さま)(です)?|おつかれ(さま)?(です)?|hello|hi|hey|test|テスト|てすと)$/i;
 function isGreet(v){var q=String(v).replace(/[\s　。、．，！？!?ー～〜~wｗ笑♪☆★…・]/g,'');return q.length<=1||GREET_RE.test(q);}
-function hClassify(v){var np=C.nfPick;if(np){C.nfPick=null;np.answer=v;api('nofit',np).catch(function(){});$('atx').placeholder='メッセージを入力';}
+function hClassify(v){var np=C.nfPick;if(np){C.nfPick=null;np.answer=v;api('nofit',np).catch(function(){});$('atx').placeholder='返信を入力';}
   if(!np&&isGreet(v)){C.gr=1;return cSend(v);}
   C.gr=0;
   var its=np?[]:hPickItems(v);
@@ -2146,7 +2215,7 @@ function licNudge(j){if(!j||!j.lic)return;var n=j.lic.filter(function(x){return 
   setTimeout(function(){openSheet('<h3><i class="exm">!</i> 資格書類を提出してください</h3><p class="sp s2">選んだ作業の中に、資格・許可の書類が必要なものがあります。書類の審査が通るまで、その作業の依頼には応募できません。</p><ul style="font-size:calc(14px*var(--fz,1));padding-left:18px">'+n.map(function(x){return '<li>'+esc(x.name)+'</li>';}).join('')+'</ul><button type="button" class="big" id="lnGo">書類を出す</button><button type="button" class="ghost" id="lnLt" style="width:100%;margin-top:8px">あとで（マイページからも出せます）</button>');$('lnLt').onclick=closeSheet;$('lnGo').onclick=function(){closeSheet();licPane();};},400);}
 /* 対応サービスの変更（審査あり） */
 function svcPane(){var st=PRO.svc,base=(st.pending||st.list).slice(),urls=[];var allSv=[].concat.apply([],SVC.map(svItems));base=base.filter(function(x){return allSv.indexOf(x)>=0;});SU={i:4,d:{svc:base,allc:(st.allc||[]).slice()},noStore:true};
-  setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>対応サービス</b><span>登録済みの大カテゴリ内の作業は、すぐに変更できます</span></div></div><div class="arw su">'+(st.pending?'<div class="pmg"><b>大カテゴリの追加を審査中です</b><small>審査完了までは、変更前の内容で依頼が届きます。再度変更と、申請をやり直します。</small></div>':'')+
+  setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>対応サービス</b><span>登録済みの大カテゴリ内の作業は、すぐに変更できます</span></div></div><div class="arw su">'+(st.pending?'<div class="pmg"><b>大カテゴリの追加を審査中です</b><small>審査完了までは、変更前の内容で依頼が届きます。再度変更すると、申請をやり直します。</small></div>':'')+
     '<p class="note2" style="margin-top:0">対応できる作業を選択してください。登録済みの大カテゴリ内の作業はすぐに反映されます。大カテゴリを追加する場合は、対応業務が確認できるページのURLを添えて審査となります。</p>'+svPickHtml()+'<form class="pf pf2" id="svUrl" onsubmit="return false"></form></div><div class="svsave"><button type="button" class="big" id="svReq">保存する</button></div>',function(){SV_HOOK=null;closePane();});
   var fresh=function(){if(st.demo)return [];return svCatsOf(SU.d.svc).filter(function(c){return (st.cats||[]).indexOf(c)<0;});}; // テスト用の専門家はURLなしですぐ保存（12/12）
   SV_HOOK=function(){if($('svUrl').querySelector('.uurl'))urls=urlRead($('svUrl'));var f=fresh();$('svUrl').innerHTML=urlBlock(f.length>0,urls);$('svReq').textContent=f.length?'追加を申請（審査あり）':'保存する';};SV_HOOK();
@@ -2472,7 +2541,7 @@ function hlpForm(){var pm=$('pmenu');if(pm)pm.hidden=true;api('hMembers',{bidId:
   each('#hL input',pane,function(c){c.onchange=upd;});var q=$('hQ');if(q)q.oninput=function(){var v=q.value.trim().toLowerCase();each('.hm',pane,function(r){r.hidden=v&&r.dataset.q.indexOf(v)<0;});};
   $('hS').onclick=function(){var to=[];each('#hL input:checked',pane,function(c){to.push(c.value);});var w=$('hW'),bt=this;w.hidden=true;
     if(!$('hM').value.trim()){w.textContent='依頼内容を入力してください';w.hidden=false;return;}if(!$('hLic').checked){w.textContent='資格・許可の確認欄にチェックしてください';w.hidden=false;return;}
-    bt.disabled=true;api('hInvite',{bidId:PC2.bid.id,to:to,msg:$('hM').value.trim(),lic:1}).then(function(){toast(to.length+'人に応援を成約');closePane();openPro(PC2.bid.id);}).catch(function(e){bt.disabled=false;w.textContent=e.message;w.hidden=false;});};
+    bt.disabled=true;api('hInvite',{bidId:PC2.bid.id,to:to,msg:$('hM').value.trim(),lic:1}).then(function(){toast(to.length+'人に応援を依頼しました');closePane();openPro(PC2.bid.id);}).catch(function(e){bt.disabled=false;w.textContent=e.message;w.hidden=false;});};
 }).catch(fail);}
 function hInvOpen(id){api('hInvGet',{id:id}).then(function(j){var v=j.inv,S={join:'参加済み',no:'辞退済み',expired:'72時間経過のため、この依頼は期限切れです',cancel:'この依頼は取り消されました'};
   openSheet('<span class="hbdg">会員からの応援依頼</span><h3>'+esc(v.title)+'（'+esc(v.place)+'）</h3><div class="sht"><div class="sht-r"><span>依頼元の会員</span><b>'+esc(v.from)+'（'+esc(v.fromName)+'）</b></div><div class="sht-r"><span>お願い</span><b>'+esc(v.msg)+'</b></div><div class="sht-r"><span>期限</span><b>'+esc(v.due)+'まで</b></div></div>'+
@@ -2632,7 +2701,7 @@ function suBody(i){var d=SU.d;
     '<div class="su2">'+suFld('u_ln','代表者 姓',1,d.ln,'山田')+suFld('u_fn','名',1,d.fn,'太郎')+'</div><div class="su2">'+suFld('u_lk','せい',1,d.lk,'やまだ')+suFld('u_fk','めい',1,d.fk,'たろう')+'</div><p class="pc-n" id="kIdN"'+(K?' hidden':'')+'>本人確認書類と同一の氏名を入力してください</p>'+
     '<div class="ksec">担当者（運営・依頼者との連絡窓口）</div><label class="agr"><input type="checkbox" id="u_same"'+(d.same===false?'':' checked')+'><span>代表者と同じ</span></label>'+
     '<div id="kS"'+(d.same===false?'':' hidden')+'><div class="su2">'+suFld('u_cln','担当者 姓',1,d.cln,'佐藤')+suFld('u_cfn','名',1,d.cfn,'花子')+'</div></div>'+
-    suFld('u_tel','電話番号',1,d.tel,'例）09012345678','tel','成約した依頼者にのみ表示されます')+suFld('u_mail','メールアドレス',1,d.mail,'例）taro@example.com','email',(ME&&ME.email?'成約した依頼者にのみ表示されます。登録時のメールアドレスを入力済みです。変更場合は、次の画面で確認コードを送信します':'成約した依頼者にのみ表示されます。次の画面で、6桁の確認コードをメールで送信します'))+suFld('u_inv2','インボイス登録番号',0,d.inv2,'例）T1234567890123','','「T」＋数字13桁。登録事業者のみ')+'</form>';}
+    suFld('u_tel','電話番号',1,d.tel,'例）09012345678','tel','成約した依頼者にのみ表示されます')+suFld('u_mail','メールアドレス',1,d.mail,'例）taro@example.com','email',(ME&&ME.email?'成約した依頼者にのみ表示されます。登録時のメールアドレスを入力済みです。変更する場合は、次の画面で確認コードを送信します':'成約した依頼者にのみ表示されます。次の画面で、6桁の確認コードをメールで送信します'))+suFld('u_inv2','インボイス登録番号',0,d.inv2,'例）T1234567890123','','「T」＋数字13桁。登録事業者のみ')+'</form>';}
   if(i===2){if(d.mailok===d.mail)return '<div class="mlok"><b>✓ 確認できました</b><span>'+esc(d.mail)+'</span></div><p class="pc-n">「次へ」を押してください。</p>';
     return '<p class="note2" style="margin-top:0"><b>'+esc(d.mail)+'</b> に6桁の確認コードを送信しました。メールに記載のコードを入力してください。</p><form class="pf pf2" onsubmit="return false"><input id="u_code" class="mlcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"><button type="button" class="big" id="mlGo">確認する</button></form>'+
       '<p class="pc-n" id="mlExp"></p><p class="pc-n">メールが届かない場合は、迷惑メールフォルダをご確認ください。</p><div class="mlb"><button type="button" class="ghost" id="mlRe">確認コードを再送信</button><button type="button" class="ghost" id="mlFix">メールアドレスを修正</button></div><p class="pc-n" id="mlTest" style="color:#8A6A00" hidden></p>';}
