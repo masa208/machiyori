@@ -16,6 +16,7 @@ body{margin:0;background:#E9EBE8;font-family:"BIZ UDPGothic","Noto Sans JP",sans
 .st{max-width:480px;margin:0 auto;padding:6px 12px 2px;font-size:15px;font-weight:700}
 .nt{max-width:480px;margin:0 auto;padding:0 12px 6px;font-size:12px;color:#66706A}
 .wrap{position:relative;max-width:420px;margin:4px auto 0;box-shadow:0 4px 18px rgba(0,0,0,.12);background:#fff}
+.fl body,body.fl{background:#fff}body.fl .wrap{box-shadow:none}body.w1 #st,body.w1 #nt{display:none}
 .wrap img{display:block;width:100%;height:auto}
 .hs{position:absolute;border:2px solid #E8613C;border-radius:12px;background:rgba(232,97,60,.08);cursor:pointer;padding:0;animation:p 1.6s ease-in-out infinite}
 @keyframes p{50%{box-shadow:0 0 0 5px rgba(232,97,60,.18)}}
@@ -52,7 +53,7 @@ function show(id,push){var s=S[id];if(!s)return;if(push&&CUR!==id)H.push(CUR);CU
   if(s.end)$('again').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
   fit();var trail=H.concat([id]).map(function(k){return S[k].title;});$('path').style.display=trail.length>1?'':'none';$('path').innerHTML=trail.map(function(t,i){return i===trail.length-1?'<i>'+t+'</i>':t;}).join(' › ');}
 /* 1画面に収まる画面は、スクロールなしで上から下まで見えるように縮める */
-function fit(){var s=S[CUR],w=$('wrap');if(!s)return;w.style.maxWidth='';if(s.h>900){w.style.maxWidth='420px';return;}var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY-6;var mw=Math.min(420,window.innerWidth,Math.floor(av*s.w/s.h));w.style.maxWidth=Math.max(200,mw)+'px';}
+function fit(){var s=S[CUR],w=$('wrap');if(!s)return;document.body.classList.toggle('fl',s.h<=900);document.body.classList.toggle('w1',CUR==='W');w.style.maxWidth='';if(s.h>900){w.style.maxWidth='420px';return;}var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY-6;var mw=Math.min(420,window.innerWidth,Math.floor(av*s.w/s.h));w.style.maxWidth=Math.max(200,mw)+'px';}
 window.addEventListener('resize',fit);
 $('bk').onclick=function(){if(!H.length)return;var p=H.pop();show(p,false);window.scrollTo(0,0);};
 $('rs').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
