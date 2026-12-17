@@ -913,7 +913,8 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .wl h1{font-size:calc(30px*var(--fz,1));margin:2vh 0 0}
 .wl-hero{width:min(80vw,38vh,380px);height:auto;aspect-ratio:1;margin:3vh 0 0}
 .wl-cp{font-size:calc(19px*var(--fz,1));font-weight:700;line-height:1.65;text-align:center;margin:2.4vh 0 0;color:#2B2F2D;letter-spacing:.04em}
-.wl-bt{width:100%;max-width:340px;margin-top:auto;padding-top:3vh;display:flex;flex-direction:column;gap:10px}
+.wl-g1{flex:1 1 0;max-height:44px}.wl-g2{flex:1 1 0}
+.wl-bt{width:100%;max-width:340px;padding-top:3vh;display:flex;flex-direction:column;gap:10px}
 .wl-p,.wl-s{font:inherit;font-weight:700;border-radius:999px;padding:14px 0;cursor:pointer}
 .wl-p{background:#E8613C;color:#fff;border:0;font-size:calc(16px*var(--fz,1));box-shadow:0 4px 12px rgba(232,97,60,.3)}
 .wl-s{background:#fff;color:#C24A26;border:1.5px solid #E8613C;font-size:calc(15px*var(--fz,1))}
@@ -947,7 +948,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=171;
+var APPVER_N=172;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1020,7 +1021,7 @@ function lgPage(sub,body,back){lg.hidden=false;lg.classList.remove('wlm');lg.inn
 var START_BK=null;function lgStart(bk){if(typeof bk==='function')START_BK=bk;lg.hidden=false;lg.classList.add('wlm');
   /* ようこそ画面（12/17）：説明文をなくし、絵とキャッチコピーで世界観を伝える。依頼者は「はじめる」1つ、ログインは2番目のボタン、専門家・会員は文字リンク */
   lg.innerHTML=(START_BK?'<button type="button" class="lgbk" id="lgBk" aria-label="前の画面に戻る">‹</button>':'')+'<div class="wl"><h1>まち頼</h1><img class="wl-hero" src="welcome_hero.webp" alt="北アルプスと町を、地域の住民と地元のプロが囲むイラスト"><p class="wl-cp">暮らしのそばに、<br>頼れる地元のプロがいる</p>'+
-    '<div class="wl-bt"><button type="button" class="wl-p" id="obU">はじめる</button><button type="button" class="wl-s" id="obLg">ログイン</button><div class="wl-l"><button type="button" id="obV">仕事を受ける方</button><button type="button" id="obK">会員の方</button></div><p class="wl-n">テスト版です。登録内容は本番公開前に削除する場合があります。</p></div></div>';
+    '<i class="wl-g1"></i><div class="wl-bt"><button type="button" class="wl-p" id="obU">はじめる</button><button type="button" class="wl-s" id="obLg">ログイン</button><div class="wl-l"><button type="button" id="obV">仕事を受ける方</button><button type="button" id="obK">会員の方</button></div><p class="wl-n">テスト版です。登録内容は本番公開前に削除する場合があります。</p></div><i class="wl-g2"></i></div>';
   if(START_BK)$('lgBk').onclick=START_BK;
   $('obU').onclick=function(){lgUser(lgStart);};$('obV').onclick=lgBiz;$('obK').onclick=lgMem;$('obLg').onclick=function(){showLogin('login');};}
 function lgBiz(){try{localStorage.setItem('mchy_biz','1');}catch(e){}lgUser(lgStart,'仕事を受ける（依頼者としても利用できます）');}
