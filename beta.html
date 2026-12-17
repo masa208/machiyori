@@ -949,7 +949,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=174;
+var APPVER_N=175;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1026,12 +1026,12 @@ var START_BK=null;function lgStart(bk){if(typeof bk==='function')START_BK=bk;lg.
   if(START_BK)$('lgBk').onclick=START_BK;
   $('obGo').onclick=lgRole;$('obLg').onclick=function(){showLogin('login');};}
 /* 利用方法を選ぶ（12/17）：「はじめる」の次の1画面 */
-function lgRole(){lgPage('','<div class="obh"><b>利用方法を選択してください</b></div><button type="button" class="obc" id="obU"><b>仕事を頼む</b><small>暮らしの困りごとを、地元の専門家に相談・依頼できます</small></button><button type="button" class="obc" id="obV"><b>仕事を受ける</b><small>専門家として登録します（依頼者としても利用できます）</small></button><button type="button" class="lnk2" id="obK" style="display:block;margin:14px auto 0">会員の方はこちら</button>',lgStart);
+function lgRole(){lgPage('','<div class="obh"><b>利用方法を選択してください</b></div><button type="button" class="obc" id="obU"><b>相談・依頼する</b><small>暮らしの困りごとを、地元の専門家へ</small></button><button type="button" class="obc" id="obV"><b>仕事を受ける</b><small>専門家として登録します（依頼者としても利用できます）</small></button><button type="button" class="lnk2" id="obK" style="display:block;margin:14px auto 0">会員の方はこちら</button>',lgStart);
   $('obU').onclick=function(){lgUser(lgRole);};$('obV').onclick=lgBiz;$('obK').onclick=lgMem;}
 function lgBiz(){try{localStorage.setItem('mchy_biz','1');}catch(e){}lgUser(lgRole,'仕事を受ける');}
 function lgMem(){try{localStorage.setItem('mchy_biz','2');}catch(e){}lgUser(lgRole,'会員の方');}
 function docList(L){return '<div class="tosb">'+L.map(function(x,i){return '<p><b>'+(i+1)+'.</b> '+esc(x)+'</p>';}).join('')+'</div>';}
-function lgUser(bk,ttl){bk=typeof bk==='function'?bk:lgStart;lgPage(ttl||'仕事を頼む','<div class="obh"><b>利用規約とプライバシーポリシー</b></div><p class="note2" style="margin:0 0 6px">全文はスクロールしてご確認ください（現時点の案です。変更時はアプリでお知らせします）。</p>'+
+function lgUser(bk,ttl){bk=typeof bk==='function'?bk:lgStart;lgPage(ttl||'相談・依頼する','<div class="obh"><b>利用規約とプライバシーポリシー</b></div><p class="note2" style="margin:0 0 6px">全文はスクロールしてご確認ください（現時点の案です。変更時はアプリでお知らせします）。</p>'+
     '<div class="tosfull" tabindex="0"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div>'+
     '<label class="agr obag"><input type="checkbox" id="obAg"'+(AGREED?' checked':'')+'><span>利用規約とプライバシーポリシーに同意します</span></label><div class="obh" style="margin-top:14px"><b style="font-size:calc(16px*var(--fz,1))">登録方法</b></div>'+openInLine()+
     lineBtn('LINEで登録 <small>おすすめ</small>',1,!AGREED)+'<button type="button" class="ghost2" id="obM"'+(AGREED?'':' disabled')+'>メールアドレスで登録</button><p class="note2">次回からはログインした状態で利用できます。</p>',bk);
