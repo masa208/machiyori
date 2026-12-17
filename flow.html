@@ -15,8 +15,8 @@ body{margin:0;background:#E9EBE8;font-family:"BIZ UDPGothic","Noto Sans JP",sans
 .path i{font-style:normal;color:#2B2F2D;font-weight:700}
 .st{max-width:480px;margin:0 auto;padding:6px 12px 2px;font-size:15px;font-weight:700}
 .nt{max-width:480px;margin:0 auto;padding:0 12px 6px;font-size:12px;color:#66706A}
-.wrap{position:relative;max-width:420px;margin:4px auto 0;box-shadow:0 4px 18px rgba(0,0,0,.12);background:#fff}
-.fl body,body.fl{background:#fff}body.fl .wrap{box-shadow:none}body.w1 #st,body.w1 #nt{display:none}
+.wrap{position:relative;max-width:420px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.12);background:#fff}
+.fl body,body.fl{background:#fff}body.fl .wrap{box-shadow:none}body.w1 #st,body.w1 #nt{display:none}body.n1 #st,body.n1 .top small{display:none}
 .wrap img{display:block;width:100%;height:auto}
 .hs{position:absolute;border:2px solid #E8613C;border-radius:12px;background:rgba(232,97,60,.08);cursor:pointer;padding:0;animation:p 1.6s ease-in-out infinite}
 @keyframes p{50%{box-shadow:0 0 0 5px rgba(232,97,60,.18)}}
@@ -48,13 +48,13 @@ function show(id,push){var s=S[id];if(!s)return;if(push&&CUR!==id)H.push(CUR);CU
   if(s.end)$('again').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
   fit();var trail=H.concat([id]).map(function(k){return S[k].title;});$('path').style.display=trail.length>1?'':'none';$('path').innerHTML=trail.map(function(t,i){return i===trail.length-1?'<i>'+t+'</i>':t;}).join(' › ');}
 /* 1画面に収まる画面は、スクロールなしで上から下まで見えるように縮める */
-function fit(){var s=S[CUR],w=$('wrap');if(!s)return;document.body.classList.toggle('fl',s.h<=900);document.body.classList.toggle('w1',CUR==='W');
-  var src='flow/'+CUR+'.webp',h=s.h,sp=s.spots;w.style.maxWidth='';
-  if(s.h>900){w.style.maxWidth='420px';}
-  else{var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY-6,vw=Math.min(420,window.innerWidth);
-    /* ようこそ：横幅いっぱいで収まる高さの画像を選ぶ（左右の余白をなくす） */
-    if(s.v){var c=null;s.v.forEach(function(x){if(vw*x.h/s.w<=av&&(!c||x.h>c.h))c=x;});if(!c)c=s.v[0];src='flow/W_'+c.h+'.webp';h=c.h;sp=c.spots;}
-    var mw=Math.min(vw,Math.floor(av*s.w/h));w.style.maxWidth=Math.max(200,mw)+'px';}
+function fit(){var s=S[CUR],w=$('wrap');if(!s)return;document.body.classList.add('fl');document.body.classList.toggle('w1',CUR==='W');document.body.classList.toggle('n1',CUR!=='W');
+  document.body.style.background=s.bg||'#fff';
+  var vw=Math.min(480,window.innerWidth),src='flow/'+CUR+'.webp',h=s.h,sp=s.spots;w.style.maxWidth=vw+'px';
+  /* 横幅はいつもいっぱい。高さ違いの画像から、スクロールなしで収まる一番大きいものを選ぶ */
+  if(s.v&&s.v.length){var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY,c=null;
+    s.v.forEach(function(x){if(vw*x.h/s.w<=av&&(!c||x.h>c.h))c=x;});if(!c)c=s.v[0];
+    if(c.h!==s.h)src='flow/'+CUR+'_'+c.h+'.webp';h=c.h;sp=c.spots;}
   var im=$('im');if(im.getAttribute('src')!==src)im.src=src;im.alt=s.title;
   [].slice.call(document.querySelectorAll('.hs')).forEach(function(x){x.remove();});
   var k=w.offsetWidth/s.w;
@@ -65,6 +65,6 @@ function fit(){var s=S[CUR],w=$('wrap');if(!s)return;document.body.classList.tog
 window.addEventListener('resize',fit);
 $('bk').onclick=function(){if(!H.length)return;var p=H.pop();show(p,false);window.scrollTo(0,0);};
 $('rs').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
-fetch('flow/flow.json?v=2').then(function(r){return r.json();}).then(function(j){S=j;show('W');});
+fetch('flow/flow.json?v=3').then(function(r){return r.json();}).then(function(j){S=j;show('W');});
 </script>
 </body></html>
