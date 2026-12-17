@@ -44,19 +44,27 @@ function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 var ROUTE={W:'ようこそ',R:'利用方法の選択',U1:'相談・依頼する',V1:'仕事を受ける',K1:'会員の方',L1:'ログイン',F1:'パスワードの再設定'};
 function show(id,push){var s=S[id];if(!s)return;if(push&&CUR!==id)H.push(CUR);CUR=id;
   $('st').textContent=s.title;$('nt').textContent=s.note||'';
-  var im=$('im');im.src='flow/'+id+'.webp';im.alt=s.title;
-  [].slice.call(document.querySelectorAll('.hs')).forEach(function(x){x.remove();});
-  s.spots.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='hs';b.setAttribute('aria-label',p.to);
-    b.style.left=(p.x/s.w*100)+'%';b.style.top=(p.y/s.h*100)+'%';b.style.width=(p.w/s.w*100)+'%';b.style.height=(p.h/s.h*100)+'%';
-    b.onclick=function(){if(p.lab)toast(p.lab);show(p.to,true);window.scrollTo(0,0);};$('wrap').appendChild(b);});
   $('endBox').innerHTML=s.end?'<div class="end"><b>ここまでで完了です</b>'+s.end+'<button type="button" id="again">最初から見る</button></div>':'';
   if(s.end)$('again').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
   fit();var trail=H.concat([id]).map(function(k){return S[k].title;});$('path').style.display=trail.length>1?'':'none';$('path').innerHTML=trail.map(function(t,i){return i===trail.length-1?'<i>'+t+'</i>':t;}).join(' › ');}
 /* 1画面に収まる画面は、スクロールなしで上から下まで見えるように縮める */
-function fit(){var s=S[CUR],w=$('wrap');if(!s)return;document.body.classList.toggle('fl',s.h<=900);document.body.classList.toggle('w1',CUR==='W');w.style.maxWidth='';if(s.h>900){w.style.maxWidth='420px';return;}var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY-6;var mw=Math.min(420,window.innerWidth,Math.floor(av*s.w/s.h));w.style.maxWidth=Math.max(200,mw)+'px';}
+function fit(){var s=S[CUR],w=$('wrap');if(!s)return;document.body.classList.toggle('fl',s.h<=900);document.body.classList.toggle('w1',CUR==='W');
+  var src='flow/'+CUR+'.webp',h=s.h,sp=s.spots;w.style.maxWidth='';
+  if(s.h>900){w.style.maxWidth='420px';}
+  else{var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY-6,vw=Math.min(420,window.innerWidth);
+    /* ようこそ：横幅いっぱいで収まる高さの画像を選ぶ（左右の余白をなくす） */
+    if(s.v){var c=null;s.v.forEach(function(x){if(vw*x.h/s.w<=av&&(!c||x.h>c.h))c=x;});if(!c)c=s.v[0];src='flow/W_'+c.h+'.webp';h=c.h;sp=c.spots;}
+    var mw=Math.min(vw,Math.floor(av*s.w/h));w.style.maxWidth=Math.max(200,mw)+'px';}
+  var im=$('im');if(im.getAttribute('src')!==src)im.src=src;im.alt=s.title;
+  [].slice.call(document.querySelectorAll('.hs')).forEach(function(x){x.remove();});
+  var k=w.offsetWidth/s.w;
+  sp.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='hs';b.setAttribute('aria-label',p.to);
+    b.style.left=(p.x/s.w*100)+'%';b.style.top=(p.y/h*100)+'%';b.style.width=(p.w/s.w*100)+'%';b.style.height=(p.h/h*100)+'%';
+    if(p.r!=null)b.style.borderRadius=Math.max(4,p.r*k)+'px';
+    b.onclick=function(){if(p.lab)toast(p.lab);show(p.to,true);window.scrollTo(0,0);};w.appendChild(b);});}
 window.addEventListener('resize',fit);
 $('bk').onclick=function(){if(!H.length)return;var p=H.pop();show(p,false);window.scrollTo(0,0);};
 $('rs').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
-fetch('flow/flow.json?v=1').then(function(r){return r.json();}).then(function(j){S=j;show('W');});
+fetch('flow/flow.json?v=2').then(function(r){return r.json();}).then(function(j){S=j;show('W');});
 </script>
 </body></html>
