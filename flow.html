@@ -15,7 +15,7 @@ body{margin:0;background:#E9EBE8;font-family:"BIZ UDPGothic","Noto Sans JP",sans
 .path i{font-style:normal;color:#2B2F2D;font-weight:700}
 .st{max-width:480px;margin:0 auto;padding:6px 12px 2px;font-size:15px;font-weight:700}
 .nt{max-width:480px;margin:0 auto;padding:0 12px 6px;font-size:12px;color:#66706A}
-.wrap{position:relative;max-width:420px;margin:6px auto 0;box-shadow:0 4px 18px rgba(0,0,0,.12);background:#fff}
+.wrap{position:relative;max-width:420px;margin:4px auto 0;box-shadow:0 4px 18px rgba(0,0,0,.12);background:#fff}
 .wrap img{display:block;width:100%;height:auto}
 .hs{position:absolute;border:2px solid #E8613C;border-radius:12px;background:rgba(232,97,60,.08);cursor:pointer;padding:0;animation:p 1.6s ease-in-out infinite}
 @keyframes p{50%{box-shadow:0 0 0 5px rgba(232,97,60,.18)}}
@@ -28,13 +28,13 @@ body{margin:0;background:#E9EBE8;font-family:"BIZ UDPGothic","Noto Sans JP",sans
 .toast.on{opacity:1}
 </style></head>
 <body>
-<div class="top"><b>登録の流れ（体験版）<small>実際には登録されません。オレンジの枠を押して進みます</small></b><button type="button" class="g" id="bk">戻る</button><button type="button" id="rs">最初から</button></div>
+<div class="top"><b>登録の流れ（体験版）<small>テスト版の画面で流れをたどれます。実際には登録されません。オレンジの枠を押して進みます</small></b><button type="button" class="g" id="bk">戻る</button><button type="button" id="rs">最初から</button></div>
 <div class="path" id="path"></div>
 <div class="st" id="st"></div>
 <div class="nt" id="nt"></div>
 <div class="wrap" id="wrap"><img id="im" alt=""></div>
 <div id="endBox"></div>
-<p class="hint">画面は、テスト版アプリ（版175以降）をそのまま撮影したものです。文字の入力や確認コードは省いています。</p>
+
 <div class="toast" id="toast"></div>
 <script>
 var S={},H=[],CUR='W',TT=null;
@@ -50,7 +50,10 @@ function show(id,push){var s=S[id];if(!s)return;if(push&&CUR!==id)H.push(CUR);CU
     b.onclick=function(){if(p.lab)toast(p.lab);show(p.to,true);window.scrollTo(0,0);};$('wrap').appendChild(b);});
   $('endBox').innerHTML=s.end?'<div class="end"><b>ここまでで完了です</b>'+s.end+'<button type="button" id="again">最初から見る</button></div>':'';
   if(s.end)$('again').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
-  var trail=H.concat([id]).map(function(k){return S[k].title;});$('path').innerHTML=trail.map(function(t,i){return i===trail.length-1?'<i>'+t+'</i>':t;}).join(' › ');}
+  fit();var trail=H.concat([id]).map(function(k){return S[k].title;});$('path').style.display=trail.length>1?'':'none';$('path').innerHTML=trail.map(function(t,i){return i===trail.length-1?'<i>'+t+'</i>':t;}).join(' › ');}
+/* 1画面に収まる画面は、スクロールなしで上から下まで見えるように縮める */
+function fit(){var s=S[CUR],w=$('wrap');if(!s)return;w.style.maxWidth='';if(s.h>900){w.style.maxWidth='420px';return;}var av=window.innerHeight-w.getBoundingClientRect().top-window.scrollY-6;var mw=Math.min(420,window.innerWidth,Math.floor(av*s.w/s.h));w.style.maxWidth=Math.max(200,mw)+'px';}
+window.addEventListener('resize',fit);
 $('bk').onclick=function(){if(!H.length)return;var p=H.pop();show(p,false);window.scrollTo(0,0);};
 $('rs').onclick=function(){H=[];show('W');window.scrollTo(0,0);};
 fetch('flow/flow.json?v=1').then(function(r){return r.json();}).then(function(j){S=j;show('W');});
