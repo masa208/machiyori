@@ -947,7 +947,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=170;
+var APPVER_N=171;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
