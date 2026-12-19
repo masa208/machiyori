@@ -992,7 +992,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=181;
+var APPVER_N=182;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1846,7 +1846,7 @@ function openReview(v){
 
 /* ===== テスト用：専門家の動き（運営がTEST_MODEをonにしているときだけ動く） ===== */
 function testBox(){var c=CUR.c;if(c.status==='withdrawn'||c.status==='done')return '';var live=CUR.bids.filter(function(v){return ['lost','other','declined','done','expired'].indexOf(v.state)<0;});
-  return '<div class="tbx"><b>テスト用：専門家側の動きを再現</b>'+(CUR.bids.length<5?'<button type="button" data-t="bid">専門家を1社応募させる</button>':'')+(live.length?'<select id="tbV" aria-label="どの専門家で試すか">'+live.map(function(v){return '<option value="'+v.id+'"'+(v.id===TSEL?' selected':'')+'>'+esc(v.vendor.name)+'</option>';}).join('')+'</select>'+[['msg','メッセージ'],['prop','現地調査の提案'],['visit','調査後のアンケート'],['est','見積もり'],['sch','着工日の候補'],['cxa','キャンセル申請'],['chg','金額・期間の変更'],['rep','完了報告']].map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('')+'<b style="margin-top:6px">時間がたったことにする（返信の期限を試す）</b>'+[['age24','24時間'],['age72','72時間'],['age96','96時間']].map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'たった</button>';}).join(''):'')+'</div>';}
+  return '<div class="tbx"><b>テスト用：専門家側の動きを再現</b>'+(CUR.bids.length<5?'<button type="button" data-t="bid">専門家を1社応募させる</button>':'')+(live.length?'<select id="tbV" aria-label="どの専門家で試すか">'+live.map(function(v){return '<option value="'+v.id+'"'+(v.id===TSEL?' selected':'')+'>'+esc(v.vendor.name)+'</option>';}).join('')+'</select>'+[['msg','メッセージ'],['prop','現地調査の提案'],['propOn','オンラインの打ち合わせの提案'],['visit','調査後のアンケート'],['est','見積もり'],['estR','見積もりの修正'],['sch','日程の候補'],['cxa','キャンセル申請'],['chg','金額・期間の変更'],['rep','完了報告']].map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('')+'<b style="margin-top:6px">時間がたったことにする（返信の期限を試す）</b>'+[['age24','24時間'],['age72','72時間']].map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'たった</button>';}).join(''):'')+'</div>';}
 var TSEL='';function bindTest(){each('.tbx [data-t]',pane,function(b){b.onclick=function(){b.disabled=true;var v=$('tbV');if(v)TSEL=v.value;api('test',{caseId:CUR.c.id,op:b.dataset.t,bidId:v?v.value:''}).then(function(j){CUR=j;drawCase();toast(/^age/.test(b.dataset.t)?'時間を進めました':'届きました');}).catch(function(e){b.disabled=false;fail(e);});};});}
 
 /* ===== 依頼・メッセージ・マイページ ===== */
