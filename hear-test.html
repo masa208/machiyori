@@ -20,7 +20,7 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
 <div class="box">
   <label>合言葉 <input type="password" id="key" placeholder="HEAR_TEST_KEY"></label>
   <label>くり返す回数 <input type="number" id="n" value="3" min="1" max="5" style="width:56px"></label>
-  <label>同時に流す数 <input type="number" id="par" value="3" min="1" max="6" style="width:56px"></label>
+  <label>同時に流す数 <input type="number" id="par" value="2" min="1" max="6" style="width:56px"></label>
   <div style="margin-top:6px">モデル：
     <label><input type="checkbox" class="md" value="gpt-4o-mini" checked>gpt-4o-mini（今の設定）</label>
     <label><input type="checkbox" class="md" value="gpt-4.1-mini">gpt-4.1-mini</label>
@@ -71,7 +71,9 @@ var CASES=[
 var TOKEN='',STOP=false,RES=[];
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function api(a,b){b=b||{};b.a=a;b.token=TOKEN;return fetch(GAS_URL,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
+function api(a,b,tries){b=b||{};b.a=a;b.token=TOKEN;tries=tries||0; // 通信が切れたときは、少し待って2回までやり直す（テストは表に書かないので、やり直しても安全）
+  return fetch(GAS_URL,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(e){if(tries>=2)throw e;RETRY++;return new Promise(function(ok){setTimeout(ok,3000*(tries+1));}).then(function(){return api(a,b,tries+1);});});}
+var RETRY=0;
 $('cs').innerHTML=CASES.map(function(c){return '<label><input type="checkbox" class="ck" value="'+c.id+'" checked>'+c.id+' '+esc(c.name)+'</label>';}).join('');
 var cnt=function(){$('csn').textContent=document.querySelectorAll('.ck:checked').length;};cnt();document.querySelectorAll('.ck').forEach(function(x){x.onchange=cnt;});
 function ansFor(c,q){ // 自動で答える：場所・写真・選択肢（pickの言葉を含むもの）・文字
@@ -115,8 +117,8 @@ $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言�
   var models=[].slice.call(document.querySelectorAll('.md:checked')).map(function(x){return x.value;});if($('mdx').value.trim())models.push($('mdx').value.trim());if(!models.length){alert('モデルを選んでください');return;}
   var ids=[].slice.call(document.querySelectorAll('.ck:checked')).map(function(x){return x.value;}),n=Math.max(1,Math.min(5,+$('n').value||3)),par=Math.max(1,Math.min(6,+$('par').value||3));
   var jobs=[];models.forEach(function(m){for(var k=0;k<n;k++)CASES.forEach(function(c){if(ids.indexOf(c.id)>=0)jobs.push([c,m]);});});
-  RES=[];STOP=false;$('go').disabled=true;$('stop').disabled=false;$('cp').disabled=true;var done=0;
-  var prog=function(){$('prog').textContent='実行中… '+done+' / '+jobs.length;};
+  RES=[];STOP=false;RETRY=0;$('go').disabled=true;$('stop').disabled=false;$('cp').disabled=true;var done=0;
+  var prog=function(){$('prog').textContent='実行中… '+done+' / '+jobs.length+(RETRY?'（通信のやり直し '+RETRY+'回）':'');};
   api('demoLogin',{as:'user'}).then(function(j){if(!j.ok)throw new Error(j.error||'ログインできません');TOKEN=j.token;prog();
     var i=0,worker=function(){if(STOP||i>=jobs.length)return Promise.resolve();var jb=jobs[i++];return runCase(jb[0],jb[1],key).then(function(r){RES.push(r);done++;prog();draw();return worker();});};
     var ws=[];for(var k=0;k<par;k++)ws.push(worker());return Promise.all(ws);
