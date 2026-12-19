@@ -966,6 +966,13 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .stp-again{display:block;margin:8px auto 0;border:1.5px solid #E8613C;background:#fff;color:#E8613C;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
 .prevl{display:block;margin:0 auto 6px;border:0;background:none;color:#1D4ED8;font:inherit;font-size:calc(13px*var(--fz,1));cursor:pointer}
 .eobar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#FFF7F3;border-top:1px solid #F6D5C8}.eobar span{font-size:calc(13px*var(--fz,1));color:#555}.eobar b{color:#2E3431}.eobar button{border:0;background:#E8613C;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.rt-dg{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:calc(12.5px*var(--fz,1));color:#991B1B;line-height:1.6}.rt-dg b{display:block}.rt-ask{background:#F9FAFB;border-radius:12px;padding:10px;margin:0 0 10px}.rt-q{display:flex;gap:8px;align-items:flex-start}.rt-q p{margin:0;background:#fff;border:1px solid #E3E5E8;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:calc(14px*var(--fz,1))}.rt-av{width:28px;height:28px;border-radius:50%;background:#F7C9B6;flex:none}.rt-ask textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid #D1D5DB;border-radius:10px;padding:8px;font:inherit}
+.rt-done{text-align:center;padding:10px 0 12px}.rt-done b{display:block;font-size:calc(18px*var(--fz,1))}.rt-done small{color:#66706A}.rt-ic{width:52px;height:52px;border-radius:50%;background:#FDF1EC;color:#E8613C;font-size:26px;font-weight:800;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
+.rt-card{padding:14px}.rt-h{color:#E8613C;font-weight:700;font-size:calc(16px*var(--fz,1))}.rt-mul{display:inline-block;font-size:calc(11px*var(--fz,1));font-weight:700;color:#E8613C;background:#FDF1EC;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.rt-ck{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #D1D5DB;border-radius:12px;padding:12px;margin:0 0 8px;background:#fff;cursor:pointer}.rt-ck input{width:20px;height:20px;accent-color:#E8613C;flex:none;margin-top:1px}.rt-ck.on{border-color:#E8613C;background:#FFF7F3}.rt-ck b{font-size:calc(15px*var(--fz,1))}.rt-ck small{display:block;color:#6B7280;font-size:calc(12.5px*var(--fz,1));margin-top:3px;line-height:1.5}.rt-rec{font-style:normal;display:inline-block;font-size:calc(10.5px*var(--fz,1));background:#EEF2FF;color:#4338CA;border-radius:999px;padding:1px 7px;margin-left:6px;font-weight:700}
+.rt-go{background:#E8613C;margin-top:8px}.rt-sub{display:block;width:100%;margin-top:10px;border:1.5px solid #D1D5DB;background:#fff;border-radius:10px;padding:12px;font:inherit;font-weight:700;color:#374151;cursor:pointer}.rt-lnk{display:block;width:100%;margin-top:12px;border:0;background:none;color:#1D4ED8;font:inherit;font-size:calc(14px*var(--fz,1));cursor:pointer}
+.rt-bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rt-bigs button{text-align:left;background:#fff;border:1px solid #E3E5E8;border-radius:12px;padding:11px 10px;font:inherit;cursor:pointer}.rt-bigs b{display:block;font-size:calc(13.5px*var(--fz,1))}.rt-bigs small{display:block;color:#888;font-size:calc(11px*var(--fz,1));margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.bp.draft,.cc-row.draft{border:1.5px dashed #E8613C;background:#FFF9F6}
 .stp-end{text-align:center;font-size:calc(12.5px*var(--fz,1));color:#66706A;margin:-2px 0 8px}.stp.stp.end span{background:#E9ECEA;color:#8C958F}.stp.stp span.skip{background:#F7F8F7;color:#C2C8C4;text-decoration:none;font-weight:600}
 </style>
 </head>
@@ -992,7 +999,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=182;
+var APPVER_N=183;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1249,7 +1256,7 @@ function flagSort(a,kf){var f=myFlags();return a.map(function(x,i){return [x,i];
 function flagBtn(k){var on=isFlag(k);return '<span class="flg'+(on?' on':'')+'" role="button" tabindex="0" data-flag="'+esc(k)+'" aria-label="'+(on?'目印を外す':'目印を付ける')+'" aria-pressed="'+on+'"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></span>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-flag]');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-flag'),on=!isFlag(k);
   b.classList.toggle('on',on);api('setFlag',{key:k,on:on}).then(function(j){if(ME)ME.flags=j.flags;toast(on?'目印を付けました':'目印を外しました');if(MODE==='pro'&&PRO&&tab!=='me'&&!pane.classList.contains('on'))paintPro(PRO);else if(!pane.classList.contains('on'))draw();}).catch(function(er){b.classList.toggle('on',!on);fail(er);});},true);
-function caseLine(x){var c=x.c,b=x.bids,t,m;
+function caseLine(x){var c=x.c,b=x.bids,t,m;if(c.status==='draft')return '<button type="button" class="card bp draft" data-c="'+c.id+'">'+flagBtn('c:'+c.id)+'<span class="tag">下書き</span><b class="tt">'+esc(c.title)+'</b><span class="meta"><span>相談先のプロを選ぶと、依頼が届きます</span></span></button>';
   if(c.status==='withdrawn'){t='取り下げ';m='';}
   else if(c.status==='canceled'){t='キャンセル';m='';}
   else if(c.status==='postponed'){t='先送り中';m='再開予定 '+mdhm(c.postponeAt);}
@@ -1262,7 +1269,7 @@ function caseLine(x){var c=x.c,b=x.bids,t,m;
     else{var hot=b.some(function(v){return v.state==='est'||v.state==='prop';});t=hot?'対応が必要です':'やり取り中';m='専門家'+b.filter(function(v){return VST[v.state]&&VST[v.state][1]!=='off';}).length+'社とやり取り中';}}
   return '<button type="button" class="card bp" data-c="'+c.id+'">'+flagBtn('c:'+c.id)+'<span class="tag"'+(c.status==='done'||c.status==='withdrawn'||c.status==='closed'?' style="background:#DCE1DD;color:var(--sb)"':'')+'>'+t+'</span><b>'+esc(c.title)+'</b><span class="meta"><span>'+esc(m)+'</span></span></button>';}
 function bindCases(root){each('[data-c]',root,function(b){b.onclick=function(){openCase(b.dataset.c);};});}
-function activeCases(){return flagSort(HOME.cases.filter(function(x){return ['open','postponed','contracted'].indexOf(x.c.status)>=0;}),function(x){return 'c:'+x.c.id;});}
+function activeCases(){return flagSort(HOME.cases.filter(function(x){return ['draft','open','postponed','contracted'].indexOf(x.c.status)>=0;}),function(x){return 'c:'+x.c.id;});}
 
 /* ===== ホーム ===== */
 var OPEN=[
@@ -1376,7 +1383,7 @@ function blCard(v){var s=VST[v.state]||['',''],vn=v.vendor||{name:'専門家'},v
 function ccHead(t,id){return '<div class="cc-h"><h2>'+t+'</h2>'+(id?'<button type="button" class="cc-more" id="'+id+'">すべて見る</button>':'')+'</div>';}
 function catFind2(){var av=catAvail();return ccHead('カテゴリから探す','catAll')+'<div class="uh-grid uh-g3">'+catPop().slice(0,8).map(function(c){var off=av.indexOf(c)<0;return '<button type="button" class="uh-t'+(off?' off':'')+'" data-k="'+esc(c)+'"><b class="uh-ic">'+catIc(c)+'</b><span class="uh-nm">'+esc(c).replace(/・/g,'・<wbr>')+'</span>'+(off?'<small>準備中</small>':'')+'</button>';}).join('')+'</div>'+
   '<div class="cf-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="cfQ" type="search" enterkeyhint="search" placeholder="その他のカテゴリー 例：引越し、クリーニング" aria-label="その他のカテゴリーを探す"></div><div id="cfR"></div>';}
-function ccCase(x){var h=caseLine(x),tag=(h.match(/<span class="tag"[^>]*>([^<]*)<\/span>/)||[])[1]||'',m=(h.match(/<span class="meta"><span>([^<]*)<\/span>/)||[])[1]||'';
+function ccCase(x){if(x.c.status==='draft')return '<button type="button" class="cc-row draft" data-c="'+x.c.id+'"><span class="cc-t"><span class="cc-tag hot">下書き</span><b>'+esc(x.c.title)+'</b><small>相談先を選ぶと、依頼が届きます</small></span>'+flagBtn('c:'+x.c.id)+'<i aria-hidden="true">›</i></button>';var h=caseLine(x),tag=(h.match(/<span class="tag"[^>]*>([^<]*)<\/span>/)||[])[1]||'',m=(h.match(/<span class="meta"><span>([^<]*)<\/span>/)||[])[1]||'';
   return '<button type="button" class="cc-row" data-c="'+x.c.id+'"><span class="cc-t"><span class="cc-tag'+(/次の対応/.test(tag)?' hot':'')+'">'+tag+'</span><b>'+esc(x.c.title)+'</b><small>'+m+'</small></span>'+flagBtn('c:'+x.c.id)+'<i aria-hidden="true">›</i></button>';}
 
 function bindCat2(root){each('.uh-g3 .uh-t[data-k]',root,function(x){x.onclick=function(){catChoose(x.dataset.k);};});var al=$('catAll');if(al)al.onclick=catAllSheet;
@@ -1407,8 +1414,8 @@ function reqForm(c,item){var ph=[];
     if(/\d[\d\-‐ー－ ]{8,}\d|@|＠|https?:|www\./i.test((t+d).replace(/[０-９]/g,function(x){return String.fromCharCode(x.charCodeAt(0)-65248);}))){E.textContent='電話番号・メールアドレス・URLは入力できません';E.hidden=false;return;}
     var bt=e.target.querySelector('.big');bt.disabled=true;bt.textContent='送信中…';var urls=[];
     ph.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
-      .then(function(){return api('postCase',{sheet:{what:t,detail:d,bunya:c,cats:[c],item:item||'',place:$('rfA').value,when:$('rfW').value,estOnly:$('rfSvy').checked?'svy':$('rfEst').checked},photos:urls,lastName:lv.v});})
-      .then(function(j){closePane();toast('依頼を受け付けました');refresh();setTimeout(function(){openCase(j.caseId);},600);})
+      .then(function(){return api('postCase',{sheet:{what:t,detail:d,bunya:c,cats:[c],item:item||'',place:$('rfA').value,when:$('rfW').value,estOnly:$('rfSvy').checked?'svy':$('rfEst').checked},photos:urls,lastName:lv.v,draft:true});})
+      .then(function(j){refresh();if(j.draft)return routePane(j.caseId,t);closePane();toast('依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},600);})
       .catch(function(x){E.textContent=x.message;E.hidden=false;bt.disabled=false;bt.textContent='この内容で依頼する';});};}
 function renderHome(){
   var ac=activeCases(),op=opening(),keep=scr.querySelector('.uh')?scr.scrollTop:0;
@@ -1571,14 +1578,41 @@ function postConfirm(s){
   $('pcF').onsubmit=function(e){e.preventDefault();var lv=lnVal('pcLn');if(!lv.ok){toast(lv.msg);lv.el.focus();return;}var tt=$('pc_title').value.trim();if(!tt){$('pcE').textContent='タイトルを入力してください';$('pcE').hidden=false;$('pc_title').focus();return;}var b=$('pcB');b.disabled=true;b.textContent='送信中…';
     var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.title=tt;data.what=tt; /* 短い「依頼したいこと」はタイトルと同じにする（AIの振り分けなどで使う・12/16） */
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
-      .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v});})
-      .then(function(j){concKeep('');hKeep(null);closeSheet();cSay(j.hold?'依頼を受け付けました。運営でも専門家を探しています。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎの場合、お時間をいただくことがあります。':''):'依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast('依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
+      .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v,draft:true});})
+      .then(function(j){concKeep('');hKeep(null);closeSheet();if(j.draft){refresh();return routePane(j.caseId,data.title||data.what||'');}cSay(j.hold?'依頼を受け付けました。運営でも専門家を探しています。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎの場合、お時間をいただくことがあります。':''):'依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast('依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
       .catch(function(x){$('pcE').textContent=x.message;$('pcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};
 }
 
+/* ===== 相談先を選ぶ（12/19）：AIの候補（最大3つ・1つはおすすめ）→ 選んだプロに相談する。大きな分類から探す。当てはまらなければ原因調査の相談 ===== */
+var RT=null;
+function routePane(id,title){RT={id:id,title:title||'',pros:[],cats:[],sel:{},view:'top',big:''};
+  setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>相談先を選ぶ</b><span>選ぶまでは、どのプロにも届きません</span></div></div><div class="arw" id="rtW"><div class="rt-done"><div class="rt-ic">✓</div><b>依頼内容を受け付けました</b><small>「'+esc(RT.title)+'」</small></div><div class="card rt-card"><p class="nt">相談先の候補を探しています…</p></div></div>',function(){closePane();refresh();});
+  api('suggestPros',{caseId:id}).then(rtGot).catch(function(e){RT.pros=[];rtDraw();toast(e.message);});}
+function rtGot(j){RT.pros=j.pros||[];RT.cats=j.cats||RT.cats;RT.rec=!!j.rec;RT.ask=j.ask||'';RT.danger=!!j.danger;RT.sel={};if(RT.pros[0]&&RT.rec)RT.sel[RT.pros[0].item]=1;rtDraw();}
+function rtCk(it,why,rec){return '<label class="rt-ck'+(RT.sel[it]?' on':'')+'"><input type="checkbox" data-it="'+esc(it)+'"'+(RT.sel[it]?' checked':'')+'><span><b>'+esc(it)+'</b>'+(rec?'<em class="rt-rec">おすすめ</em>':'')+(why?'<small>'+esc(why)+'</small>':'')+'</span></label>';}
+function rtDraw(){var w=$('rtW');if(!w)return;var h='';
+  if(RT.view==='top'){h='<div class="rt-done"><div class="rt-ic">✓</div><b>依頼内容を受け付けました</b><small>「'+esc(RT.title)+'」</small></div><div class="card rt-card"><div class="rt-h">どのプロに相談しますか？<span class="rt-mul">複数選択可</span></div><p class="nt">選んだプロそれぞれに届きます。原因はプロに見てもらうまで分かりません。</p>'+
+      (RT.danger?'<div class="rt-dg"><b>危ない様子があるときは、まず安全を確保してください</b>火事・ガスのにおい・感電のおそれがあるときは、消防（119）やガス会社などにすぐ連絡してください。</div>':'')+
+      (RT.ask?'<div class="rt-ask"><div class="rt-q"><span class="rt-av"></span><p>'+esc(RT.ask)+'</p></div><textarea id="rtA" rows="2" maxlength="200" placeholder="分かる範囲で答えてください"></textarea><button type="button" class="rt-sub" id="rtAs">答えて候補を出し直す</button></div>':'')+
+      (RT.pros.length?RT.pros.map(function(p,i){return rtCk(p.item,p.why,!i&&RT.rec);}).join(''):'<p class="nt">合いそうな相談先が見つかりませんでした。「別のプロを検索する」から選ぶか、原因調査の相談を出してください。</p>')+
+      Object.keys(RT.sel).filter(function(k){return !RT.pros.some(function(p){return p.item===k;});}).map(function(k){return rtCk(k,'',false);}).join('')+
+      '<button type="button" class="big rt-go" id="rtGo">選んだプロに相談する</button><button type="button" class="rt-sub" id="rtFind">別のプロを検索する</button><button type="button" class="rt-lnk" id="rtDiag">当てはまらない場合、原因調査の相談を出す</button></div>';}
+  else if(RT.view==='bigs'){h='<div class="card rt-card"><div class="rt-h">別のプロを検索する</div><p class="nt">大きな分類から選んでください。</p><div class="rt-bigs">'+RT.cats.map(function(c){return '<button type="button" data-big="'+esc(c[0])+'"><b>'+esc(c[0])+'</b><small>'+esc(c[1].slice(0,3).join('・'))+'</small></button>';}).join('')+'</div><button type="button" class="rt-lnk" id="rtBack">‹ 候補に戻る</button></div>';}
+  else{var C=RT.cats.filter(function(c){return c[0]===RT.big;})[0]||[RT.big,[]];h='<div class="card rt-card"><div class="rt-h">'+esc(C[0])+'<span class="rt-mul">複数選択可</span></div><p class="nt">当てはまるものを選んでください。</p>'+C[1].map(function(it){return rtCk(it,'',false);}).join('')+'<button type="button" class="big rt-go" id="rtGo">選んだプロに相談する</button><button type="button" class="rt-lnk" id="rtBig">‹ 分類を選び直す</button></div>';}
+  w.innerHTML=h;
+  each('input[data-it]',w,function(x){x.onchange=function(){if(x.checked)RT.sel[x.dataset.it]=1;else delete RT.sel[x.dataset.it];x.closest('.rt-ck').classList.toggle('on',x.checked);};});
+  each('[data-big]',w,function(b){b.onclick=function(){RT.big=b.dataset.big;RT.view='items';rtDraw();w.scrollTop=0;};});
+  var g=$('rtGo');if(g)g.onclick=function(){var its=Object.keys(RT.sel);if(!its.length)return toast('相談先を1つ以上選んでください');g.disabled=true;g.textContent='送信中…';
+    api('routeCase',{caseId:RT.id,items:its}).then(function(j){rtSent(j);}).catch(function(e){g.disabled=false;g.textContent='選んだプロに相談する';fail(e);});};
+  var f=$('rtFind');if(f)f.onclick=function(){RT.view='bigs';rtDraw();w.scrollTop=0;};
+  var as=$('rtAs');if(as)as.onclick=function(){var v=($('rtA').value||'').trim();if(!v)return toast('答えを入力してください');as.disabled=true;as.textContent='探しています…';api('suggestPros',{caseId:RT.id,extra:v}).then(rtGot).catch(function(e){as.disabled=false;as.textContent='答えて候補を出し直す';fail(e);});};
+  var bk=$('rtBack');if(bk)bk.onclick=function(){RT.view='top';rtDraw();};var bg=$('rtBig');if(bg)bg.onclick=function(){RT.view='bigs';rtDraw();};
+  var d=$('rtDiag');if(d)d.onclick=function(){if(!confirm('「原因調査の相談」として出しますか？\n原因調査を受けるプロに届き、まず現地調査（無料）で原因を調べてもらう相談になります。'))return;api('routeCase',{caseId:RT.id,diag:true}).then(function(j){rtSent(j);}).catch(fail);};}
+function rtSent(j){var id=RT.id;RT=null;closePane();refresh();toast(j.hold?'依頼を受け付けました。運営でも専門家を探しています':'選んだプロに依頼が届きました');setTimeout(function(){openCase(id);},700);}
+
 /* ===== 依頼の画面 ===== */
 var CUR=null;
-function openCase(id){
+function openCase(id){var dx=HOME&&HOME.cases&&HOME.cases.filter(function(x){return x.c.id===id;})[0];if(dx&&dx.c.status==='draft')return routePane(id,dx.c.title);
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>読み込み中…</b></div></div><div class="arw"></div>');
   api('getCase',{caseId:id}).then(function(j){CUR=j;drawCase();}).catch(function(e){fail(e);closePane();});
 }
@@ -2301,7 +2335,7 @@ var PRO=null,jobSub='new';
 /* 受け付ける相談の広さ（12/12）：どちらも初めは受け付けない */
 function optHTML(){var o=PRO&&PRO.opts;if(!o||!o.can)return '';
   var sw=function(id,on,t,d){return '<label class="opsw"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span><b>'+t+'</b><small>'+d+'</small></span></label>';};
-  return '<div class="ct-h5" style="margin-top:18px">受け付ける相談の広さ</div>'+sw('opOut',o.outArea,'対応エリアの外の相談も受け付ける','近くに受けられる専門家がいないとき、依頼者が「エリア外にも募集する」を選んだ相談が届きます')+sw('opOth',o.otherOk,'「その他の相談」を受け付ける','どの業種にも当てはまらなかった相談が届きます');}
+  return '<div class="ct-h5" style="margin-top:18px">受け付ける相談の広さ</div>'+sw('opOut',o.outArea,'対応エリアの外の相談も受け付ける','近くに受けられる専門家がいないとき、依頼者が「エリア外にも募集する」を選んだ相談が届きます')+sw('opOth',o.otherOk,'原因調査の相談を受け付ける','どの業種に頼めばいいか分からない相談が届きます。まず現地調査（無料）で原因を調べ、直せるなら見積もりを送ります');}
 function areaSum(a){if(a==='ALL'||!a)return '長野県全域';return a.length>3?a.slice(0,3).join('・')+' ほか'+(a.length-3):a.join('・');}
 function areaPane(){var cur=PRO&&PRO.areas||'ALL',all=[].concat.apply([],NAGANO.map(function(g){return g[1];})),on=cur==='ALL'?all:cur;
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>対応エリア</b><span>長野県内の市町村から選択（複数選択可）</span></div></div><div class="arw">'+areaPicker(on)+'<p class="adesc">選択した市町村の依頼が「新着」に届きます。市町村不明の依頼（「その他の地域」）は、エリアに関係なく届きます。</p>'+optHTML()+'<button type="button" class="big" id="arSave">保存する</button></div>',function(){pane.classList.remove('on');});
@@ -2856,6 +2890,7 @@ var SU_ERR=[[/電話番号/,['u_tel','u_mtel']],[/メールアドレス/,['u_mai
 function suKey(){return 'mchy_su_'+(ME&&ME.id||'');}
 function hasContact(s){s=String(s||'');if(/[0-9０-９][0-9０-９\-ー－ ]{8,}[0-9０-９]/.test(s))return '電話番号';if(/[A-Za-z0-9._%+\-]+[@＠][A-Za-z0-9.\-]+\.[A-Za-z]{2,}/.test(s))return 'メールアドレス';if(/https?:|www\.|\.(com|jp|net)\b/i.test(s))return 'URL';return '';}
 function z2h(s){return String(s||'').replace(/[０-９Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);});}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='u_oth'&&SU)SU.d.otherOk=e.target.checked;});
 function vendorSignup(){try{localStorage.removeItem('mchy_biz');sessionStorage.removeItem('mchy_bizs');}catch(e){}closeSheet();
   if(ME&&ME.role!=='vendor'&&ME.role!=='member'){try{localStorage.removeItem(suKey());}catch(e){}openSheet('<h3>専門家の登録はできません</h3><p class="sp s2">このアカウントは依頼者として登録されています。専門家として登録する場合は、ログアウト後に「はじめる」→「仕事を受ける」へ進み、別のLINEアカウントまたはメールアドレスで登録してください。</p><button type="button" class="big" id="nvOk">閉じる</button>');$('nvOk').onclick=function(){closeSheet();refresh();};return;}var sv=null;try{sv=JSON.parse(localStorage.getItem(suKey())||'null');}catch(e){}
   SU=sv&&sv.d?{i:sv.i||0,d:sv.d,resumed:sv.i>0}:{i:0,d:{svc:[],area:[],days:[1,2,3,4,5,6],from:'8:00',to:'18:00',exp:10,emp:3,agree:[],tos:false,ins:'',dmg:'',docs:{}}};
@@ -2954,7 +2989,8 @@ function suBody(i){var d=SU.d;
     return '<p class="note2" style="margin-top:0"><b>'+esc(d.mail)+'</b> に6桁の確認コードを送信しました。メールに記載のコードを入力してください。</p><form class="pf pf2" onsubmit="return false"><input id="u_code" class="mlcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"><button type="button" class="big" id="mlGo">確認する</button></form>'+
       '<p class="pc-n" id="mlExp"></p><p class="pc-n">メールが届かない場合は、迷惑メールフォルダをご確認ください。</p><div class="mlb"><button type="button" class="ghost" id="mlRe">確認コードを再送信</button><button type="button" class="ghost" id="mlFix">メールアドレスを修正</button></div><p class="pc-n" id="mlTest" style="color:#8A6A00" hidden></p>';}
   if(i===3)return '<p class="note2" style="margin-top:0">スクロールすると全文を確認できます（現時点の案です）。</p><div class="tosfull" tabindex="0"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><label class="agr obag"><input type="checkbox" id="u_tos"'+(d.tos?' checked':'')+'><span>利用規約とプライバシーポリシーに同意します</span></label>';
-  if(i===4)return '<p class="note2" style="margin-top:0">対応できる作業を選択してください。大カテゴリを押すと作業の一覧が表示されます（複数選択可）。</p>'+svPickHtml();
+  if(i===4)return '<p class="note2" style="margin-top:0">対応できる作業を選択してください。大カテゴリを押すと作業の一覧が表示されます（複数選択可）。</p>'+svPickHtml()+
+    '<label class="opsw" style="margin-top:14px"><input type="checkbox" id="u_oth"'+(d.otherOk?' checked':'')+'><span><b>原因調査の相談も受ける</b><small>「家の中で変な音がする」など、どの業種に頼めばいいか分からない相談が届きます。まず現地調査（無料）で原因を調べ、直せるなら見積もりを送ります。あとからマイページの「対応エリア」で変えられます。</small></span></label>';
   if(i===5){var W='日月火水木金土',hrs=[];for(var h=5;h<=22;h++)hrs.push(h+':00');return '<div class="lab">営業日 <em class="rq">必須</em></div><p class="sudnote">緑色が営業日です。押すと切り替わります。</p><div class="sudays">'+W.split('').map(function(w,k){return '<button type="button" class="sud'+(d.days.indexOf(k)>=0?' on':'')+'" data-d="'+k+'" aria-pressed="'+(d.days.indexOf(k)>=0)+'">'+w+'</button>';}).join('')+'</div>'+
     '<div class="lab">営業時間 <em class="rq">必須</em></div><div class="su2 sutm"><select id="u_from">'+hrs.map(function(x){return '<option'+(x===d.from?' selected':'')+'>'+x+'</option>';}).join('')+'</select><span>〜</span><select id="u_to">'+hrs.map(function(x){return '<option'+(x===d.to?' selected':'')+'>'+x+'</option>';}).join('')+'</select></div>'+
     '<div class="lab">業界歴 <em class="rq">必須</em></div><p class="sudnote">自己紹介文に反映されます</p><div class="suc" data-g="expR">'+EXPR.map(function(x){return '<button type="button" class="'+(d.expR===x?'on':'')+'" data-v="'+x+'">'+x+'</button>';}).join('')+'</div>'+
