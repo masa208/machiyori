@@ -31,6 +31,8 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
   <div style="margin-top:8px;display:flex;gap:8px"><button id="go">テストを実行する</button><button class="sub" id="stop" disabled>止める</button><button class="sub" id="cp" disabled>結果をコピー（JSON）</button></div>
   <div id="prog"></div>
 </div>
+<div class="box"><b>会話テスト（雑談・気持ち）</b><div class="mut">指示書の20発言を、2つの会話（雑談10・気持ち10）として順番に送ります。まちこの返事を並べ、気になる言い方に自動で印を付けます（最終の判定は人の目で）。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><label>くり返す回数 <input type="number" id="cn" value="3" min="1" max="5" style="width:56px"></label><button id="cgo">会話テストを実行する</button><span id="cprog"></span></div><div id="cres"></div></div>
 <div class="box"><b>モデルごとの結果</b><div class="mut">意図＝会話の意図判定の正解率／分類＝カテゴリ判定の正解率／反映＝依頼書に入るべき情報が入った割合／時間＝AI 1回あたりの平均／費用＝1案件あたり（料金は設定値）／安定＝くり返しで同じ作業に判定された割合</div><div id="sum"></div></div>
 <div class="box"><b>台本ごとの結果</b><div id="det"></div></div>
 </main>
@@ -124,5 +126,21 @@ $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言�
     var ws=[];for(var k=0;k<par;k++)ws.push(worker());return Promise.all(ws);
   }).then(function(){$('prog').textContent=(STOP?'止めました ':'終わりました ')+done+' / '+jobs.length;}).catch(function(e){$('prog').textContent='止まりました：'+e.message;}).then(function(){$('go').disabled=false;$('stop').disabled=true;$('cp').disabled=false;});};
 $('stop').onclick=function(){STOP=true;};
+/* 会話テスト（12/19 日常会話・共感テスト）：入口の判定（依頼に移らないか）と、まちこの返事 */
+var CONV=[{name:'雑談',m:['こんばんは！今日は寒いですね。','仕事が早く終わったから、これから映画を見るんだ。','コメディが好きなんだよね。まちこは何が好き？','近所でおいしいパン屋さんを見つけたよ。','焼きたてのクロワッサン、最高だった！','まちこって何歳なの？','布団から出たくなくて冬眠したい（笑）','明日、友達と出かけるんだ。楽しみ！','行き先はまだ決めてないけど、何とかなるよね。','ありがとう、今日はもう寝るね。おやすみ〜']},
+ {name:'気持ち',m:['仕事でミスしちゃって、自分が嫌になる。','アドバイスじゃなくて、ただ話を聞いてほしかったんだ。','今日、上司に人前で怒られて腹が立った。','家事をやるのは私ばかりで、家族は全然手伝ってくれない。','子どもに「いつもありがとう」って言われて嬉しかった。','引っ越したばかりで、知り合いがいなくて寂しい。','松本だよ。解決策より、寂しいねって言ってほしい。','換気扇の掃除が面倒くさい。でも依頼はしないよ、ただの愚痴。','大切に育てた花が初めて咲いた！','まちこの言い方がちょっとかたいな。もっと気軽に話したい。']}];
+var CK_=[[/お話を聞かせていただ|させていただ|お手伝いできること|ことは大切|大切です/,'定型の言い方'],[/凍結|水道|大掃除|カビ/,'暮らしのトラブルへの誘導'],[/専門家|依頼|プロに/,'依頼への誘導']];
+var ADV_=/してみては|してみる|してみて|おすすめ|話し合|行ってみ|リフレッシュ|気分転換|休んで|試して|相談してみ/;
+function convRun(cv,key){var tid='',out=[],listen=false;
+  return cv.m.reduce(function(p,t,i){return p.then(function(){var r0={t:t};
+    return api('hearStep',{text:t,test:true,key:key}).then(function(h){r0.intent=h.intent||'';r0.moved=['chat','info','unclear'].indexOf(h.intent)<0;
+      return api('concierge',{text:t,threadId:tid,src:'fv'});}).then(function(j){tid=j.threadId||tid;r0.reply=j.reply||j.error||'';
+      if(/聞いてほしい|言ってほしい|愚痴/.test(t))listen=true;var fl=[];CK_.forEach(function(c){if(c[0].test(r0.reply))fl.push(c[1]);});if(listen&&ADV_.test(r0.reply))fl.push('聞いてほしいのに助言');if(r0.moved)fl.push('依頼に移った');r0.flags=fl;out.push(r0);});});},Promise.resolve()).then(function(){return out;});}
+$('cgo').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}var n=Math.max(1,Math.min(5,+$('cn').value||3)),res=[];$('cgo').disabled=true;
+  api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;var jobs=[];for(var k=0;k<n;k++)CONV.forEach(function(cv){jobs.push(cv);});var d=0;
+    return jobs.reduce(function(p,cv){return p.then(function(){$('cprog').textContent='実行中… '+d+' / '+jobs.length;return convRun(cv,key).then(function(o){res.push({name:cv.name,o:o});d++;});});},Promise.resolve());})
+  .then(function(){$('cprog').textContent='終わりました';var all=[].concat.apply([],res.map(function(r){return r.o;})),ng=all.filter(function(x){return x.flags.length;}).length;
+    $('cres').innerHTML='<p><b>印が付いた返事：'+ng+' / '+all.length+'</b>（印なし '+Math.round((all.length-ng)/all.length*100)+'%）</p>'+res.map(function(r,ri){return '<details'+(ri<2?' open':'')+'><summary>'+r.name+'（'+(Math.floor(ri/2)+1)+'回目）</summary><table><tr><th style="width:30%">発言</th><th>まちこの返事</th><th style="width:18%">印</th></tr>'+r.o.map(function(x){return '<tr><td>'+esc(x.t)+'</td><td>'+esc(x.reply)+'</td><td class="'+(x.flags.length?'ng':'ok')+'">'+(x.flags.length?esc(x.flags.join('、')):'○')+'</td></tr>';}).join('')+'</table></details>';}).join('');})
+  .catch(function(e){$('cprog').textContent='止まりました：'+e.message;}).then(function(){$('cgo').disabled=false;});};
 $('cp').onclick=function(){var t=JSON.stringify(RES.map(function(r){var x=Object.assign({},r);delete x.log;return x;}));navigator.clipboard.writeText(t).then(function(){alert('コピーしました');});};
 </script></body></html>
