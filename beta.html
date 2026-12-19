@@ -967,6 +967,8 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .prevl{display:block;margin:0 auto 6px;border:0;background:none;color:#1D4ED8;font:inherit;font-size:calc(13px*var(--fz,1));cursor:pointer}
 .eobar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#FFF7F3;border-top:1px solid #F6D5C8}.eobar span{font-size:calc(13px*var(--fz,1));color:#555}.eobar b{color:#2E3431}.eobar button{border:0;background:#E8613C;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .rt-dg{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:calc(12.5px*var(--fz,1));color:#991B1B;line-height:1.6}.rt-dg b{display:block}.rt-ask{background:#F9FAFB;border-radius:12px;padding:10px;margin:0 0 10px}.rt-q{display:flex;gap:8px;align-items:flex-start}.rt-q p{margin:0;background:#fff;border:1px solid #E3E5E8;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:calc(14px*var(--fz,1))}.rt-av{width:28px;height:28px;border-radius:50%;background:#F7C9B6;flex:none}.rt-ask textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid #D1D5DB;border-radius:10px;padding:8px;font:inherit}
+.pc-rt{margin:6px 0 10px}.pc-rt .rt-ck{margin-top:6px}
+.rt-one{border:1.5px solid #E8613C;background:#FFF7F3;border-radius:12px;padding:12px;margin:8px 0}.rt-one b{font-size:calc(16px*var(--fz,1))}.rt-one small{display:block;color:#6B7280;font-size:calc(12.5px*var(--fz,1));margin-top:3px}
 .rt-done{text-align:center;padding:10px 0 12px}.rt-done b{display:block;font-size:calc(18px*var(--fz,1))}.rt-done small{color:#66706A}.rt-ic{width:52px;height:52px;border-radius:50%;background:#FDF1EC;color:#E8613C;font-size:26px;font-weight:800;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
 .rt-card{padding:14px}.rt-h{color:#E8613C;font-weight:700;font-size:calc(16px*var(--fz,1))}.rt-mul{display:inline-block;font-size:calc(11px*var(--fz,1));font-weight:700;color:#E8613C;background:#FDF1EC;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .rt-ck{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #D1D5DB;border-radius:12px;padding:12px;margin:0 0 8px;background:#fff;cursor:pointer}.rt-ck input{width:20px;height:20px;accent-color:#E8613C;flex:none;margin-top:1px}.rt-ck.on{border-color:#E8613C;background:#FFF7F3}.rt-ck b{font-size:calc(15px*var(--fz,1))}.rt-ck small{display:block;color:#6B7280;font-size:calc(12.5px*var(--fz,1));margin-top:3px;line-height:1.5}.rt-rec{font-style:normal;display:inline-block;font-size:calc(10.5px*var(--fz,1));background:#EEF2FF;color:#4338CA;border-radius:999px;padding:1px 7px;margin-left:6px;font-weight:700}
@@ -999,7 +1001,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=183;
+var APPVER_N=184;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1496,6 +1498,7 @@ function conc(op,firstText,req){
 }
 function cSay(t,me){var box=$('cl');if(!box)return;var fc=0;if(!me){t=String(t).replace(/\*\*/g,'').replace(/\[\[PLACE\]\]/g,'').replace(/\[\[SEARCH\]\][^\n]*/g,'').replace(/\[\[FACE:(\d)\]\]/g,function(m,n){fc=+n;return '';}).trim();}var d=document.createElement('div');d.className='mg'+(me?' me':' ai2');d.innerHTML=(me?'':(fc>=1&&fc<=6?'<img class="av2 avf" src="faces/f'+fc+'.webp" alt="">':charaImg()))+'<div class="bb">'+esc(t).replace(/\n/g,'<br>')+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function cSend(v){
+  if(C.jq){var sj=C.jq;C.jq=null;cSay(v,1);$('atx').placeholder='返信を入力';sj.detail=(sj.detail?sj.detail+'\n':'')+'（補足）'+v;sj._ex=v;sj._jd=0;sheetCard(sj,true);return;}
   C.sent=true;var rl=$('rcLine');if(rl)rl.remove();cSay(v,1);C.busy=true;var box=$('cl'),w=document.createElement('div');w.className='typing';w.textContent=charaName()+'が入力中…';box.appendChild(w);box.scrollTop=box.scrollHeight;
   var data={text:v};if(C.tid)data.threadId=C.tid;else data.opening=C.opening;if(C.tip)data.tipId=C.tip;if(C.nofit){data.nofit=C.nofit;C.nofit=null;$('atx').placeholder='返信を入力';}
   var tm=new Promise(function(ok,ng){setTimeout(function(){ng(new Error('TIMEOUT'));},window.C_TO||45000);});
@@ -1535,6 +1538,18 @@ function sNorm(s){var bn=bNorm(s.building);if(s.building&&!bn)s.detail=(s.detail
 function sheetCard(s,btns){var box=$('cl'),d=document.createElement('div');sNorm(s);d.className='mg ai2 wide';
   d.innerHTML=charaImg()+'<div class="sht">'+SK.map(function(k){return s[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(s[k[0]])+'</b></div>':'';}).join('')+estLbl(s)+'</div>';
   box.appendChild(d);if(!btns){box.scrollTop=box.scrollHeight;return;}each('.cbt',box,function(x){x.remove();});
+  if(!s._jd){s._jd=1;var w0=document.createElement('div');w0.className='typing cbt';w0.textContent=charaName()+'が相談先を考えています…';box.appendChild(w0);box.scrollTop=box.scrollHeight;
+    api('judgeText',{title:s.title||'',what:s.what||'',detail:s.detail||'',item:s.item||'',cats:s.cats||[],extra:s._ex||''}).then(function(j){w0.remove();jdApply(s,j);}).catch(function(){w0.remove();s._pros=[];sheetCard2(s);});return;}
+  sheetCard2(s);}
+/* まちこの会話の中で相談先を決める（12/19）：迷うときはマスターの追加質問を1つ聞く。決まったら、確認画面に相談先を出して、送ったらそのまま届く */
+function jdApply(s,j){s._pros=j.pros||[];s._rec=!!j.rec;
+  if(j.danger)cSay('危ない様子があるときは、まず安全を確保してください。火事・ガスのにおい・感電のおそれがあるときは、消防（119）やガス会社などにすぐ連絡してください。',0);
+  if(j.ask&&!s._asked){s._asked=1;C.jq=s;cSay(j.ask,0);$('atx').placeholder='分かる範囲でお答えください';return;}
+  if(s._pros.length){var p=s._pros[0];s.route=s._rec?[p.item]:[];s.cats=[p.cat];s.bunya=p.cat;
+    cSay(s._rec?'相談先は「'+p.item+'」のプロがよさそうです。'+(p.why?p.why+'。':'')+'原因はプロに見てもらうまで分かりません。ほかの候補は確認画面で選べます。':'相談先の候補をいくつか見つけました。確認画面で選んでください。原因はプロに見てもらうまで分かりません。',0);}
+  sheetCard2(s);}
+function sheetCard2(s){var box=$('cl');each('.cbt',box,function(x){x.remove();});
+  if(s._pros&&s._pros.length){var b1=document.createElement('div');b1.className='chs cbt';b1.innerHTML='<button type="button" id="cfix">内容を訂正する</button><button type="button" class="pri" id="cpost">この内容で依頼する</button>';box.appendChild(b1);box.scrollTop=box.scrollHeight;$('cfix').onclick=function(){postConfirm(s);};$('cpost').onclick=function(){postConfirm(s);};return;}
   // 大カテゴリの候補を複数選べる形で出す。「当てはまらない」は一覧から近いものを3つまで（11/23）
   var cand=(s.cats&&s.cats.length?s.cats:(s.bunya?[s.bunya]:[])).filter(function(c){return SVC.some(function(k){return k[0]===c;});});s.cats=cand.slice(0,1);
   if((s._h||s.itemId)&&s.cats.length){var b0=document.createElement('div');b0.className='chs cbt';b0.innerHTML='<button type="button" id="cfix">内容を訂正する</button><button type="button" class="pri" id="cpost">この内容で依頼する</button>';box.appendChild(b0);box.scrollTop=box.scrollHeight;$('cfix').onclick=function(){postConfirm(s);};$('cpost').onclick=function(){postConfirm(s);};return;} // 表どおりに聞いた依頼は、分野も作業も決まっているので分野の選び直しは出さない。訂正は確認画面で直す
@@ -1568,6 +1583,7 @@ function postConfirm(s){
     '<label for="pc_title">タイトル <em class="rq">必須</em></label><input id="pc_title" maxlength="30" value="'+esc(s.title||'')+'" placeholder="'+(s.title?'':'タイトルを作成中…')+'"><p class="pfh" style="margin:2px 0 8px">専門家の依頼一覧に表示されます（30文字以内）</p>'+
     SK.map(function(k){if(k[0]==='building')return '<label for="pc_building">建物の種類</label><select id="pc_building"><option value="">未選択</option>'+BTYPES.map(function(x){return '<option'+(s.building===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select>';return '<label for="pc_'+k[0]+'">'+k[1]+'</label>'+(k[0]==='detail'?'<textarea id="pc_'+k[0]+'" rows="3" placeholder="詳しい状況を入力">'+esc(s[k[0]]||'')+'</textarea>':'<input id="pc_'+k[0]+'" value="'+esc(s[k[0]]||'')+'">');}).join('')+
     '<div class="pcopt"><span>オプション（希望する場合のみ）</span><label><input type="checkbox" id="pc_est"'+(s.estOnly&&s.estOnly!=='svy'?' checked':'')+'><b>見積もりのみ希望</b></label><label><input type="checkbox" id="pc_svy"'+(s.estOnly==='svy'?' checked':'')+'><b>現地調査のみ希望</b></label></div>'+
+    (s._pros&&s._pros.length?'<div class="pc-rt"><div class="rt-h" style="font-size:15px">相談先<span class="rt-mul">複数選択可</span></div>'+s._pros.map(function(p,i){var on=(s.route||[]).indexOf(p.item)>=0;return '<label class="rt-ck'+(on?' on':'')+'"><input type="checkbox" class="pcRt" value="'+esc(p.item)+'"'+(on?' checked':'')+'><span><b>'+esc(p.item)+'</b>'+(!i&&s._rec?'<em class="rt-rec">おすすめ</em>':'')+(p.why?'<small>'+esc(p.why)+'</small>':'')+'</span></label>';}).join('')+'<p class="pfh">どれも違うときは、チェックを外して依頼してください。送ったあとに、ほかのプロから選べます。</p></div>':'')+
     '<label>現状の写真（3枚まで）</label><div class="phs" id="pcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="pcIn" hidden></label></div>'+
     '<p class="err" id="pcE" hidden></p><button class="big" type="submit" id="pcB">この内容で依頼する</button></form>');
   var pcDraw=function(){var w=$('pcPh');each('.hpw',w,function(x){x.remove();});photos.forEach(function(u,i){var sp=document.createElement('span');sp.className='hpw';sp.innerHTML='<img src="'+u+'" alt="添付する写真"><button type="button" class="hpx" aria-label="この写真を消す">×</button>';sp.querySelector('.hpx').onclick=function(){photos.splice(i,1);pcDraw();};w.insertBefore(sp,w.lastChild);});w.lastChild.hidden=photos.length>=3;};pcDraw(); /* ×で消せる（12/12） */
@@ -1578,7 +1594,8 @@ function postConfirm(s){
   $('pcF').onsubmit=function(e){e.preventDefault();var lv=lnVal('pcLn');if(!lv.ok){toast(lv.msg);lv.el.focus();return;}var tt=$('pc_title').value.trim();if(!tt){$('pcE').textContent='タイトルを入力してください';$('pcE').hidden=false;$('pc_title').focus();return;}var b=$('pcB');b.disabled=true;b.textContent='送信中…';
     var data={};SK.forEach(function(k){data[k[0]]=$('pc_'+k[0]).value.trim();});data.estOnly=$('pc_svy').checked?'svy':$('pc_est').checked;if(s.cats&&s.cats.length&&data.bunya===s.bunya){data.cats=s.cats;data.item=s.item||'';data.itemId=s.itemId||'';}data.title=tt;data.what=tt; /* 短い「依頼したいこと」はタイトルと同じにする（AIの振り分けなどで使う・12/16） */
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
-      .then(function(){return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v,draft:true});})
+      .then(function(){var rt=[].slice.call(document.querySelectorAll('.pcRt:checked')).map(function(x){return x.value;});
+        return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v,draft:true}).then(function(j){if(!j.draft||!rt.length)return j;return api('routeCase',{caseId:j.caseId,items:rt}).then(function(r){r.caseId=j.caseId;return r;});});})
       .then(function(j){concKeep('');hKeep(null);closeSheet();if(j.draft){refresh();return routePane(j.caseId,data.title||data.what||'');}cSay(j.hold?'依頼を受け付けました。運営でも専門家を探しています。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎの場合、お時間をいただくことがあります。':''):'依頼を受け付けました。専門家から返信があり次第、お知らせします。',0);toast('依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
       .catch(function(x){$('pcE').textContent=x.message;$('pcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};
 }
@@ -1591,7 +1608,10 @@ function routePane(id,title){RT={id:id,title:title||'',pros:[],cats:[],sel:{},vi
 function rtGot(j){RT.pros=j.pros||[];RT.cats=j.cats||RT.cats;RT.rec=!!j.rec;RT.ask=j.ask||'';RT.danger=!!j.danger;RT.sel={};if(RT.pros[0]&&RT.rec)RT.sel[RT.pros[0].item]=1;rtDraw();}
 function rtCk(it,why,rec){return '<label class="rt-ck'+(RT.sel[it]?' on':'')+'"><input type="checkbox" data-it="'+esc(it)+'"'+(RT.sel[it]?' checked':'')+'><span><b>'+esc(it)+'</b>'+(rec?'<em class="rt-rec">おすすめ</em>':'')+(why?'<small>'+esc(why)+'</small>':'')+'</span></label>';}
 function rtDraw(){var w=$('rtW');if(!w)return;var h='';
-  if(RT.view==='top'){h='<div class="rt-done"><div class="rt-ic">✓</div><b>依頼内容を受け付けました</b><small>「'+esc(RT.title)+'」</small></div><div class="card rt-card"><div class="rt-h">どのプロに相談しますか？<span class="rt-mul">複数選択可</span></div><p class="nt">選んだプロそれぞれに届きます。原因はプロに見てもらうまで分かりません。</p>'+
+  if(RT.view==='top'&&RT.rec&&RT.pros[0]&&!RT.more&&!RT.ask){var p0=RT.pros[0];h='<div class="rt-done"><div class="rt-ic">✓</div><b>依頼内容を受け付けました</b><small>「'+esc(RT.title)+'」</small></div><div class="card rt-card">'+(RT.danger?'<div class="rt-dg"><b>危ない様子があるときは、まず安全を確保してください</b>火事・ガスのにおい・感電のおそれがあるときは、消防（119）やガス会社などにすぐ連絡してください。</div>':'')+
+      '<div class="rt-h">このプロに相談します</div><div class="rt-one"><b>'+esc(p0.item)+'</b><em class="rt-rec">おすすめ</em>'+(p0.why?'<small>'+esc(p0.why)+'</small>':'')+'<small>原因はプロに見てもらうまで分かりません。</small></div>'+
+      '<button type="button" class="big rt-go" id="rtOne">相談する</button><button type="button" class="rt-sub" id="rtMore">ほかのプロも選ぶ</button></div>';}
+  else if(RT.view==='top'){h='<div class="rt-done"><div class="rt-ic">✓</div><b>依頼内容を受け付けました</b><small>「'+esc(RT.title)+'」</small></div><div class="card rt-card"><div class="rt-h">どのプロに相談しますか？<span class="rt-mul">複数選択可</span></div><p class="nt">選んだプロそれぞれに届きます。原因はプロに見てもらうまで分かりません。</p>'+
       (RT.danger?'<div class="rt-dg"><b>危ない様子があるときは、まず安全を確保してください</b>火事・ガスのにおい・感電のおそれがあるときは、消防（119）やガス会社などにすぐ連絡してください。</div>':'')+
       (RT.ask?'<div class="rt-ask"><div class="rt-q"><span class="rt-av"></span><p>'+esc(RT.ask)+'</p></div><textarea id="rtA" rows="2" maxlength="200" placeholder="分かる範囲で答えてください"></textarea><button type="button" class="rt-sub" id="rtAs">答えて候補を出し直す</button></div>':'')+
       (RT.pros.length?RT.pros.map(function(p,i){return rtCk(p.item,p.why,!i&&RT.rec);}).join(''):'<p class="nt">合いそうな相談先が見つかりませんでした。「別のプロを検索する」から選ぶか、原因調査の相談を出してください。</p>')+
@@ -1604,6 +1624,8 @@ function rtDraw(){var w=$('rtW');if(!w)return;var h='';
   each('[data-big]',w,function(b){b.onclick=function(){RT.big=b.dataset.big;RT.view='items';rtDraw();w.scrollTop=0;};});
   var g=$('rtGo');if(g)g.onclick=function(){var its=Object.keys(RT.sel);if(!its.length)return toast('相談先を1つ以上選んでください');g.disabled=true;g.textContent='送信中…';
     api('routeCase',{caseId:RT.id,items:its}).then(function(j){rtSent(j);}).catch(function(e){g.disabled=false;g.textContent='選んだプロに相談する';fail(e);});};
+  var o1=$('rtOne');if(o1)o1.onclick=function(){o1.disabled=true;o1.textContent='送信中…';api('routeCase',{caseId:RT.id,items:[RT.pros[0].item]}).then(rtSent).catch(function(e){o1.disabled=false;o1.textContent='相談する';fail(e);});};
+  var mo=$('rtMore');if(mo)mo.onclick=function(){RT.more=1;rtDraw();};
   var f=$('rtFind');if(f)f.onclick=function(){RT.view='bigs';rtDraw();w.scrollTop=0;};
   var as=$('rtAs');if(as)as.onclick=function(){var v=($('rtA').value||'').trim();if(!v)return toast('答えを入力してください');as.disabled=true;as.textContent='探しています…';api('suggestPros',{caseId:RT.id,extra:v}).then(rtGot).catch(function(e){as.disabled=false;as.textContent='答えて候補を出し直す';fail(e);});};
   var bk=$('rtBack');if(bk)bk.onclick=function(){RT.view='top';rtDraw();};var bg=$('rtBig');if(bg)bg.onclick=function(){RT.view='bigs';rtDraw();};
