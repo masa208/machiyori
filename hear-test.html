@@ -31,6 +31,8 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
   <div style="margin-top:8px;display:flex;gap:8px"><button id="go">テストを実行する</button><button class="sub" id="stop" disabled>止める</button><button class="sub" id="cp" disabled>結果をコピー（JSON）</button></div>
   <div id="prog"></div>
 </div>
+<div class="box"><b>運営：聞き取りの記録（本番）</b><div class="mut">利用者の聞き取り1回ごとの判定・時間・エラーと、相談ごとの正本（項目・更新の記録・会話）を見られます。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div><div id="ores"></div><div id="odet"></div></div>
 <div class="box"><b>会話テスト（雑談・気持ち）</b><div class="mut">指示書の20発言を、2つの会話（雑談10・気持ち10）として順番に送ります。まちこの返事を並べ、気になる言い方に自動で印を付けます（最終の判定は人の目で）。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><label>くり返す回数 <input type="number" id="cn" value="3" min="1" max="5" style="width:56px"></label><button id="cgo">会話テストを実行する</button><span id="cprog"></span></div><div id="cres"></div></div>
 <div class="box"><b>モデルごとの結果</b><div class="mut">意図＝会話の意図判定の正解率／分類＝カテゴリ判定の正解率／反映＝依頼書に入るべき情報が入った割合／時間＝AI 1回あたりの平均／費用＝1案件あたり（料金は設定値）／安定＝くり返しで同じ作業に判定された割合</div><div id="sum"></div></div>
@@ -126,6 +128,14 @@ $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言�
     var ws=[];for(var k=0;k<par;k++)ws.push(worker());return Promise.all(ws);
   }).then(function(){$('prog').textContent=(STOP?'止めました ':'終わりました ')+done+' / '+jobs.length;}).catch(function(e){$('prog').textContent='止まりました：'+e.message;}).then(function(){$('go').disabled=false;$('stop').disabled=true;$('cp').disabled=false;});};
 $('stop').onclick=function(){STOP=true;};
+/* 運営：記録（12/19） */
+function ofmt(t){var d=new Date(t);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+$('ogo').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}$('oprog').textContent='読み込み中…';
+  (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsHear',{key:key});}).then(function(j){if(!j.ok)throw new Error(j.error);$('oprog').textContent='直近'+j.logs.length+'件（エラー '+j.errs+'件）';
+    $('ores').innerHTML='<div style="max-height:420px;overflow:auto"><table><tr><th>日時</th><th>相談</th><th>入力</th><th>意図</th><th>結果</th><th>作業</th><th>時間</th><th>AI</th><th>エラー</th></tr>'+j.logs.map(function(x){return '<tr><td>'+ofmt(x.createdAt)+'</td><td>'+(x.reqId?'<a href="#" data-orq="'+esc(x.reqId)+'">'+esc(String(x.reqId).slice(-6))+'</a>':'')+'</td><td>'+esc(x.kind)+'</td><td>'+esc(x.intent)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.item)+'</td><td>'+(Number(x.ms)/1000).toFixed(1)+'秒</td><td>'+esc(x.calls)+'回</td><td class="'+(x.err?'ng':'')+'">'+esc(x.err)+'</td></tr>';}).join('')+'</table></div>';
+    document.querySelectorAll('[data-orq]').forEach(function(a){a.onclick=function(e){e.preventDefault();api('opsHear',{key:key,reqId:a.dataset.orq}).then(function(k){if(!k.ok)throw new Error(k.error);var r=k.req;
+      $('odet').innerHTML='<h4>相談 '+esc(r.id)+'（'+esc(r.status)+'）</h4><table><tr><th>最初の文</th><td>'+esc(r.text0)+'</td></tr><tr><th>分類・目的</th><td>'+esc((r.cls&&r.cls.item)||((r.cls&&r.cls.cats)||[]).join('・'))+'／'+esc(r.purpose||'未定')+'／'+esc(r.mode||'')+'</td></tr><tr><th>項目</th><td>'+Object.keys(r.f||{}).map(function(k2){var f=r.f[k2];return esc(k2)+'＝'+esc(f.v||'')+'（'+esc(f.st)+'・'+esc(f.src||'')+(f.h?'・前：'+esc(f.h.join('→')):'')+'）';}).join('<br>')+'</td></tr><tr><th>メモ・否定</th><td>'+esc((r.memo||[]).join('／'))+'<br>否定：'+esc((r.neg||[]).join('、'))+'</td></tr><tr><th>更新の記録</th><td><pre>'+esc((r.log||[]).map(function(l){return ofmt(l.at)+' '+l.k+' '+(l.q||'')+' '+(l.intent||'')+' '+(l.v||l.t||'');}).join('\n'))+'</pre></td></tr><tr><th>会話</th><td><pre>'+esc((r.tr||[]).map(function(m){return (m.r==='u'?'▶ ':'　まちこ：')+m.t;}).join('\n'))+'</pre></td></tr></table>';}).catch(function(x){alert(x.message);});};});
+  }).catch(function(e){$('oprog').textContent='読み込めません：'+e.message;});};
 /* 会話テスト（12/19 日常会話・共感テスト）：入口の判定（依頼に移らないか）と、まちこの返事 */
 var CONV=[{name:'雑談',m:['こんばんは！今日は寒いですね。','仕事が早く終わったから、これから映画を見るんだ。','コメディが好きなんだよね。まちこは何が好き？','近所でおいしいパン屋さんを見つけたよ。','焼きたてのクロワッサン、最高だった！','まちこって何歳なの？','布団から出たくなくて冬眠したい（笑）','明日、友達と出かけるんだ。楽しみ！','行き先はまだ決めてないけど、何とかなるよね。','ありがとう、今日はもう寝るね。おやすみ〜']},
  {name:'気持ち',m:['仕事でミスしちゃって、自分が嫌になる。','アドバイスじゃなくて、ただ話を聞いてほしかったんだ。','今日、上司に人前で怒られて腹が立った。','家事をやるのは私ばかりで、家族は全然手伝ってくれない。','子どもに「いつもありがとう」って言われて嬉しかった。','引っ越したばかりで、知り合いがいなくて寂しい。','松本だよ。解決策より、寂しいねって言ってほしい。','換気扇の掃除が面倒くさい。でも依頼はしないよ、ただの愚痴。','大切に育てた花が初めて咲いた！','まちこの言い方がちょっとかたいな。もっと気軽に話したい。']}];
