@@ -33,6 +33,22 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
 </div>
 <div class="box"><b>運営：聞き取りの記録（本番）</b><div class="mut">利用者の聞き取り1回ごとの判定・時間・エラーと、相談ごとの正本（項目・更新の記録・会話）を見られます。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div><div id="ores"></div><div id="odet"></div></div>
+<div class="box"><b>テスト：時間を進める（テスト案件だけ）</b><div class="mut">合言葉と担当者名が必要です。テストモードのときだけ使えます。時刻を進められるのは、デモの依頼者（?demo=user）の依頼だけで、その依頼の記録だけを過去へずらします。テスト案件についての知らせは、デモの利用者にだけ届きます（実際の利用者には送りません）。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="tgo" class="sub">テスト案件を読み込む</button><select id="tcase" style="max-width:22em"></select><span id="tprog"></span></div>
+  <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap" id="tbtn"></div>
+  <label style="display:block;margin-top:6px"><input type="checkbox" id="trun" checked> すぐに期限を判定する（外すと、時刻だけ進めて毎時の自動処理を待ちます）</label>
+  <div id="tst" class="mut" style="margin-top:6px"></div><div id="tres"></div>
+  <details style="margin-top:8px"><summary><b>確認する場面（チェック表）</b></summary><table><tr><th>場面</th><th>操作</th><th>期待する結果</th></tr>
+  <tr><td>①キャンセル：いいえ＋無回答</td><td>成約後、依頼者が「いいえ」でキャンセル依頼 → 2日・4日・5日</td><td>2日：双方に再通知（キャンセルが確定します）／4日：最終のお知らせ（あと1日で確定）／5日：キャンセル確定・費用は「協議中」</td></tr>
+  <tr><td>②キャンセル：はい・わからない＋無回答</td><td>「はい」でキャンセル依頼 → 5日</td><td>4日：最終のお知らせ（あと1日で運営に確認を依頼）／5日：確定しない・運営の一覧に「5日間回答なし」</td></tr>
+  <tr><td>③キャンセルに同意しない</td><td>専門家が「メッセージで相談する」（または依頼者が「同意しない」）→ 7日</td><td>自動では確定しない／7日：運営の一覧に「協議が7日続いています」（1回だけ）</td></tr>
+  <tr><td>④費用の協議が長引く</td><td>キャンセル確定（協議中）→ 7日</td><td>運営の一覧に「費用の協議が7日続いています」（1回だけ）</td></tr>
+  <tr><td>⑤支払いの申告</td><td>合意 →「支払いました」→ 2日・7日</td><td>2日：受け取る側にリマインド／7日：運営の一覧に「受け取りの確認がありません」</td></tr>
+  <tr><td>⑥支払期限の超過</td><td>合意（期限：今日）→ 1日</td><td>双方と運営に知らせるだけ（費用の状態は変わらない）</td></tr>
+  <tr><td>⑦募集：応募なし</td><td>依頼を出す → 3日・7日</td><td>3日：途中経過（近い分野の提案）／7日：募集終了（再依頼・運営に相談）</td></tr>
+  <tr><td>⑧自動保留</td><td>応募後やり取りしない → 5日・7日 → メッセージ</td><td>5日：双方に予告／7日：保留中／メッセージで再開</td></tr>
+  <tr><td>⑨再相談</td><td>完了後「この専門家に別の依頼を相談する」→ 3日（72時間）</td><td>終了・依頼者に「お返事がありませんでした」／評価に入らない</td></tr>
+  <tr><td>⑩毎時の自動処理</td><td>「すぐに判定」を外して時刻を進める → 1時間待つ</td><td>「毎時の自動処理が最後に動いた時刻」が新しくなり、同じ結果になる</td></tr></table></details></div>
 <div class="box"><b>運営：対応が必要な案件</b><div class="mut">費用の協議・受け取りの未確認・訂正の否認・当事者からの相談・キャンセルの5日無回答などが、案件ごとに1行で並びます。新しい出来事があると「新着」が付き、上に来ます。開くと既読になります（既読と対応済みは別です）。対応済みにしても、当事者の費用の状態は変わりません。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><input id="qby" placeholder="担当者の名前" style="width:9em"><button id="qgo" class="sub">読み込む</button><span id="qprog"></span></div><div id="qres"></div></div>
 <div class="box"><b>運営：募集中の依頼</b><div class="mut">届け先の専門家の数・通知した数・応募の数です。届け先がゼロの依頼は赤く表示します（専門家を探す手がかりにしてください）。</div>
@@ -135,6 +151,19 @@ $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言�
   }).then(function(){$('prog').textContent=(STOP?'止めました ':'終わりました ')+done+' / '+jobs.length;}).catch(function(e){$('prog').textContent='止まりました：'+e.message;}).then(function(){$('go').disabled=false;$('stop').disabled=true;$('cp').disabled=false;});};
 $('stop').onclick=function(){STOP=true;};
 
+
+/* テスト：時間を進める（12/20） */
+function tcall(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return Promise.reject();}
+  return (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsTime',Object.assign({key:key,by:($('qby')&&$('qby').value.trim())||'運営'},extra||{}));}).then(function(j){if(!j.ok)throw new Error(j.error);return j;});}
+var CST={open:'募集中',contracted:'成約',closed:'終了',canceled:'キャンセル',done:'完了',withdrawn:'取り下げ',postponed:'先送り中',hold:'お預かり中'},BST={chat:'やり取り中',prop:'提案',fixd:'日程確定',est:'見積もり',won:'成約',done:'完了',lost:'見送り',declined:'辞退',expired:'終了',canceled:'キャンセル',other:'他で決定'},RCT={wait:'お返事待ち',ok:'承諾',no:'辞退',timeout:'お返事なし'};
+function tdraw(j){var st=j.st||{};$('tst').innerHTML=(st.trig==='yes'?'毎時の処理（hourlyJobs）は登録されています':st.trig==='no'?'<b class="ng">毎時の処理が登録されていません。設定が必要です</b>':'登録状況を読み取れませんでした（最後に動いた時刻で確認してください）')+'<br>'+(st.last?'毎時の自動処理が最後に動いた時刻：'+ofmt(st.last)+'（'+Math.round((Date.now()-new Date(st.last))/60000)+'分前）':'<b class="ng">実行履歴を確認できません</b>');
+  var sn=j.snap;if(!sn||!sn.id){$('tres').innerHTML='';return;}
+  $('tres').innerHTML='<table><tr><th>依頼</th><th>状態</th><th>募集期限</th><th>進行中</th></tr><tr><td>'+esc(sn.title)+'</td><td>'+esc((CST[sn.status]||sn.status)+(sn.closedReason?'（'+sn.closedReason+'）':''))+'</td><td>'+ofmt(sn.recDue)+'</td><td>'+sn.active+'</td></tr></table>'+
+   (sn.bids.length?'<table><tr><th>専門家</th><th>状態</th><th>保留</th><th>再相談</th><th>費用</th><th>キャンセル</th></tr>'+sn.bids.map(function(x){return '<tr><td>'+esc(x.vendor)+'</td><td>'+esc(BST[x.state]||x.state)+'</td><td>'+(x.held?'保留中':x.warned?'予告済み':'')+'</td><td>'+esc(x.rc)+'</td><td>'+esc(x.cost)+'</td><td>'+x.cards.map(function(k){return esc(k.type+'（'+k.work+'）'+(k.done?'：'+k.done:k.adm?'：運営に確認を依頼':k.ng?'：同意しない（協議中）':'')+(k.n48?' 再通知済み':'')+(k.n96?' 最終通知済み':''));}).join('<br>')+'</td></tr>';}).join('')+'</table>':'');}
+$('tgo').onclick=function(){$('tprog').textContent='読み込み中…';tcall({}).then(function(j){$('tcase').innerHTML=j.list.map(function(k){return '<option value="'+k.id+'">'+esc(k.title)+'（'+esc(CST[k.status]||k.status)+'・'+ofmt(k.createdAt)+'）</option>';}).join('');$('tprog').textContent=j.list.length+'件';
+  $('tbtn').innerHTML=[[24,'1日'],[48,'2日'],[72,'3日'],[96,'4日'],[120,'5日'],[168,'7日']].map(function(h){return '<button class="sub" data-th="'+h[0]+'">'+h[1]+'進める</button>';}).join('');
+  document.querySelectorAll('[data-th]').forEach(function(b){b.onclick=function(){var cid=$('tcase').value;if(!cid)return;b.disabled=true;$('tprog').textContent='進めています…';tcall({op:'shift',caseId:cid,hours:Number(b.dataset.th),run:$('trun').checked}).then(function(j){$('tprog').textContent=b.textContent.replace('進める','')+'進めました';tdraw(j);}).catch(function(e){if(e)$('tprog').textContent='できませんでした：'+e.message;}).then(function(){b.disabled=false;});};});
+  $('tcase').onchange=function(){tcall({caseId:$('tcase').value}).then(tdraw).catch(function(){});};if(j.list.length)$('tcase').onchange();tdraw(j);}).catch(function(e){if(e)$('tprog').textContent='できませんでした：'+e.message;});};
 /* 運営：対応が必要な案件・募集中の依頼（12/20） */
 var QOPEN='';
 function qload(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}$('qprog').textContent='読み込み中…';
