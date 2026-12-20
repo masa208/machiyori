@@ -978,6 +978,12 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .tsk .pc-b{flex-direction:column}.pc-b button.sub{background:#fff!important;color:var(--m)!important;border:1.5px solid var(--m)!important}
 .rs-lnk{display:block;margin:4px auto 6px;background:none;border:0;color:#4B5563;text-decoration:underline;font:inherit;font-size:calc(13.5px*var(--fz,1));cursor:pointer}.rs-end{margin:10px 12px;background:#F3F4F6;border-radius:12px;padding:14px;text-align:center;font-size:calc(13.5px*var(--fz,1));color:#374151}.rs-end b{display:block;margin-bottom:4px}.rs-end span{display:block;margin-bottom:10px}.big.sub2{background:#fff;color:var(--m);border:1.5px solid var(--m);margin-top:8px}
 .hs-sk{padding:0 10px 8px 46px}.hs-sk button{background:none;border:0;color:#4B5563;text-decoration:underline;font:inherit;font-size:calc(13px*var(--fz,1));cursor:pointer;padding:2px 0}
+.meta.cl-sub{font-size:calc(11.5px*var(--fz,1));color:#8A8F8C;margin-top:1px}
+.cx-pin{margin:6px 12px;background:#FFF4E5;border:1px solid #F59E0B;border-radius:10px;padding:8px 12px;font-size:calc(13px*var(--fz,1))}.cx-pin b{display:block}
+.ag-t{background:#F7F5F2;border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:calc(13.5px*var(--fz,1))}.ag-t dl{margin:0;display:grid;grid-template-columns:5.2em 1fr;gap:6px 8px}.ag-t dt{color:#6B7280}.ag-t dd{margin:0}.ag-ok{display:flex!important;gap:8px;align-items:center;margin:4px 0 10px;font-size:calc(14px*var(--fz,1))}.ag-ok input{width:auto!important}.ae-b{margin:6px 12px!important;width:calc(100% - 24px)!important}
+.hc-m{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}.hc-mo{display:flex!important;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 8px;font-weight:400!important;font-size:calc(13.5px*var(--fz,1));cursor:pointer;background:#fff}.hc-mo.on{border-color:#E8613C;background:#FFF7F3}.hc-mo input{width:auto!important;margin:0}
+.rdo.past{opacity:.55}.pastn{display:block;color:#B4232C;font-size:calc(12px*var(--fz,1))}
+#hcIn{display:none!important}
 .rt-one{border:1.5px solid #E8613C;background:#FFF7F3;border-radius:12px;padding:12px;margin:8px 0}.rt-one b{font-size:calc(16px*var(--fz,1))}.rt-one small{display:block;color:#6B7280;font-size:calc(12.5px*var(--fz,1));margin-top:3px}
 .rt-done{text-align:center;padding:10px 0 12px}.rt-done b{display:block;font-size:calc(18px*var(--fz,1))}.rt-done small{color:#66706A}.rt-ic{width:52px;height:52px;border-radius:50%;background:#FDF1EC;color:#E8613C;font-size:26px;font-weight:800;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
 .rt-card{padding:14px}.rt-h{color:#E8613C;font-weight:700;font-size:calc(16px*var(--fz,1))}.rt-mul{display:inline-block;font-size:calc(11px*var(--fz,1));font-weight:700;color:#E8613C;background:#FDF1EC;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
@@ -986,6 +992,23 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .rt-bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rt-bigs button{text-align:left;background:#fff;border:1px solid #E3E5E8;border-radius:12px;padding:11px 10px;font:inherit;cursor:pointer}.rt-bigs b{display:block;font-size:calc(13.5px*var(--fz,1))}.rt-bigs small{display:block;color:#888;font-size:calc(11px*var(--fz,1));margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card.bp.draft,.cc-row.draft{border:1.5px dashed #E8613C;background:#FFF9F6}
 .stp-end{text-align:center;font-size:calc(12.5px*var(--fz,1));color:#66706A;margin:-2px 0 8px}.stp.stp.end span{background:#E9ECEA;color:#8C958F}.stp.stp span.skip{background:#F7F8F7;color:#C2C8C4;text-decoration:none;font-weight:600}
+
+/* 12/20：処理中はカードのボタンを押せない・費用の確認・募集中・保留・やり取りが多いときの案内 */
+body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rcw button{pointer-events:none;opacity:.55}
+.wq{display:flex;gap:6px;flex-wrap:wrap}.wq .rdo{flex:1;min-width:84px}
+.cst{margin:10px 12px;background:#fff;border:1.5px solid #E3C9A8;border-radius:12px;padding:12px 14px;font-size:calc(13.5px*var(--fz,1))}
+.cst-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.cst-h b{font-size:calc(15px*var(--fz,1))}
+.cst-s{background:#FFF4E5;color:#8A5300;border-radius:999px;padding:3px 10px;font-size:calc(12px*var(--fz,1));font-weight:700}
+.cst-d{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0}.cst-d dt{color:#66706A}.cst-d dd{margin:0;font-weight:600}
+.cst-pp{background:#F7F8F7;border-radius:10px;padding:8px 10px;margin:6px 0;display:flex;flex-direction:column;gap:2px}.cst-pp small{color:#66706A}
+.cst-n{color:#4B5563;margin:6px 0}.cst-b{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.cst-b button{flex:1;min-width:140px;border:0;border-radius:10px;padding:11px 8px;background:#2F6B45;color:#fff;font:inherit;font-weight:700;cursor:pointer}.cst-b button.w{background:#fff;color:#2F6B45;border:1.5px solid #2F6B45}
+.cst-l{margin-top:6px;color:#4B5563}.cst-l div{display:flex;gap:8px;padding:2px 0;font-size:calc(12.5px*var(--fz,1))}.cst-l span{color:#8C958F;min-width:72px}
+.rec1{margin:10px 0}.rec1 .solo{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E3E5E8;border-radius:999px;min-height:38px;padding:4px 6px;box-sizing:border-box}
+.rec1 .solo b{background:#2F6B45;color:#fff;border-radius:999px;padding:5px 14px;font-size:calc(12px*var(--fz,1));white-space:nowrap}.rec1 .solo span{font-size:calc(13px*var(--fz,1));color:#2E3431}
+.rec1 small{display:block;margin:6px 4px 0;color:#66706A;font-size:calc(12.5px*var(--fz,1))}
+.rec1 .nearb{display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid #2F6B45;color:#2F6B45;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.many{background:#F1F7F3;border:1px solid #CFE3D6;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:calc(13px*var(--fz,1));line-height:1.6;position:relative;padding-right:34px}.many button{position:absolute;right:6px;top:6px;background:none;border:0;font-size:18px;color:#66706A;cursor:pointer}
+.rcw{margin:10px 12px;background:#FFF8EE;border:1.5px solid #E8B04B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.rcw .cst-b{margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -1011,7 +1034,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=187;
+var APPVER_N=188;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1046,16 +1069,26 @@ function mdhm(iso){var d=new Date(iso);if(isNaN(d))return '';return (d.getMonth(
 function yen(n){return Number(n||0).toLocaleString()+'円';}
 var T0=Date.now(),BOOTMS=0,LASTAPI='';
 var PUR_L={'相談':'まずは相談・状況確認','費用':'費用の提示','作業':'具体的な作業の調整'}; // 依頼の目的（12/19）：業者には「何をしてほしい依頼か」として見せる
-function estLbl(x){return (x&&PUR_L[x.purpose]?'<div class="sht-r"><span>依頼の目的</span><b>'+PUR_L[x.purpose]+'</b></div>':'')+(x&&x.budget?'<div class="sht-r"><span>希望予算</span><b>'+esc(x.budget)+'</b></div>':'')+(x&&x.estOnly?'<div class="sht-r"><span>希望</span><b>'+(x.estOnly==='svy'?'現地調査だけお願いしたい':'見積もりだけ欲しい')+'</b></div>':'');}
+function estLbl(x){return (x&&PUR_L[x.purpose]?'<div class="sht-r"><span>依頼の目的</span><b>'+PUR_L[x.purpose]+'</b></div>':'')+(x&&x.method?'<div class="sht-r"><span>相談の方法</span><b>'+esc({'現地':'現地で見てほしい','オンライン':'オンラインで相談したい','相談して決める':'方法は相談して決めたい','不要':'打ち合わせは不要'}[x.method]||x.method)+'</b></div>':'')+(x&&x.budget?'<div class="sht-r"><span>希望予算</span><b>'+esc(x.budget)+'</b></div>':'')+(x&&x.estOnly?'<div class="sht-r"><span>希望</span><b>'+(x.estOnly==='svy'?'現地調査だけお願いしたい':'見積もりだけ欲しい')+'</b></div>':'');}
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.checked&&(t.id==='pc_est'||t.id==='pc_svy')){var o=document.getElementById(t.id==='pc_est'?'pc_svy':'pc_est');if(o)o.checked=false;}});
 var APILOG=[]; // テスト版：直近の通信の記録（全体の秒数・サーバーの中の秒数・表を読んだ回数）
+/* 12/20：操作ごとにIDを付け、通信が切れたら同じIDで2回までやり直す（サーバーは同じ操作を1回だけ処理する）。英語のエラーは出さない */
+var NETMSG='通信できませんでした。もう一度お試しください'; // 12/20：自動のやり直し（2回）でも通らなかったときだけ出す
+function apiFetch(b,n){return fetch(GAS_URL,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();}).then(function(j){if(j&&j.retry){var er=new Error(NETMSG);er.net=1;throw er;}return j;}).catch(function(e){ // 12/20：順番待ちに失敗したときも、同じ操作IDでやり直す
+  if(n<2)return new Promise(function(ok){setTimeout(ok,1500*(n+1));}).then(function(){return apiFetch(b,n+1);});var er=new Error(NETMSG);er.net=1;throw er;});}
+var PENDOP={}; /* 12/20：通信に失敗した操作は、同じ内容で送り直すとき同じ操作IDを使う（二重に処理されない） */
+function opKey(a,d){try{var o=Object.assign({},d||{});delete o.since;return a+'|'+JSON.stringify(o);}catch(e){return '';}}
 function api(a,data){
-  var b=data||{};b.a=a;b.token=TOKEN;var t1=Date.now();
-  return fetch(GAS_URL,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();}).then(function(j){var tt=(Date.now()-t1)/1000,sv=j&&j._t?j._t.ms/1000:null;LASTAPI=a+' '+tt.toFixed(1)+'秒'+(sv!=null?'（サーバーの中 '+sv.toFixed(1)+'秒）':'');APILOG.unshift([new Date().toTimeString().slice(0,8),a,tt.toFixed(1),sv!=null?sv.toFixed(1):'-',j&&j._t?j._t.reads:'-']);APILOG.length=Math.min(APILOG.length,30);
+  var b=Object.assign({},data||{});b.a=a;b.token=TOKEN;var ok_=opKey(a,data);if(!b.opId)b.opId=(ok_&&PENDOP[ok_])||Date.now().toString(36)+Math.random().toString(36).slice(2,8);var t1=Date.now();
+  var rd=/^(getChat|proChat|home|proHome|notifs|me|getCase|reqList|reqGet|threads|qaList|qaGet|blogGet|vReviews|weather|hearStep|hearClassify|opsQ|opsCx|opsHear)$/.test(a);
+  if(!rd)document.body.classList.add('busy'); // 処理中・自動のやり直し中は、カードのボタンを押せないようにする
+  return apiFetch(b,0).then(function(j){if(!rd)document.body.classList.remove('busy');if(ok_)delete PENDOP[ok_];
+    if(j&&j.done&&j.ok)toast('すでに手続きが完了しています');
+    if(j&&!j.ok&&j.stale){setTimeout(function(){try{if(typeof CH!=='undefined'&&CH&&$('vm'))openChat(CH.bid.id,CH.back);else if(typeof PC2!=='undefined'&&PC2&&$('pm'))openPro(PC2.bid.id);}catch(e){}},50);}var tt=(Date.now()-t1)/1000,sv=j&&j._t?j._t.ms/1000:null;LASTAPI=a+' '+tt.toFixed(1)+'秒'+(sv!=null?'（サーバーの中 '+sv.toFixed(1)+'秒）':'');APILOG.unshift([new Date().toTimeString().slice(0,8),a,tt.toFixed(1),sv!=null?sv.toFixed(1):'-',j&&j._t?j._t.reads:'-']);APILOG.length=Math.min(APILOG.length,30);
     if(!j.ok&&j.error==='auth'){logoutLocal();throw new Error('ログインし直してください');}
     if(!j.ok){var er=new Error(j.error||'うまくいきませんでした');er.j=j;throw er;}
     return j;
-  });
+  },function(e){if(!rd)document.body.classList.remove('busy');if(e&&e.net&&ok_)PENDOP[ok_]=b.opId;throw e;});
 }
 function fail(e){toast((e&&e.message)||'通信に失敗しました。電波のよいところでもう一度お試しください');}
 function openSheet(html,cls){sheet.className='sheet'+(cls?' '+cls:'');sheet.innerHTML='<div class="grab"></div>'+html;ph.classList.add('open');}
@@ -1260,7 +1293,7 @@ function stopPoll(){clearInterval(pollT);}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&ME&&!pane.classList.contains('on'))refresh();});
 
 /* ===== 依頼の状態 ===== */
-function vstOf(b){try{var a=b&&b.after;a=typeof a==='string'?JSON.parse(a||'{}'):(a||{});if(a.res==='solved')return ['相談で解決','off'];}catch(e){}return VST[b&&b.state];} // 12/19：相談で解決した終了は「見送り」と出さない
+function vstOf(b){try{var a=b&&b.after;a=typeof a==='string'?JSON.parse(a||'{}'):(a||{});if(a.res==='solved')return ['相談で解決','off'];if(a.rc&&a.rc.st==='wait')return ['お返事待ち',''];if(a.rc&&a.rc.st==='timeout')return ['お返事がなく終了','off'];if(a.ah&&['chat','prop','fixd','est'].indexOf(b.state)>=0)return ['保留中（7日間やり取りなし）',''];if(b.state==='fixd'&&a.estAsk)return ['見積もりを依頼中','hot'];if(b.state==='fixd'&&a.met)return ['現地調査が済みました',''];if(b.state==='chat'&&a.estAsk)return ['見積もりを依頼中','hot'];}catch(e){}return VST[b&&b.state];} // 12/20：調査後・見積もり依頼中を分かるように // 12/19：相談で解決した終了は「見送り」と出さない
 var VST={chat:['やり取り中',''],prop:['打ち合わせの提案あり','hot'],fixd:['打ち合わせ日が決定',''],est:['見積もり受領','hot'],won:['成約','ok'],done:['完了','ok'],lost:['見送り','off'],other:['見送り','off'],declined:['辞退','off'],expired:['連絡がなく終了','off'],canceled:['キャンセル','off']};
 function caseStage(c,bids){if(c.status==='done')return 6;if(bids.some(function(v){return v.state==='won';}))return 5;if(bids.some(function(v){return v.state==='est';}))return 4;if(bids.some(function(v){return v.state==='fixd'||v.state==='prop';}))return 3;if(bids.length)return 2;return 1;}
 /* フラッグ（12/18）：大事な案件に目印。付けた案件は一覧の上へ */
@@ -1270,20 +1303,32 @@ function flagSort(a,kf){var f=myFlags();return a.map(function(x,i){return [x,i];
 function flagBtn(k){var on=isFlag(k);return '<span class="flg'+(on?' on':'')+'" role="button" tabindex="0" data-flag="'+esc(k)+'" aria-label="'+(on?'目印を外す':'目印を付ける')+'" aria-pressed="'+on+'"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></span>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-flag]');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-flag'),on=!isFlag(k);
   b.classList.toggle('on',on);api('setFlag',{key:k,on:on}).then(function(j){if(ME)ME.flags=j.flags;toast(on?'目印を付けました':'目印を外しました');if(MODE==='pro'&&PRO&&tab!=='me'&&!pane.classList.contains('on'))paintPro(PRO);else if(!pane.classList.contains('on'))draw();}).catch(function(er){b.classList.toggle('on',!on);fail(er);});},true);
+/* 12/20：募集中・保留の見え方。進行中の数は、見送り・辞退・終了・キャンセル・保留・再相談の承諾待ちを数えない（サーバーの応募枠と同じ数え方） */
+function afP(v){try{var a=v&&v.after;return typeof a==='string'?JSON.parse(a||'{}'):(a||{});}catch(e){return {};}}
+function bidAct(v){var a=afP(v);return ['lost','declined','other','expired','canceled'].indexOf(v.state)<0&&!a.ah&&!(a.rc&&a.rc.st==='wait')&&!a.res;}
+function recIn(c){return c.status==='open'&&(!c.recDue||Date.now()<new Date(c.recDue).getTime());}
+function dueJP(iso){var d=new Date(iso);return isNaN(d)?'':'募集期限：'+(d.getMonth()+1)+'月'+d.getDate()+'日';}
+function allHeld(bs){var pre=bs.filter(function(v){return ['chat','prop','fixd','est'].indexOf(v.state)>=0;});return pre.length>0&&pre.every(function(v){return afP(v).ah;});}
+function manyKey(id){return 'many:'+id;}
+function manyGet(id){try{return localStorage.getItem(manyKey(id));}catch(e){return null;}}
+function manySet(id,v){try{if(v)localStorage.setItem(manyKey(id),'1');else localStorage.removeItem(manyKey(id));}catch(e){}}
 function caseLine(x){var c=x.c,b=x.bids,t,m;if(c.status==='draft')return '<button type="button" class="card bp draft" data-c="'+c.id+'">'+flagBtn('c:'+c.id)+'<span class="tag">下書き</span><b class="tt">'+esc(c.title)+'</b><span class="meta"><span>相談先のプロを選ぶと、依頼が届きます</span></span></button>';
   if(c.status==='withdrawn'){t='取り下げ';m='';}
-  else if(c.status==='canceled'){t='キャンセル';m='';}
+  else if(c.status==='canceled'){t='キャンセル';m=/^キャンセル（/.test(c.closedReason||'')?String(c.closedReason).replace(/^キャンセル/,''):'';}
   else if(c.status==='postponed'){t='先送り中';m='再開予定 '+mdhm(c.postponeAt);}
-  else if(c.status==='hold'){t='お預かり中';m=md(c.holdDue)+'まで専門家を探しています';}
-  else if(c.status==='closed'&&c.closedReason==='notfound'){t='見つかりませんでした';m='';}
+  else if(c.closedReason==='相談で解決'){t='相談で解決';m='';}
+  else if(c.status==='closed'&&(c.closedReason==='notfound'||c.closedReason==='expired')){t='募集終了';m='条件を見直して再依頼できます';}
   else if(c.status==='done'){t='完了';m=(b.filter(function(v){return v.state==='done';})[0]||{vendor:{}}).vendor.name||'';}
-  else if(!b.length){t='返信待ち';m='投稿 '+md(c.createdAt);}
-  else{var w=b.filter(function(v){return v.state==='won';})[0];
+  else{var w=b.filter(function(v){return v.state==='won';})[0],act=b.filter(bidAct).length;
     if(w){t='成約';m=(w.vendor||{}).name||'';}
-    else{var hot=b.some(function(v){return v.state==='est'||v.state==='prop';});t=hot?'対応が必要です':'やり取り中';m='専門家'+b.filter(function(v){return vstOf(v)&&vstOf(v)[1]!=='off';}).length+'社とやり取り中';}}
-  return '<button type="button" class="card bp" data-c="'+c.id+'">'+flagBtn('c:'+c.id)+'<span class="tag"'+(c.status==='done'||c.status==='withdrawn'||c.status==='closed'?' style="background:#DCE1DD;color:var(--sb)"':'')+'>'+t+'</span><b>'+esc(c.title)+'</b><span class="meta"><span>'+esc(m)+'</span></span></button>';}
+    else if(allHeld(b)&&!act){t='保留中';m='7日間やり取りがなかったため';}
+    else if(!act){t=recIn(c)||c.status==='hold'?'募集中':'募集終了';m=t==='募集中'?'専門家をお探ししています':'';}
+    else{var hot=b.some(function(v){return bidAct(v)&&(v.state==='est'||v.state==='prop');});t=hot?'対応が必要です':'やり取り中';m='専門家から'+act+'件の応募が届いています';}}
+  return '<button type="button" class="card bp" data-c="'+c.id+'">'+flagBtn('c:'+c.id)+'<span class="tag"'+(c.status==='done'||c.status==='withdrawn'||c.status==='closed'?' style="background:#DCE1DD;color:var(--sb)"':'')+'>'+t+'</span><b>'+esc(c.title)+'</b><span class="meta"><span>'+esc(m)+'</span></span>'+(t==='募集中'&&c.recDue?'<span class="meta"><span>'+esc(dueJP(c.recDue))+'</span></span>':'')+'<span class="meta cl-sub">'+esc([c.place||'',c.createdAt?'投稿 '+mdhm(c.createdAt):''].filter(String).join('　'))+'</span></button>';} // 12/20：同じ名前の依頼を見分けられるよう、地域と投稿日時を小さく出す
+/* 12/20：やり取りが6件以上のとき、一覧の上に1回だけ案内（閉じたら6件以上の間は出さない。5件以下に戻ったらリセット） */
+function manyHTML(c,bs){var n=bs.filter(bidAct).length;if(n<=5){manySet(c.id,0);return '';}if(manyGet(c.id))return '';return '<div class="many">現在、'+n+'件のやり取りが進んでいます。<br>今回お願いしない専門家には「今回は見送る」からお伝えできます。<button type="button" id="manyX" aria-label="閉じる">×</button></div>';}
 function bindCases(root){each('[data-c]',root,function(b){b.onclick=function(){openCase(b.dataset.c);};});}
-function activeCases(){return flagSort(HOME.cases.filter(function(x){return ['draft','open','postponed','contracted'].indexOf(x.c.status)>=0;}),function(x){return 'c:'+x.c.id;});}
+function activeCases(){return flagSort(HOME.cases.filter(function(x){return ['draft','open','hold','postponed','contracted'].indexOf(x.c.status)>=0;}),function(x){return 'c:'+x.c.id;});}
 
 /* ===== ホーム ===== */
 var OPEN=[
@@ -1564,7 +1609,7 @@ function catPick(s,done){var sel=[];openSheet('<h3>近い分野をお選びく�
 function scopeHTML(s){var sc=s.scope||'通常',L=['お住まいの地域で、この作業を受けている専門家'];
   if(sc==='業種追加'&&(s.addNames||[]).length)L.push('近い業種の専門家（'+s.addNames.join('・')+'）');
   if(sc==='エリア外')L.push('対応エリアの外でも相談を受けている専門家');
-  if(sc==='預かり')L=['現在、対応可能な専門家がいないため、ご依頼をお預かりします（7営業日）。見つかったらお届けしてお知らせします'];
+  if(sc==='預かり')L=['ご相談内容に合う専門家をお探しします'];
   return '<div class="pcsc"><span>ご依頼を届ける相手</span>'+L.map(function(x){return '<b>'+esc(x)+'</b>';}).join('')+'<small>専門家のお名前は、応募があるまで表示されません。</small></div>';}
 /* 苗字（12/12・必須）：まだ入れていない人には、依頼のときに一度だけ聞く。専門家への通知に「〇〇さんから依頼が届きました」と出す */
 function fnVal(id){var e=$(id);if(!e)return {ok:true,v:''};var v=e.value.replace(/[\s　]/g,'');if(!v)return {ok:false,msg:'名を入力してください',el:e};if(/\d|@|https?:/i.test(v))return {ok:false,msg:'名に数字や記号は使えません',el:e};return {ok:true,v:v};}
@@ -1592,7 +1637,7 @@ function postConfirm(s){
     var urls=[];photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
       .then(function(){var rt=[].slice.call(document.querySelectorAll('.pcRt:checked')).map(function(x){return x.value;});
         return api('postCase',{sheet:data,photos:urls,prefV:C.prefV||'',lastName:lv.v,draft:true}).then(function(j){if(!j.draft||!rt.length)return j;return api('routeCase',{caseId:j.caseId,items:rt}).then(function(r){r.caseId=j.caseId;return r;});});})
-      .then(function(j){concKeep('');hKeep(null);closeSheet();if(j.draft){refresh();return routePane(j.caseId,data.title||data.what||'');}cSay(j.hold?'受け付けました！今はまだ近くにプロがいないので、運営でも探しますね。'+j.due+'までにお知らせします。'+(j.hurry?'お急ぎのところ、少しお時間をいただくかもしれません。':''):'届けました！プロから返事が来たら、すぐお知らせしますね。',0);toast('依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
+      .then(function(j){concKeep('');hKeep(null);closeSheet();if(j.draft){refresh();return routePane(j.caseId,data.title||data.what||'');}cSay('ご依頼を受け付けました！ご相談内容に合う専門家をお探しします。応募がありましたら、お知らせしますね。',0);toast('依頼を受け付けました');setTimeout(function(){openCase(j.caseId);},900);})
       .catch(function(x){$('pcE').textContent=x.message;$('pcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};
 }
 
@@ -1626,7 +1671,7 @@ function rtDraw(){var w=$('rtW');if(!w)return;var h='';
   var as=$('rtAs');if(as)as.onclick=function(){var v=($('rtA').value||'').trim();if(!v)return toast('答えを入力してください');as.disabled=true;as.textContent='探しています…';api('suggestPros',{caseId:RT.id,extra:v}).then(rtGot).catch(function(e){as.disabled=false;as.textContent='答えて候補を出し直す';fail(e);});};
   var bk=$('rtBack');if(bk)bk.onclick=function(){RT.view='top';rtDraw();};var bg=$('rtBig');if(bg)bg.onclick=function(){RT.view='bigs';rtDraw();};
   var d=$('rtDiag');if(d)d.onclick=function(){if(!confirm('「原因調査の相談」として出しますか？\n原因調査を受けるプロに届き、まず現地調査（無料）で原因を調べてもらう相談になります。'))return;api('routeCase',{caseId:RT.id,diag:true}).then(function(j){rtSent(j);}).catch(fail);};}
-function rtSent(j){var id=RT.id;RT=null;closePane();refresh();toast(j.hold?'依頼を受け付けました。運営でも専門家を探しています':'選んだプロに依頼が届きました');setTimeout(function(){openCase(id);},700);}
+function rtSent(j){var id=RT.id;RT=null;closePane();refresh();toast('ご依頼を受け付けました');setTimeout(function(){openCase(id);},700);}
 
 /* ===== 依頼の画面 ===== */
 var CUR=null;
@@ -1638,9 +1683,9 @@ function drawCase(){
   var c=CUR.c,bs=CUR.bids,st0=caseStage(c,bs),st=st0<=2?Math.min(st0,1):st0-1,steps=['投稿','専門家を選ぶ','現地調査','見積もり','依頼','完了'];
   var todo='',live=bs.filter(function(v){return vstOf(v)&&vstOf(v)[1]!=='off';});
   var w=bs.filter(function(v){return v.state==='won';})[0],dn=bs.filter(function(v){return v.state==='done';})[0];
-  if(c.status==='withdrawn')todo='<div class="todo1 inf"><b>取り下げました</b>この依頼は終了しました。</div>';
-  else if(c.status==='hold')todo='<div class="todo1 inf"><b>お預かり中</b>現在、対応可能な専門家がいないため、'+md(c.holdDue)+'まで運営でも専門家を探しています。見つかり次第、依頼をお届けし通知します。<small class="t1n">お急ぎの場合は、他の方法も並行してご検討ください。</small></div>';
-  else if(c.status==='closed'&&c.closedReason==='notfound')todo='<div class="todo1 inf"><b>見つかりませんでした</b>期限までに対応可能な専門家が見つかりませんでした。内容を変更して、再度ご依頼いただけます。</div>';
+  if(c.closedReason==='相談で解決')todo='<div class="todo1 inf"><b>相談で解決しました</b>成約せずに終了しました。また困ったときは、同じ専門家にも相談できます。</div>';
+  else if(c.status==='withdrawn')todo='<div class="todo1 inf"><b>取り下げました</b>この依頼は終了しました。</div>';
+  else if(c.status==='closed'&&(c.closedReason==='notfound'||c.closedReason==='expired'))todo='<div class="todo1 inf"><b>募集終了</b>募集期間が終わりました。条件を見直して、もう一度依頼できます。<div class="t1b"><button type="button" id="reEx">条件を見直して再依頼する</button><button type="button" id="admB">運営に相談する</button></div></div>';
   else if(c.status==='postponed')todo='<div class="todo1 pp"><b>先送り中</b>再開予定 '+mdhm(c.postponeAt)+'<div class="t1b"><button type="button" id="chgB">日時を変更</button><button type="button" id="nowB">今すぐ再開</button></div></div>';
   else if(dn&&!dn.reviewed)todo='<button type="button" class="todo1" data-rv="'+dn.id+'"><b>次のステップ</b>工事が完了しました。'+esc(dn.vendor.name)+'の口コミを投稿 ›</button>';
   else if(dn)todo='<div class="todo1 okk"><b>完了しました</b>口コミを投稿いただき、ありがとうございました。<small class="t1n">'+esc(dn.vendor.name)+'とのメッセージは、完了から30日間利用できます</small></div>';
@@ -1651,7 +1696,8 @@ function drawCase(){
   else{var e1=bs.filter(function(v){return v.state==='est';})[0],p1=bs.filter(function(v){return v.state==='prop';})[0];
     if(e1)todo='<button type="button" class="todo1" data-v="'+e1.id+'"><b>次のステップ</b>'+esc(e1.vendor.name)+'から見積もりが届いています。内容を確認 ›</button>';
     else if(p1)todo='<button type="button" class="todo1" data-v="'+p1.id+'"><b>次のステップ</b>'+esc(p1.vendor.name)+'から打ち合わせの提案が届いています。日時を選択 ›</button>';
-    else if(!bs.length)todo='<div class="todo1 inf"><b>専門家からの返信待ち</b>応募があると通知でお知らせします。</div>';}
+    else if(allHeld(bs)&&!bs.filter(bidAct).length)todo='<div class="todo1 inf"><b>保留中</b>7日間やり取りがなかったため、保留になっています。メッセージを送ると再開します。</div>';
+    else if(!bs.filter(bidAct).length&&(recIn(c)||c.status==='hold')){var rn=afP({after:c.recN});todo='<div class="rec1"><div class="solo"><b>募集中</b><span>専門家をお探ししています</span></div>'+(c.recDue?'<small>'+esc(dueJP(c.recDue))+'</small>':'')+(rn.mid&&c.near!=='TRUE'&&c.item&&c.item!=='その他の相談'?'<button type="button" class="nearb" id="nearB">近い分野の専門家にも相談する</button>':'')+'</div>';}}
   var lastTxt=function(v){var l=v.last;if(!l)return '';var t=l.type;return t==='text'?(l.body.text||''):t==='img'?'写真':t==='sys'?l.body.text:t==='prop'?'打ち合わせの提案が届きました':t==='est'?'見積もりが届きました':t==='chg'?'変更の申請が届きました':t==='rep'?'完了報告が届きました':t==='visit'?'現地調査の結果':'';};
   var CK2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>';
   var vsH=bs.length?bs.map(function(v){var s=vstOf(v)||['',''],vn=v.vendor||{name:'専門家'},vc=v.card||{};
@@ -1665,16 +1711,19 @@ function drawCase(){
       facts+tags+(v.first?'<div class="vfirst vf3">'+esc(v.first.replace(/^[^\n]{0,30}?様、/,'').replace(/^はじめまして。/,''))+'</div>':'')+pr+'<span class="vbtn">メッセージを開く</span></div>';}).join('')+'<p class="vnote">緑の表示は、まち頼が書類等で確認した内容です。灰色の表示は、専門家の自己申告に基づく内容です。<br>専門家は応募順に表示しています（評価による並べ替えは行いません）。</p>':'<div class="empty">応募はまだありません</div>';
   var rows=SK.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('')+estLbl(c);
   var pics=(c.photos||[]).length?'<div class="phs">'+c.photos.map(function(u){return '<img src="'+esc(u)+'" alt="依頼の写真">';}).join('')+'</div>':'';
-  var stt=c.status==='postponed'?'先送り中':c.status==='hold'?'お預かり中':c.status==='closed'&&c.closedReason==='notfound'?'見つかりませんでした':c.status==='withdrawn'?'取り下げ':st>=5?'完了':steps[st];
+  var stt=c.closedReason==='相談で解決'?'相談で解決':c.status==='postponed'?'先送り中':c.status==='closed'&&(c.closedReason==='notfound'||c.closedReason==='expired')?'募集終了':!w&&!dn&&!bs.filter(bidAct).length&&allHeld(bs)?'保留中':!w&&!dn&&!bs.filter(bidAct).length&&(recIn(c)||c.status==='hold')?'募集中':c.status==='withdrawn'?'取り下げ':st>=5?'完了':steps[st];
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>'+esc(c.title)+'</b><span>'+stt+'</span></div>'+(c.status==='withdrawn'||c.status==='done'||c.status==='closed'?'':'<button type="button" class="kebab" id="kbB" aria-label="その他の操作">…</button>')+'</div>'+
     '<div class="arw">'+todo+testBox()+
     '<div class="ctabs"><button type="button" data-ct="v" class="'+(CUR.tab!=='d'?'on':'')+'">応募した専門家（'+bs.length+'）</button><button type="button" data-ct="d" class="'+(CUR.tab==='d'?'on':'')+'">依頼内容</button></div>'+
-    (CUR.tab==='d'?'<div class="sht">'+rows+'</div>'+pics:'<p class="vcnt">'+bs.length+'社／最大5社'+(c.stopBids?'・締め切り済み':'')+'</p>'+vsH)+'</div>');
+    (CUR.tab==='d'?'<div class="sht">'+rows+'</div>'+pics:manyHTML(c,bs)+'<p class="vcnt">'+(bs.filter(bidAct).length?'専門家から'+bs.filter(bidAct).length+'件の応募が届いています':allHeld(bs)?'保留中のやり取りがあります':bs.length?'進行中のやり取りはありません':'応募はまだありません')+'（新しい応募は5社まで）'+(c.stopBids?'・締め切り済み':'')+'</p>'+vsH)+'</div>');
   each('[data-ct]',pane,function(b){b.onclick=function(){CUR.tab=b.dataset.ct;var y=pane.scrollTop;drawCase();pane.scrollTop=y;};});
   each('[data-v]',pane,function(b){b.onclick=function(){openChat(b.dataset.v);};});
   each('[data-rv]',pane,function(b){b.onclick=function(){openReview(bs.filter(function(v){return v.id===b.dataset.rv;})[0]);};});
   var e=$('chgB');if(e)e.onclick=postpone;
   e=$('nowB');if(e)e.onclick=function(){caseOp('resume');};
+  e=$('reEx');if(e)e.onclick=function(){reCxOpen(c.id);};e=$('admB');if(e)e.onclick=function(){inquiry();};
+  e=$('nearB');if(e)e.onclick=function(){this.disabled=true;api('caseNear',{caseId:c.id}).then(function(){toast('近い分野の専門家にも相談しました');openCase(c.id);}).catch(fail);};
+  e=$('manyX');if(e)e.onclick=function(){manySet(c.id,1);var y=pane.scrollTop;drawCase();pane.scrollTop=y;};
   e=$('kbB');if(e)e.onclick=kebab;
   bindTest();
   uPop(c.id,uPhaseOf(c,bs));
@@ -1701,7 +1750,7 @@ function openChat(bidId,back){
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>読み込み中…</b></div></div><div class="msgs" id="vm"></div>');
   api('getChat',{bidId:bidId}).then(function(j){CH=j;CH.back=back;drawChat();}).catch(function(e){fail(e);closePane();});
 }
-function pollChat(){if(!CH||document.visibilityState!=='visible')return;var l=CH.msgs[CH.msgs.length-1];api('getChat',{bidId:CH.bid.id,since:l?l.createdAt:''}).then(function(j){if(j.msgs.length){CH.msgs=CH.msgs.concat(j.msgs);CH.bid=j.bid;drawMsgs();}}).catch(function(){});}
+function pollChat(){if(!CH||document.visibilityState!=='visible')return;var l=CH.msgs[CH.msgs.length-1];api('getChat',{bidId:CH.bid.id,since:l?l.createdAt:''}).then(function(j){var ch=JSON.stringify(j.cost||null)!==JSON.stringify(CH.cost||null)||j.bid.state!==CH.bid.state||j.bid.after!==CH.bid.after;if(j.msgs.length||ch){CH.msgs=CH.msgs.concat(j.msgs);CH.bid=j.bid;CH.cost=j.cost;if(ch){var y=$('vm')?$('vm').scrollTop:0;drawChat();}else drawMsgs();}}).catch(function(){});}
 /* ===== 依頼者のメッセージ：上に依頼の名前と状態、タブ（メッセージ・契約状況・専門家情報・口コミ）（12/7・ミツモア風） ===== */
 function ctLast(t){var r=null;(CH.msgs||[]).forEach(function(m){if(m.type===t)r=m;});return r;}
 function ctPrice(){var e=ctLast('est');if(e&&+(e.body||{}).amt>0){var fa=Number(CH.bid&&CH.bid.amount)||0;if(['won','done'].indexOf(CH.bid&&CH.bid.state)>=0&&fa&&fa!==+e.body.amt)return {k:'最終金額（税込）',t:yen(fa)};return {k:'見積もり（税込）',t:yen(e.body.amt)};}var p=ctLast('prop');if(p&&((p.body||{}).rows||[]).length)return {k:'概算（税込）',t:String(p.body.rows[0][1]||'')+(p.body.rows.length>1?' ほか':'')};return null;}
@@ -1756,10 +1805,10 @@ function photoView(u){openSheet('<img src="'+esc(u)+'" alt="実績の写真" sty
 function drawChat(){
   var v=CH.vendor||{name:'専門家'},s=vstOf(CH.bid)||['',''],closed=s[1]==='off';
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>'+esc((CH.c&&CH.c.title)||v.name)+'</b></div></div>'+ctHead()+vStep()+ctBar()+'<div class="msgs" id="vm"></div><div class="ct-x" id="ctX" hidden></div>'+
-    (CH.readonly?'<div class="lock ro">完了から30日が経過したため、閲覧のみ可能です。<button type="button" class="big" id="reB">別の依頼を相談する</button></div>':closed?(rsRes()==='solved'?'<div class="rs-end"><b>相談で解決したため、終了しました</b><span>成約せずに終了しました。また困ったときは、いつでも相談できます。</span><button type="button" class="big" id="reB">別の依頼を相談する</button></div>':rsRes()==='pass'?'<div class="rs-end"><b>今回は見送りました</b><span>この専門家とのやり取りは終了しました。</span><button type="button" class="big" id="reB">別の依頼を相談する</button></div>':'<div class="lock">このやり取りは終了しました。</div>'):(CH.bid.state==='done'?'<div class="rebar">別のご相談は <button type="button" id="reB">別の依頼を相談する</button>'+(CH.doneDays>=0?'<small>あと'+(30-CH.doneDays)+'日で閲覧のみになります</small>':'')+'</div>':'')+'<div class="tray2" id="vtray" hidden>'+(['chat','prop'].indexOf(CH.bid.state)>=0&&!(CH.c&&CH.c.estOnly==='svy')?'<button type="button" id="trM"><i>💬</i>打ち合わせの希望</button>':'')+'<button type="button" id="trS"><i>📅</i>日程変更</button><label><i>📷</i>写真<input type="file" accept="image/*" id="vimg" hidden></label>'+(CH.bid.state==='won'?'<button type="button" class="red" id="trC"><i>✕</i>キャンセルを依頼</button>':'')+'</div>'+eoBar()+(CH.c&&CH.c.purpose==='相談'&&['chat','prop','fixd','est'].indexOf(CH.bid.state)>=0?'<button type="button" class="rs-lnk" id="rsB">相談で解決したので終了する</button>':'')+'<form class="cmp" id="vf"><button type="button" class="ic plus" id="vpB" aria-label="メニュー" aria-expanded="false">＋</button><input id="tx" placeholder="メッセージを入力" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>'),
+    (CH.readonly?'<div class="lock ro">完了から30日が経過したため、閲覧のみ可能です。<button type="button" class="big" id="reB">別の依頼を相談する</button></div>':rcOf(CH.bid)&&(rcOf(CH.bid).st==='wait'||closed)?rcUHTML():closed?(CH.bid.state==='canceled'?costHTML('u')+(costOpenC('u')?'<div class="tray2" id="vtray" hidden><button type="button" id="trS" hidden>日程変更</button><label><i>📷</i>写真<input type="file" accept="image/*" id="vimg" hidden></label></div><form class="cmp" id="vf"><button type="button" class="ic plus" id="vpB" aria-label="メニュー" aria-expanded="false">＋</button><input id="tx" placeholder="費用について相談する" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>':'')+cxEndHTML():rsRes()==='solved'?'<div class="rs-end"><b>相談で解決したため、終了しました</b><span>成約せずに終了しました。また困ったときは、いつでも相談できます。</span><button type="button" class="big" id="reB">別の依頼を相談する</button></div>':rsRes()==='pass'?'<div class="rs-end"><b>今回は見送りました</b><span>この専門家とのやり取りは終了しました。</span><button type="button" class="big" id="reB">別の依頼を相談する</button></div>':'<div class="lock">このやり取りは終了しました。</div>'):(CH.bid.state==='done'?'<div class="rebar">別のご相談は <button type="button" id="reB">別の依頼を相談する</button>'+(CH.doneDays>=0?'<small>あと'+(30-CH.doneDays)+'日で閲覧のみになります</small>':'')+'</div>':'')+'<div class="tray2" id="vtray" hidden>'+(['chat','prop'].indexOf(CH.bid.state)>=0&&!(CH.c&&CH.c.estOnly==='svy')?'<button type="button" id="trM"><i>💬</i>打ち合わせの希望</button>':'')+'<button type="button" id="trS"><i>📅</i>日程変更</button><label><i>📷</i>写真<input type="file" accept="image/*" id="vimg" hidden></label>'+(CH.bid.state==='won'&&!cxOpen()?'<button type="button" class="red" id="trC"><i>✕</i>キャンセルを依頼</button>':'')+'</div>'+eoBar()+(askEstOk()?'<button type="button" class="big sub2 ae-b" id="aeB">見積もりをお願いする</button>':'')+(afOf(CH.bid).estAsk&&['chat','prop','fixd'].indexOf(CH.bid.state)>=0?'<div class="cx-pin" style="background:#F1F7F3;border-color:#7FB394"><b>見積もりをお願いしました</b>専門家の見積もりを待っています</div>':'')+(CH.c&&CH.c.purpose==='相談'&&['chat','prop','fixd','est'].indexOf(CH.bid.state)>=0?'<button type="button" class="rs-lnk" id="rsB">相談で解決したので終了する</button>':'')+(CH.c&&CH.c.purpose!=='相談'&&['chat','prop','fixd','est'].indexOf(CH.bid.state)>=0&&!afOf(CH.bid).rc?'<button type="button" class="rs-lnk" id="psB">この専門家とは今回は見送る</button>':'')+'<form class="cmp" id="vf"><button type="button" class="ic plus" id="vpB" aria-label="メニュー" aria-expanded="false">＋</button><input id="tx" placeholder="メッセージを入力" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>'),
     CH.back||function(){openCase(CH.c.id);});
   chatT=setInterval(pollChat,8000);
-  drawMsgs();
+  drawMsgs();costBind('u');
   each('[data-ct]',pane,function(b){b.onclick=function(){ctTab(b.dataset.ct);};});$('ctRq').onclick=function(){openCase(CH.c.id);};if(CH.tab&&CH.tab!=='chat')ctTab(CH.tab);
   (function(){var st=CH.bid.state,lr=null;CH.msgs.forEach(function(m){if(m.type==='rep')lr=m;});uPop(CH.c.id,st==='fixd'?3:st==='est'?4:st==='won'&&lr&&!(lr.body||{}).done?6:st==='won'||st==='done'?(seenNo('u_'+CH.c.id+'_5')?5:0):0);})();
   var rb=$('reB');if(rb)rb.onclick=reSheet;
@@ -1819,7 +1868,7 @@ function drawMsgs(){
     if(m.type==='text'||m.type==='img')return '<div class="mg"><span class="wn'+(b.hlp?' hlp':'')+'">'+esc(b.hlp||vn)+'</span><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+esc(b.text||'')+'</div></div>';
     return cardHTML(m);});}).join('');
   box.scrollTop=box.scrollHeight;
-  each('[data-op]',box,function(x){x.onclick=function(){if(x.dataset.op==='no')return noSheet(x.dataset.id);if(x.dataset.op==='schpick'){var sel=box.querySelector('input[name="sc_'+x.dataset.id+'"]:checked');if(!sel)return toast('候補を1つ選択してください');return cardDo(x.dataset.id,'pick',sel.value);}if(x.dataset.op==='schcounter')return wishSheet(x.dataset.id);if(x.dataset.op==='schlater')return laterSheet(x.dataset.id);if(x.dataset.op==='chgok'){var ca=$('cgA_'+x.dataset.id);if(!ca||!ca.checked)return toast('「これとは別に支払うことはありません」にチェックしてください');return cardDo(x.dataset.id,'ok','',{noExtra:1});}if(x.dataset.op==='finpay')return paidSheet(x.dataset.id);if(x.dataset.op==='cxok'&&!confirm('キャンセルを確定しますか？'))return;cardDo(x.dataset.id,x.dataset.op,x.dataset.slot);};});
+  each('[data-op]',box,function(x){x.onclick=function(){if(x.dataset.op==='no')return noSheet(x.dataset.id);if(x.dataset.op==='schpick'){var sel=box.querySelector('input[name="sc_'+x.dataset.id+'"]:checked');if(!sel)return toast('候補を1つ選択してください');return cardDo(x.dataset.id,'pick',sel.value);}if(x.dataset.op==='schcounter')return wishSheet(x.dataset.id);if(x.dataset.op==='schlater')return laterSheet(x.dataset.id);if(x.dataset.op==='chgok'){var ca=$('cgA_'+x.dataset.id);if(!ca||!ca.checked)return toast('「これとは別に支払うことはありません」にチェックしてください');return cardDo(x.dataset.id,'ok','',{noExtra:1});}if(x.dataset.op==='finpay')return paidSheet(x.dataset.id);if(x.dataset.op==='cxok'||x.dataset.op==='cxng'){var cw=box.querySelector('input[name="cw_'+x.dataset.id+'"]:checked');if(!cw)return toast('作業や材料の手配が始まっているかを選んでください');if(x.dataset.op==='cxok'&&!confirm('キャンセルを確定しますか？'))return;return cardDo(x.dataset.id,x.dataset.op,'',{work:cw.value});}cardDo(x.dataset.id,x.dataset.op,x.dataset.slot);};});
   each('[data-rep]',box,function(x){x.onclick=repSheet;});
   each('.pc-no',box,function(x){x.onclick=function(){counter(x.dataset.id);};});
   each('[data-talk]',box,function(x){x.onclick=function(){var t=$('tx');if(t)t.focus();};});
@@ -1828,13 +1877,13 @@ function done(b){return b.done?'<p class="pc-ok">'+esc(b.done)+'</p>':'';}
 function cardHTML(m){var x=m.body||{},id=m.id;
   if(m.type==='prop'){var du=x.dur||30,mk=x.meet||'svy';return '<div class="pc"><div class="pc-h">'+meetName(mk)+'の提案</div>'+(x.rows?gsHTML(x.rows):'')+'<dl><dt>やり方</dt><dd>'+MEET[mk][0]+'（'+MEET[mk][1]+'）</dd>'+(x.place?'<dt>場所</dt><dd>'+esc(x.place)+'</dd>':'')+'<dt>確認事項</dt><dd>'+esc(x.todo)+'</dd><dt>所要時間</dt><dd>約'+du+'分</dd><dt>費用</dt><dd>無料</dd><dt>見積もり</dt><dd>'+esc(x.estDue)+'に届きます</dd></dl>'+
     (x.done?done(x)+(x.url?'<div class="url"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url)+'</a></div><p class="pc-n">時間になったら上のURLを開いてください。</p>':''):'<p class="pc-n">'+(mk==='svy'?'日時が決まったら、ご住所と電話番号をメッセージで専門家にお伝えください。':mk==='face'?'日時が決まったら、電話番号をメッセージで専門家にお伝えください（ご住所は不要です）。':'日時が決まると、会議のURLが表示されます。ご住所・電話番号は伝えなくて大丈夫です。')+'</p><div class="pc-s">ご希望の開始時刻を選択してください（'+du+'分ほど）</div>'+(x.slots||[]).map(function(s){var h0=+s[1].slice(0,2)+(+s[1].slice(3,5))/60,h1=+s[2].slice(0,2)+(+s[2].slice(3,5))/60,stp=du/60,bt=[];for(var h=h0;h+stp<=h1+1e-9;h+=stp)bt.push(('0'+Math.floor(h)).slice(-2)+':'+(h%1?'30':'00'));return '<div class="pc-d">'+esc(s[0])+' '+s[1]+'〜'+s[2]+'</div><div class="pc-t">'+bt.map(function(t){return '<button type="button" data-id="'+id+'" data-op="pick" data-slot="'+esc(s[0]+' '+t)+'">'+t+'</button>';}).join('')+'</div>';}).join('')+'<button type="button" class="pc-no" data-id="'+id+'">都合の合う日時がない（候補を送る）</button>')+'</div>';}
-  if(m.type==='est')return '<div class="pc est"><div class="pc-h">見積もり</div><p class="amt">'+Number(x.amt).toLocaleString()+'<small>円（税込）</small></p>'+estDetailHTML(x)+'<dl><dt>内容</dt><dd>'+esc(x.memo)+'</dd>'+(x.start?'<dt>工期</dt><dd>'+esc(x.start)+(x.end&&x.end!==x.start?' 〜 '+esc(x.end):'（1日）')+'</dd>':'')+(x.span?'<dt>工期の目安</dt><dd>'+esc(x.span)+'</dd>':'')+(x.pay?'<dt>支払いの時期</dt><dd>'+esc(x.pay)+'</dd>':'')+(eoNow()?'':'<dt>有効期限</dt><dd>'+esc(x.due)+'</dd>')+'</dl>'+(eoNow()?(x.done?done(x):'<p class="pc-n">日程は、依頼したあとに専門家が候補を出します。金額の相談はメッセージでどうぞ。専門家が見積もりを修正できます。依頼するときは、下の「この内容で依頼する」を押してください。</p>'):(x.done?done(x):'<p class="pc-n">この金額で依頼すると成約となります</p><div class="pc-b"><button type="button" class="g" data-id="'+id+'" data-op="no">見送る</button><button type="button" data-id="'+id+'" data-op="yes">この内容で依頼する</button></div>'))+'</div>';
+  if(m.type==='est')return '<div class="pc est"><div class="pc-h">見積もり</div><p class="amt">'+Number(x.amt).toLocaleString()+'<small>円（税込）</small></p>'+estDetailHTML(x)+'<dl><dt>内容</dt><dd>'+esc(x.memo)+'</dd>'+(x.start?'<dt>工期</dt><dd>'+esc(x.start)+(x.end&&x.end!==x.start?' 〜 '+esc(x.end):'（1日）')+'</dd>':'')+(x.span?'<dt>工期の目安</dt><dd>'+esc(x.span)+'</dd>':'')+(x.pay?'<dt>支払いの時期</dt><dd>'+esc(x.pay)+'</dd>':'')+(eoNow()||!x.due?'':'<dt>有効期限</dt><dd>'+esc(x.due)+'</dd>')+'</dl>'+(eoNow()?(x.done?done(x):'<p class="pc-n">日程は、依頼したあとに専門家が候補を出します。金額の相談はメッセージでどうぞ。専門家が見積もりを修正できます。依頼するときは、下の「この内容で依頼する」を押してください。</p>'):(x.done?done(x):'<p class="pc-n">この金額で依頼すると成約となります</p><div class="pc-b"><button type="button" class="g" data-id="'+id+'" data-op="no">見送る</button><button type="button" data-id="'+id+'" data-op="yes">この内容で依頼する</button></div>'))+'</div>';
   if(m.type==='aft')return x.who==='u'?'<div class="pc"><div class="pc-h">この見積もりはどうしますか？</div>'+(x.done?done(x):'<label class="rdo mw"><input type="radio" name="aw_'+id+'" value="yes" checked><span><b>この業者に依頼したい</b><small>専門家が正式な見積もりを送ります</small></span></label><label class="rdo mw"><input type="radio" name="aw_'+id+'" value="no"><span><b>今回は依頼しない</b><small>あとから「また頼む」で相談できます</small></span></label><button type="button" class="big" data-want-r="'+id+'" style="background:#E8613C">回答する</button>')+'</div>':'<div class="sys">専門家に、その後の結果を確認しています</div>';
   if(m.type==='chg'){var cad=Number(x.ad||(x.to-x.from)),hA=(x.changes||[]).length>0;return '<div class="pc"><div class="pc-h">'+(hA&&x.per?'金額・期間の変更の申請':x.per?'期間の変更の申請':'金額変更の申請')+(hA&&cad?'（'+(cad<0?'減額':'増額')+'）':'')+'</div>'+(hA?'<p class="amt2"><s>'+yen(x.from)+'</s> → <b>'+yen(x.to)+'</b>（税込）</p><dl><dt>差額</dt><dd>'+(cad?(cad<0?'−':'＋')+yen(Math.abs(cad)):'なし')+'</dd></dl>':'')+chgDetailHTML(x)+(hA&&x.taxes?'<div class="ed-s">変更後の消費税</div>'+eTaxHTML(x.taxes):'')+(x.done?done(x):'<p class="pc-n">承諾すると、この内容に決まります。不明点はメッセージでお問い合わせください。</p>'+(cad<0?'<label class="agr"><input type="checkbox" id="cgA_'+id+'"><span>支払う金額は '+yen(x.to)+'（税込）で、これとは別に専門家へ支払うことはありません</span></label>':'')+'<div class="pc-b"><button type="button" class="g" data-id="'+id+'" data-op="ng">承諾しない</button><button type="button" data-id="'+id+'" data-op="'+(cad<0?'chgok':'ok')+'">承諾する</button></div>')+'</div>';}
   if(m.type==='rep')return '<div class="pc"><div class="pc-h">完了報告</div><dl><dt>完了日</dt><dd>'+esc(x.day)+'</dd><dt>作業内容</dt><dd>'+esc(x.what)+'</dd><dt>最終金額</dt><dd><b>'+yen(x.amt)+'</b>（税込）</dd></dl>'+((x.att||[]).length?'<div class="ed-s">請求書・振込先</div>'+attLinks(x.att):'')+(x.done?done(x):'<p class="pc-n">内容をご確認のうえ、問題がなければ「完了を確認する」を押してください。7日経過すると自動で完了となります。</p><div class="pc-b"><button type="button" class="g" data-id="'+id+'" data-op="notyet">工事は完了していない</button><button type="button" data-id="'+id+'" data-op="finpay">完了を確認する</button></div>')+'</div>';
-  if(m.type==='sch')return '<div class="pc"><div class="pc-h">初回の着工日の候補</div><p class="pc-n" style="margin-top:0">1つ選択してください。2日目以降の作業日はメッセージでご相談ください</p>'+(x.cands||[]).map(function(k,i){return '<label class="rdo"><input type="radio" name="sc_'+id+'" value="'+i+'"'+(x.done?' disabled':'')+'><span><b>'+esc(k.start+' '+k.time)+'</b><br>完了予定 '+esc(k.end)+'<br><em>立ち会い：'+esc(k.tachi+(k.tachiNote?'（'+k.tachiNote+'）':''))+'</em></span></label>';}).join('')+(x.msg?'<p class="pc-m">'+esc(x.msg)+'</p>':'')+
+  if(m.type==='sch')return '<div class="pc"><div class="pc-h">初回の着工日の候補</div><p class="pc-n" style="margin-top:0">1つ選択してください。2日目以降の作業日はメッセージでご相談ください</p>'+(x.cands||[]).map(function(k,i){return '<label class="rdo'+(candPastC(k)?' past':'')+'"><input type="radio" name="sc_'+id+'" value="'+i+'"'+(x.done||candPastC(k)?' disabled':'')+'><span><b>'+esc(k.start+' '+k.time)+'</b>'+(candPastC(k)&&!x.done?'<small class="pastn">この日時は選べません（過ぎた日時、または打ち合わせより前）</small>':'')+'<br>完了予定 '+esc(k.end)+'<br><em>立ち会い：'+esc(k.tachi+(k.tachiNote?'（'+k.tachiNote+'）':''))+'</em></span></label>';}).join('')+(x.msg?'<p class="pc-m">'+esc(x.msg)+'</p>':'')+
     (x.done?done(x):(x.later?'<p class="pc-n">'+esc(x.later.md)+' までに返答予定</p>':'')+'<div class="pc-v"><button type="button" data-id="'+id+'" data-op="schpick">この日程で確定</button><button type="button" class="w" data-id="'+id+'" data-op="schcounter">別の日程を希望</button>'+(x.later?'':'<button type="button" class="g" data-id="'+id+'" data-op="schlater">未定</button>')+'</div>')+'</div>';
-  if(m.type==='cxa'){var wait=(x.kind==='other'||x.kind==='nocontact')&&!x.done;return '<div class="pc'+(wait?' alert':'')+'"><div class="pc-h">専門家からキャンセル申請が届きました</div>'+(wait?'<span class="tmx">'+esc(x.due)+'まで</span>':'')+'<dl><dt>専門家の申告</dt><dd>'+esc(x.kindText)+'</dd>'+(wait?'<dt>確定日時</dt><dd>'+esc(x.due)+'<br><small>この日時までに返答がない場合、キャンセルが確定します</small></dd>':'')+'</dl>'+(x.done?done(x):(wait?'<div class="pc-v"><button type="button" data-id="'+id+'" data-op="cxok">キャンセルに同意する</button><button type="button" class="w" data-id="'+id+'" data-op="cxng">キャンセルに同意しない</button></div>':''))+'<button type="button" class="rept" data-rep="1">専門家が対応しない場合は運営へ報告</button></div>';}
+  if(m.type==='cxa'){var wait=(x.kind==='other'||x.kind==='nocontact')&&!x.done;return '<div class="pc'+(wait?' alert':'')+'"><div class="pc-h">専門家からキャンセル申請が届きました</div>'+(wait?'<span class="tmx">'+esc(x.due)+'まで</span>':'')+'<dl><dt>専門家の申告</dt><dd>'+esc(x.kindText)+'</dd>'+(wait?'<dt>回答期限</dt><dd>'+esc(x.due)+'<br><small>'+(x.adm?'回答がないまま5日たったため、運営に確認を依頼しました':x.workA==='no'?'回答がないまま'+esc(x.auto||'')+'になると、キャンセルが確定します':'回答がないまま'+esc(x.auto||'')+'になると、運営に確認を依頼します')+'</small></dd>':'')+'</dl>'+(x.done?done(x):(wait?workQ('cw_'+id)+'<div class="pc-v"><button type="button" data-id="'+id+'" data-op="cxok">キャンセルに同意する</button><button type="button" class="w" data-id="'+id+'" data-op="cxng">キャンセルに同意しない</button></div>':''))+'<button type="button" class="rept" data-rep="1">専門家が対応しない場合は運営へ報告</button></div>';}
   if(m.type==='visit')return '<div class="pc"><div class="pc-h">現地調査の結果</div>'+(x.done?done(x):'<div class="pc-b" style="flex-wrap:wrap">'+['予定どおり訪問があった','遅れて訪問があった','訪問がなかった'].map(function(o){return '<button type="button" class="g" data-id="'+id+'" data-op="'+o+'">'+o+'</button>';}).join('')+'</div>')+'</div>';
   return '';}
 /* 完了の確認：実際に支払った（支払う）金額を聞く（12/17） */
@@ -1847,11 +1896,74 @@ function aftTask(){var m=(PC2.msgs||[]).filter(function(m){return m.type==='aft'
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-aftno],[data-aftest]');if(!a||!PC2)return;e.preventDefault();if(a.dataset.aftest)return estForm(true);
   if(!confirm('「見送り」と報告しますか？ この依頼はこれで終了します。'))return;api('afterReport',{bidId:PC2.bid.id,op:'no'}).then(function(j){PC2.msgs=j.msgs;PC2.bid=j.bid;drawPro();toast('報告しました');}).catch(fail);},true);
 /* 相談で解決（12/19）：相談希望の依頼は、成約の前でも終了できる。理由は「相談で解決」「今回は見送り」 */
+/* キャンセルの申請中（12/20）：未解決の申請は1件だけ。申請中は申請ボタンを出さず、返答待ちと期限を出す */
+function cxOpenMsg(){var r=null;(CH.msgs||[]).forEach(function(m){if((m.type==='cxr'||m.type==='cxa')&&!(m.body||{}).done)r=m;});return r;}
+function cxOpen(){return !!cxOpenMsg();}
+function cxPin(){var m=cxOpenMsg();if(!m||CH.bid.state!=='won')return '';var b=m.body||{};return '<div class="cx-pin">'+(m.type==='cxr'?'<b>キャンセルを依頼中です</b>専門家の返答を待っています'+(b.due?'（期限 '+esc(b.due)+'）':''):'<b>専門家からキャンセルの申請が届いています</b>上のカードから回答してください'+(b.due?'（期限 '+esc(b.due)+'）':''))+'</div>';}
+function afOf(b){try{var a=b&&b.after;return typeof a==='string'?JSON.parse(a||'{}'):(a||{});}catch(e){return {};}}
+function askEstOk(){var a=afOf(CH.bid);return CH.c&&['chat','prop','fixd'].indexOf(CH.bid.state)>=0&&!a.estAsk&&(CH.c.purpose==='相談'||a.met)&&!(CH.msgs||[]).some(function(m){return m.type==='est';});} // 相談・調査のあと、書き直さずに見積もりを頼める（12/20）
+document.addEventListener('click',function(e){if(!(e.target&&e.target.id==='aeB'))return;var b=e.target;b.disabled=true;api('askEst',{bidId:CH.bid.id}).then(function(j){CH.msgs=j.msgs;CH.bid=j.bid;if(j.c)CH.c=j.c;drawChat();toast('見積もりをお願いしました');}).catch(function(x){b.disabled=false;fail(x);});});
+function candPastC(k){var y=String(k&&k.startYmd||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(y))return false;var td=ymd(new Date());if(y<td)return true;var mY=CH&&CH.bid?String(afOf(CH.bid).meetYmd||''):'';if(mY&&y<mY)return true;if(y>td)return false;var h=parseInt(String(k.time||''),10);return !isNaN(h)&&new Date().getHours()>=h;} // 12/20：過ぎた候補は選べない
+function cxEndHTML(){var a=afOf(CH.bid),w=a.cxWho||'';return '<div class="rs-end"><b>キャンセルになりました'+(w?'（'+esc(w)+'）':'')+'</b><span>同じ内容で、ほかの専門家に頼み直せます。内容は送る前に確認・修正できます。</span><button type="button" class="big" id="reCx">再依頼する</button><button type="button" class="big sub2" id="cxClose">閉じる</button>'+(w!=='専門家の都合'?'<button type="button" class="rs-lnk" id="reB">この専門家に別の依頼を相談する</button>':'')+'</div>';}
+document.addEventListener('click',function(e){var id=e.target&&e.target.id;if(id==='cxClose'){closePane();refresh();}if(id==='reCx')reCxOpen();});
+
+/* ===== 12/20：キャンセル後の費用の確認（依頼者・専門家の共通）。アプリは記録するだけで、誰が払うかは決めない ===== */
+var FIXT={amt:'金額',method:'支払い方法',due:'支払期限',pay:'支払いの申告の取り消し',memo:'メモ'};
+var COSTEV={cost_start:'費用の確認が始まりました',cost_prop:'費用の内容を提案',cost_agree:'合意',cost_reject:'提案に合意しない',cost_paid:'「支払いました」',cost_recv:'「受け取りました」',cost_notrecv:'「まだ受け取りを確認できていません」',cost_admin:'運営に相談',fix_req:'訂正を申請',fix_memo:'メモを訂正',fix_ok:'訂正を承認',fix_ng:'訂正を承認しない'};
+function ymdJ(y){var m=String(y||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Number(m[2])+'月'+Number(m[3])+'日':'';}
+function costTxt(p){if(!p.amt)return '費用なし（0円）';return yen(p.amt)+'・'+(p.payer==='u'?'依頼者が支払う':'専門家が支払う')+'・'+p.method+'・期限 '+ymdJ(p.due);}
+function costSt(sd){var o=sd==='u'?CH:PC2;return o&&o.cost;}
+function costOpenC(sd){var k=costSt(sd);return !!(k&&(k.st==='talk'||k.st==='agreed'));}
+function costHTML(sd){var k=costSt(sd);if(!k)return '';var me=sd,ag=k.ag||{},pp=k.pp,fx=k.fx,pay=ag.payer,nm=function(w){return w==='u'?'依頼者':'専門家';},h='<div class="cst" id="cst"><div class="cst-h"><b>費用の確認</b><span class="cst-s">'+esc(k.label||'')+'</span></div>';
+  if(ag.ok&&k.st!=='talk')h+='<dl class="cst-d">'+(ag.amt?'<dt>金額</dt><dd>'+yen(ag.amt)+'</dd><dt>支払う人</dt><dd>'+nm(ag.payer)+'</dd><dt>支払い方法</dt><dd>'+esc(ag.method)+'</dd><dt>支払期限</dt><dd>'+esc(ymdJ(ag.due))+'</dd>':'<dt>金額</dt><dd>費用なし</dd>')+(ag.memo?'<dt>メモ</dt><dd>'+esc(ag.memo)+'</dd>':'')+'</dl>';
+  if(k.st==='none'&&!ag.ok)h+='<p class="cst-n">双方とも「作業や材料の手配は始まっていない」と答えたため、費用はありません。</p>';
+  if(k.st==='talk'){if(pp)h+='<div class="cst-pp"><b>'+nm(pp.by)+'からの提案</b><span>'+esc(costTxt(pp))+'</span>'+(pp.memo?'<small>'+esc(pp.memo)+'</small>':'')+'</div>'+(pp.by===me?'<p class="cst-n">相手の回答を待っています</p>':'<div class="cst-b"><button type="button" data-co="agree">この内容で合意する</button><button type="button" class="w" data-co="reject">合意しない</button></div>');
+    else h+='<p class="cst-n">費用が発生している場合は、メッセージで相談し、金額・支払い方法・支払期限を提案してください。費用がない場合は、0円で提案すると「費用なし」になります。</p><div class="cst-b"><button type="button" data-co="prop">費用の内容を提案する</button></div>';}
+  if(k.st==='agreed'){if(!ag.payAt)h+=pay===me?'<p class="cst-n">支払いが済んだら押してください</p><div class="cst-b"><button type="button" data-co="paid">支払いました</button></div>':'<p class="cst-n">'+nm(pay)+'の支払いを待っています</p>';
+    else h+=pay===me?'<p class="cst-n">受け取りの確認を待っています（'+mdhm(ag.payAt)+'に「支払いました」と申告）</p>':'<p class="cst-n">'+nm(pay)+'から「支払いました」と申告がありました（'+mdhm(ag.payAt)+'）</p><div class="cst-b"><button type="button" data-co="recv">受け取りました</button><button type="button" class="w" data-co="notrecv">まだ受け取りを確認できていません</button></div>';
+    if(fx)h+='<div class="cst-pp"><b>訂正の申請（'+nm(fx.by)+'）</b><span>'+esc(FIXT[fx.field]||'')+(fx.field==='pay'?'':'：'+esc(fx.field==='amt'?yen(fx.value):fx.field==='due'?ymdJ(fx.value):fx.value))+'</span><small>理由：'+esc(fx.why)+'</small></div>'+(fx.by===me?'<p class="cst-n">相手の承認を待っています</p>':'<div class="cst-b"><button type="button" data-co="fixok">承認する</button><button type="button" class="w" data-co="fixng">承認しない</button></div>');
+    else h+='<button type="button" class="rs-lnk" data-co="fix">内容を訂正する</button>';}
+  if(k.st==='talk'||k.st==='agreed')h+='<button type="button" class="rs-lnk" data-co="admin">運営に相談する</button>';
+  if((k.log||[]).length)h+='<details class="cst-l"><summary>記録（'+k.log.length+'件）</summary>'+k.log.map(function(e){return '<div><span>'+mdhm(e.at)+'</span>'+esc((e.by==='u'?'依頼者：':e.by==='v'?'専門家：':'')+(COSTEV[e.type]||''))+'</div>';}).join('')+'</details>';
+  return h+'</div>';}
+function costDo(sd,d){d.bidId=(sd==='u'?CH:PC2).bid.id;return api(sd==='u'?'costOp':'proCostOp',d).then(function(j){closeSheet();if(sd==='u'){CH.msgs=j.msgs;CH.bid=j.bid;CH.cost=j.cost;drawChat();}else{PC2.msgs=j.msgs;PC2.bid=j.bid;PC2.cost=j.cost;drawPro();}}).catch(function(e){fail(e);});}
+function costBind(sd){each('[data-co]',pane,function(b){b.onclick=function(){var op=b.dataset.co;
+  if(op==='prop'){openSheet('<h3>費用の内容を提案する</h3><p class="sp s2">相手が合意すると確定します。費用がない場合は0円にしてください。</p><form class="fm" id="cpF"><label for="cpA">金額（税込・円）</label><input id="cpA" type="number" min="0" step="1" inputmode="numeric" placeholder="例：12000"><div id="cpX"><div class="lab">支払う人</div><div class="wq"><label class="rdo"><input type="radio" name="cpP" value="u"><span>依頼者が支払う</span></label><label class="rdo"><input type="radio" name="cpP" value="v"><span>専門家が支払う</span></label></div><label for="cpM">支払い方法</label><select id="cpM"><option value="">選んでください</option><option>振り込み</option><option>現金</option><option>その他</option></select><label for="cpD">支払期限</label><input id="cpD" type="date" min="'+ymd(new Date())+'"></div><label for="cpN">メモ（任意）</label><textarea id="cpN" rows="2" maxlength="300" placeholder="例：取り寄せた部材の代金"></textarea><p class="err" id="cpE" hidden></p><button class="big" type="submit">提案する</button></form>');
+    var vis=function(){$('cpX').hidden=$('cpA').value!==''&&Number($('cpA').value)===0;};$('cpA').oninput=vis;
+    $('cpF').onsubmit=function(ev){ev.preventDefault();var a=$('cpA').value,E=$('cpE');if(a===''){E.textContent='金額を入力してください';E.hidden=false;return;}var p=sheet.querySelector('input[name=cpP]:checked');costDo(sd,{op:'prop',amt:Number(a),payer:p?p.value:'',method:$('cpM').value,due:$('cpD').value,memo:$('cpN').value.trim()});};return;}
+  if(op==='reject'||op==='fixng'||op==='admin'){var tl={reject:['提案に合意しない','合意しない理由'],fixng:['訂正を承認しない','承認しない理由'],admin:['運営に相談する','相談したい内容']}[op];
+    openSheet('<h3>'+tl[0]+'</h3><form class="fm" id="crF"><label for="crT">'+tl[1]+' <em class="rq">必須</em></label><textarea id="crT" rows="3" maxlength="500"></textarea><button class="big" type="submit">送信</button></form>');
+    $('crF').onsubmit=function(ev){ev.preventDefault();var t=$('crT').value.trim();if(!t)return toast(tl[1]+'を入力してください');costDo(sd,op==='admin'?{op:op,text:t}:{op:op,why:t});};return;}
+  if(op==='fix'){openSheet('<h3>内容を訂正する</h3><p class="sp s2">メモの訂正は、相手に知らせるだけで反映されます。金額・支払い方法・支払期限・支払いの申告の訂正は、相手の承認が必要です。元の記録は残ります。</p><form class="fm" id="fxF"><label for="fxK">訂正する項目</label><select id="fxK"><option value="amt">金額</option><option value="method">支払い方法</option><option value="due">支払期限</option><option value="pay">「支払いました」の申告を取り消す</option><option value="memo">メモ</option></select><label for="fxV" id="fxL">新しい内容</label><input id="fxV"><label for="fxW">訂正の理由 <em class="rq">必須</em></label><textarea id="fxW" rows="2" maxlength="300"></textarea><button class="big" type="submit">訂正する</button></form>');
+    var fv=function(){var k=$('fxK').value,v=$('fxV');$('fxL').hidden=v.hidden=k==='pay';v.type=k==='amt'?'number':k==='due'?'date':'text';v.value='';v.placeholder=k==='method'?'振り込み・現金・その他':'';};$('fxK').onchange=fv;fv();
+    $('fxF').onsubmit=function(ev){ev.preventDefault();var w=$('fxW').value.trim();if(!w)return toast('訂正の理由を入力してください');costDo(sd,{op:'fix',field:$('fxK').value,value:$('fxV').value.trim(),why:w});};return;}
+  if(op==='paid'&&!confirm('「支払いました」と申告しますか？'))return;
+  if(op==='recv'&&!confirm('受け取りを確認しましたか？ 支払い完了になります'))return;
+  costDo(sd,{op:op});};});}
+/* 再相談の承諾待ち（専門家）・辞退やお返事なしの後（依頼者） */
+function rcOf(x){return afP(x).rc||null;}
+function rcVHTML(){var rc=rcOf(PC2.bid);if(!rc||rc.st!=='wait')return '';return '<div class="rcw"><b>以前の依頼者から、別の依頼の相談です</b><span>72時間以内に、相談を受けるかどうかをお返事ください。お受けできない場合も、評価には影響しません。</span><div class="cst-b"><button type="button" id="rcOk">相談を受ける</button><button type="button" class="w" id="rcNo">今回は辞退する</button></div></div>';}
+function rcVBind(){var e=$('rcOk'),f=$('rcNo');var go=function(op){api('rcAns',{bidId:PC2.bid.id,op:op}).then(function(j){PC2.msgs=j.msgs;PC2.bid=j.bid;drawPro();toast(op==='ok'?'相談を受けました':'辞退しました');}).catch(fail);};if(e)e.onclick=function(){go('ok');};if(f)f.onclick=function(){if(confirm('今回は辞退しますか？'))go('no');};}
+function rcUHTML(){var rc=rcOf(CH.bid);if(!rc)return '';if(rc.st==='wait')return '<div class="rs-end"><b>専門家のお返事を待っています</b><span>72時間以内に、相談を受けるかどうかのお返事が届きます。</span></div>';
+  if(rc.st==='no'||rc.st==='timeout')return '<div class="rs-end"><b>'+(rc.st==='no'?'今回はお受けできないとのお返事でした':'今回は専門家からのお返事がありませんでした')+'</b><span>ほかの専門家にも相談してみませんか？</span><button type="button" class="big" id="rcRe">条件を見直して再依頼する</button></div>';return '';}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='rcRe'&&CH&&CH.c)reCxOpen(CH.c.id);});
+/* 再依頼（12/20）：前の内容を確認フォームに入れる。キャンセルした業者は除き、前回やり取りした業者は選んだ人だけに知らせる */
+function reCxOpen(caseId){api('rePrep',caseId?{caseId:caseId}:{bidId:CH.bid.id}).then(function(j){var sh=j.sheet,photos=[];sh.conds=[];sh.photoNote=1; // 12/20：前の相談先を引き継ぐ・写真は引き継げないことを書く
+  openSheet('<h3>再依頼の内容を確認</h3><p class="sp s2">前の依頼の内容を入れてあります。直したいところがあれば直してから送ってください。'+(caseId?'':'キャンセルになった専門家には届きません。')+'</p><form class="fm" id="hcF">'+hcHTML(sh,{})+(j.prev.length?'<div class="pc-rt"><div class="rt-h" style="font-size:15px">前回やり取りした専門家にも知らせる<span class="rt-mul">複数選択可</span></div>'+j.prev.map(function(v){return '<label class="rt-ck'+(v.deep?' on':'')+'"><input type="checkbox" class="rcInv" value="'+esc(v.userId)+'"'+(v.deep?' checked':'')+'><span><b>'+esc(v.name)+'</b><small>'+(v.deep?'見積もり・打ち合わせまで進んでいた専門家です':'前回応募した専門家です')+'</small></span></label>';}).join('')+'</div>':'')+'</form>');
+  var f=hcBind(sh,{},photos,3);each('.rcInv',sheet,function(x){x.onchange=function(){x.closest('.rt-ck').classList.toggle('on',x.checked);};});
+  $('hcF').onsubmit=function(ev){ev.preventDefault();var v=f.read();if(!v)return;var b=$('hcB');b.disabled=true;b.textContent='送信中…';
+    var inv=[].slice.call(document.querySelectorAll('.rcInv:checked')).map(function(x){return x.value;});if(!v.picks.length&&sh.item)v.picks=[sh.item];
+    hcSend(v,photos,'',{prevCase:j.caseId,inv:inv}).then(function(r){closeSheet();refresh();if(r.draft)return routePane(r.caseId,v.sheet.title);closePane();toast('再依頼を受け付けました');setTimeout(function(){openCase(r.caseId);},600);})
+      .catch(function(x){$('hcE').textContent=x.message;$('hcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};}).catch(fail);}
 function rsRes(){try{var a=CH.bid.after;a=typeof a==='string'?JSON.parse(a||'{}'):(a||{});return a.res||'';}catch(e){return '';}}
 function rsSheet(){openSheet('<h3>相談で解決したので終了しますか？</h3><p class="sp s2">この専門家とのやり取りを、成約せずに終了します。費用はかかりません。専門家にもお知らせが届きます。</p><div class="hc-p"><label class="hc-po on"><input type="radio" name="rsW" value="solved" checked><b>相談で解決しました</b></label><label class="hc-po"><input type="radio" name="rsW" value="pass"><b>今回は見送ります</b></label></div><p class="pfh">「相談で解決しました」を選ぶと、この依頼そのものを終了します。「今回は見送ります」は、この専門家とのやり取りだけを終了します。</p><button type="button" class="big" id="rsGo">終了する</button><button type="button" class="big sub2" id="rsNo">やめる</button>');
   each('input[name=rsW]',sheet,function(x){x.onchange=function(){each('.hc-po',sheet,function(l){l.classList.toggle('on',l.querySelector('input').checked);});};});
   $('rsNo').onclick=closeSheet;$('rsGo').onclick=function(){var w=sheet.querySelector('input[name=rsW]:checked').value,b=$('rsGo');b.disabled=true;api('resolveBid',{bidId:CH.bid.id,why:w}).then(function(j){closeSheet();toast(w==='solved'?'相談で解決したため、終了しました':'今回は見送りました');refresh();openChat(CH.bid.id);}).catch(function(e){b.disabled=false;fail(e);});};}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='rsB')rsSheet();});
+/* 12/20：「今回は見送る」（どの依頼でも）：この専門家とのやり取りだけを終える */
+function psSheet(){openSheet('<h3>この専門家とは今回は見送りますか？</h3><p class="sp s2">この専門家とのやり取りを終了します。ほかの専門家とのやり取りは続きます。専門家には見送りのお知らせだけが届きます。</p><button type="button" class="big" id="psGo">今回は見送る</button><button type="button" class="big sub2" id="psNo">やめる</button>');
+  $('psNo').onclick=closeSheet;$('psGo').onclick=function(){var b=$('psGo');b.disabled=true;api('resolveBid',{bidId:CH.bid.id,why:'pass'}).then(function(){closeSheet();toast('今回は見送りました');refresh();openChat(CH.bid.id);}).catch(function(e){b.disabled=false;fail(e);});};}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='psB')psSheet();});
 /* 見積もりだけ・現地調査だけ：最新の見積もりがあれば、入力欄の上に「この内容で依頼する」を常に出す（12/19） */
 function eoBar(){if(!eoNow()||CH.bid.state!=='est')return '';var m=(CH.msgs||[]).filter(function(m){return m.type==='est'&&!(m.body||{}).done;}).pop();if(!m)return '';
   return '<div class="eobar"><span>見積もり <b>'+Number(m.body.amt||0).toLocaleString()+'円</b>（税込）</span><button type="button" data-id="'+m.id+'" data-op="yes">この内容で依頼する</button></div>';}
@@ -1861,13 +1973,20 @@ function eoNow(){var e=CH&&CH.c&&CH.c.estOnly;return !!e&&!!CH.bid&&['won','done
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-re]');if(!a||!CH)return;e.preventDefault();reSheet();},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-prev]');if(!a)return;e.preventDefault();var id=a.getAttribute('data-prev');if(MODE==='pro'&&typeof openPro==='function'&&PC2)openPro(id);else openChat(id);},true);
 function prevLink(x){return x&&x.prev?'<button type="button" class="prevl" data-prev="'+esc(x.prev)+'">以前の相談はこちら ›</button>':'';}
-function wantDo(op){if(op==='yes'&&!confirm('この専門家に依頼したいことを伝えますか？ 専門家が日程を入れた正式な見積もりを送ります。'))return;api('wantVendor',{bidId:CH.bid.id,op:op}).then(function(j){CH.msgs=j.msgs;CH.bid=j.bid;drawChat();toast(op==='yes'?'専門家に伝えました':'回答しました');}).catch(fail);}
+function wantDo(op){if(op==='yes'&&!confirm('この専門家に依頼したいことを伝えますか？ 専門家が日程を入れた正式な見積もりを送ります。'))return;api('wantVendor',{bidId:CH.bid.id,op:op}).then(function(j){CH.msgs=j.msgs;CH.bid=j.bid;if(j.c)CH.c=j.c;drawChat();toast(op==='yes'?'専門家に伝えました':'回答しました');}).catch(fail);}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-want],[data-want-r]');if(!a||!CH)return;e.preventDefault();if(a.dataset.want)return wantDo(a.dataset.want);var v=(document.querySelector('input[name="aw_'+a.dataset.wantR+'"]:checked')||{}).value;if(v)wantDo(v);},true);
+var PAY_T='お支払いは、作業の完了後に、専門家から届く請求書・振込先にしたがって専門家へ直接お支払いください。依頼者がまち頼に払う料金はありません。';
+var CX_T='成約後のキャンセルには、原則として双方の同意が必要です。申請から5日間、相手の回答がない場合、作業や材料の手配が始まっていなければキャンセルが確定します。すでに始まっている場合や状況が不明な場合は、運営に確認を依頼します。発生した費用については、双方でご相談ください。';
+function agreeSheet(id,slot){var m=(CH.msgs||[]).filter(function(x){return x.id===id;})[0],x=(m&&m.body)||{};
+  openSheet('<h3>この内容で依頼しますか？</h3><p class="sp s2">依頼すると成約になります。ほかの専門家には「他社で決定」とお知らせします。</p><div class="ag-t"><dl><dt>金額</dt><dd><b>'+Number(x.amt||0).toLocaleString()+'円</b>（税込）</dd><dt>作業の内容</dt><dd>'+esc(x.memo||'見積もりのとおり')+'</dd><dt>期間</dt><dd>'+(x.start?esc(x.start)+(x.end&&x.end!==x.start?' 〜 '+esc(x.end):'（1日）'):x.span?esc(x.span):'未定（依頼したあとに専門家と決めます）')+'</dd><dt>支払い</dt><dd>'+esc(x.pay||'')+(x.pay?'<br>':'')+PAY_T+'</dd><dt>取りやめ</dt><dd>'+CX_T+'</dd></dl></div><label class="ag-ok"><input type="checkbox" id="agC"><span>上の内容を確認しました</span></label><button type="button" class="big" id="agGo" disabled>この内容で依頼する</button><button type="button" class="big sub2" id="agNo">やめる</button>');
+  $('agC').onchange=function(){$('agGo').disabled=!this.checked;};$('agNo').onclick=closeSheet;$('agGo').onclick=function(){closeSheet();cardDo(id,'yes',slot,{agreed:1});};}
 function cardDo(id,op,slot,ext){
-  if(op==='yes'&&!confirm('この内容で依頼しますか？ 他の専門家には「他社で決定」と通知されます。'))return;
+  if(op==='yes'&&!ext)return agreeSheet(id,slot); // 12/20：承認の前に、金額・作業・期間・支払い・取りやめの条件を確かめる
   var d={bidId:CH.bid.id,msgId:id,op:op,slot:slot||''};if(ext)Object.keys(ext).forEach(function(k){d[k]=ext[k];});
-  api('cardAction',d).then(function(j){CH.msgs=j.msgs;CH.bid=j.bid;drawChat();if(op==='訪問がなかった')visitNoShow();}).catch(fail);}
+  api('cardAction',d).then(function(j){CH.msgs=j.msgs;CH.bid=j.bid;if(j.c)CH.c=j.c;drawChat();if(op==='訪問がなかった')visitNoShow();}).catch(fail);}
 function schPin(ms,st){if(['canceled','lost','other','declined','expired'].indexOf(st)>=0)return '';var f=null;(ms||[]).forEach(function(m){var b=m.body||{};if(b.fixed)f=b.fixed;});return f?'<div class="pin2"><b>初回の着工日 '+esc(f.start+' '+f.time)+'</b><br>完了予定 '+esc(f.end)+(f.tachi?'／立ち会い：'+esc(f.tachi+(f.tachiNote?'（'+f.tachiNote+'）':'')):'')+'</div>':'';}
+/* 12/20：キャンセルのとき、申請する側・回答する側の両方に聞く */
+function workQ(nm){return '<div class="lab" style="margin-top:10px">すでに作業や材料の手配は始まっていますか？ <em class="rq">必須</em></div><div class="wq">'+[['yes','はい'],['no','いいえ'],['unk','わからない']].map(function(o){return '<label class="rdo"><input type="radio" name="'+nm+'" value="'+o[0]+'"><span>'+o[1]+'</span></label>';}).join('')+'</div>';}
 function rdoList(name,opts){return opts.map(function(o){return '<label class="rdo"><input type="radio" name="'+name+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>';}).join('');}
 function noSheet(id){openSheet('<h3>見送りの理由</h3><p class="sp s2">専門家には見送りの通知のみ届き、理由は表示されません。</p>'+rdoList('nr',['金額が予算と合わなかった','内容が希望と違った','他の専門家に依頼したい','今回は依頼しない','その他'])+'<textarea id="nrM" rows="2" placeholder="見送りの理由（任意）"></textarea><button type="button" class="big" id="nrS" disabled>送信</button>');
   each('input[name=nr]',sheet,function(r){r.onchange=function(){$('nrS').disabled=false;};});
@@ -1878,12 +1997,12 @@ function wishSheet(id){var n=1;openSheet('<h3>希望の日程を教えてくだ�
   $('wsS').onclick=function(){var ws=[];each('.wsr',sheet,function(r){var d=r.querySelector('.wd').value;if(d)ws.push({date:mdW(d),ymd:d,slot:r.querySelector('.ws').value});});if(!ws.length)return toast('日付を入力してください');closeSheet();cardDo(id,'counter','',{wishes:ws,msg:$('wsM').value.trim()});};}
 function laterSheet(id){var ds=[];for(var i=1;i<=7;i++)ds.push(ymd(new Date(Date.now()+i*864e5)));openSheet('<h3>いつまでに返答できますか？</h3><p class="sp s2">選択した日に再度お知らせします。専門家にも、この日までに返答がある旨を通知します。「未定」は1回のみ選択できます。</p><div class="days">'+ds.map(function(d,i){return '<button type="button" data-d="'+d+'">'+(i===0?'明日':mdW(d))+'</button>';}).join('')+'</div>');
   each('.days button',sheet,function(b){b.onclick=function(){closeSheet();cardDo(id,'later','',{until:b.dataset.d});};});}
-function cxReqSheet(){openSheet('<h3>キャンセルを依頼</h3><p class="sp s2">専門家にキャンセルの希望を伝えます。専門家がアプリで申請すると、キャンセルが確定します。</p><div class="lab">キャンセル理由</div>'+rdoList('cr',['日程の都合がつかなくなった','他の方法で解決した','費用の都合','その他'])+'<textarea id="crM" rows="2" placeholder="キャンセル理由（任意）"></textarea><p class="warn" style="margin:6px 0">見積もりの条件により、専門家からキャンセル料を請求される場合があります。請求・支払いは専門家との間で行います。</p><button type="button" class="big" id="crS" disabled>送信</button>');
-  each('input[name=cr]',sheet,function(r){r.onchange=function(){$('crS').disabled=false;};});
-  $('crS').onclick=function(){var r=sheet.querySelector('input[name=cr]:checked');if(!r)return;this.disabled=true;api('cxReq',{bidId:CH.bid.id,reason:r.value,memo:$('crM').value.trim()}).then(function(j){closeSheet();CH.msgs=j.msgs;CH.bid=j.bid;drawChat();toast('専門家にキャンセルを依頼しました');}).catch(function(e){closeSheet();fail(e);});};}
+function cxReqSheet(){openSheet('<h3>キャンセルを依頼</h3><p class="sp s2">専門家にキャンセルの希望を伝えます。専門家が同意すると、キャンセルが確定します。</p><div class="lab">キャンセル理由</div>'+rdoList('cr',['日程の都合がつかなくなった','他の方法で解決した','費用の都合','その他'])+'<textarea id="crM" rows="2" placeholder="キャンセル理由（任意）"></textarea>'+workQ('crW')+'<p class="warn" style="margin:6px 0">見積もりの条件により、専門家からキャンセル料を請求される場合があります。請求・支払いは専門家との間で行います。</p><button type="button" class="big" id="crS" disabled>送信</button>');
+  var ck=function(){$('crS').disabled=!(sheet.querySelector('input[name=cr]:checked')&&sheet.querySelector('input[name=crW]:checked'));};each('input[name=cr],input[name=crW]',sheet,function(r){r.onchange=ck;});
+  $('crS').onclick=function(){var r=sheet.querySelector('input[name=cr]:checked'),w=sheet.querySelector('input[name=crW]:checked');if(!r||!w)return;this.disabled=true;api('cxReq',{bidId:CH.bid.id,reason:r.value,memo:$('crM').value.trim(),work:w.value}).then(function(j){closeSheet();CH.msgs=j.msgs;CH.bid=j.bid;if(j.c)CH.c=j.c;drawChat();toast('専門家にキャンセルを依頼しました');}).catch(function(e){closeSheet();fail(e);});};}
 function repSheet(){openSheet('<h3>運営へ報告</h3><p class="sp s2">専門家がキャンセルや連絡に対応しないときにお使いください。運営が1営業日以内にご連絡します。</p><label class="lab">状況（任意）</label><textarea id="rpT" rows="3"></textarea><button type="button" class="big" id="rpS">送信</button>');
   $('rpS').onclick=function(){api('cxReport',{bidId:CH.bid.id,text:$('rpT').value.trim()}).then(function(){closeSheet();toast('運営に報告しました');}).catch(fail);};}
-function reSheet(){var vn=(CH.vendor||{}).name||'専門家';openSheet('<h3>'+esc(vn)+'に別の依頼を相談する</h3><p class="sp s2">この専門家との新しいやり取りが始まります（交渉中から）。他の専門家には届きません。前のやり取りは「以前の相談はこちら」から見られます。</p><textarea id="reT" rows="4" placeholder="例：前回と同じエアコンの掃除をお願いしたいです"></textarea><button type="button" class="big" id="reS">送信</button>');
+function reSheet(){var vn=(CH.vendor||{}).name||'専門家';openSheet('<h3>'+esc(vn)+'に別の依頼を相談する</h3><p class="sp s2">この専門家との新しいやり取りが始まります。専門家は72時間以内に、相談を受けるかどうかをお返事します。他の専門家には届きません。前のやり取りは「以前の相談はこちら」から見られます。</p><textarea id="reT" rows="4" placeholder="例：前回と同じエアコンの掃除をお願いしたいです"></textarea><button type="button" class="big" id="reS">送信</button>');
   $('reS').onclick=function(){var t=$('reT').value.trim();if(!t)return toast('依頼内容を入力してください');this.disabled=true;api('reRequest',{bidId:CH.bid.id,text:t}).then(function(j){closeSheet();toast('専門家に送りました');openChat(j.bidId);}).catch(function(e){closeSheet();fail(e);});};}
 function visitNoShow(){openSheet('<h3>ご迷惑をおかけしました</h3><p class="sp s2">運営に伝わりました。このあとどうしますか？</p><ul class="kbm"><li><button type="button" id="ns1">他の専門家を探す<small>依頼の画面にもどります</small></button></li><li><button type="button" id="ns2">日程を再調整<small>メッセージで専門家に伝えてください</small></button></li></ul>');$('ns1').onclick=function(){closeSheet();openCase(CH.c.id);};$('ns2').onclick=function(){closeSheet();var t=$('tx');if(t)t.focus();};}
 function counter(id){
@@ -2127,46 +2246,49 @@ function hsRestart(){openSheet('<h3>どうしますか？</h3><p class="sp s2">�
 
 /* ===== 共通の確認フォーム（12/19 案件フォーム改修）：目的で見せる項目を切り替える。チャットのまとめと、フォームから直接入力する人の両方で使う ===== */
 var HC_P=[['相談','まずは専門家に相談したい','まずは相談・状況確認'],['費用','費用の目安を知りたい','費用の提示'],['作業','修理・作業を依頼したい','具体的な作業の調整']];
+var HC_M=[['現地','現地で見てほしい'],['オンライン','オンラインで相談したい'],['相談して決める','方法は相談して決めたい'],['不要','打ち合わせは不要']];
 var HC_BUD=['未定','〜1万円','1〜5万円','5〜20万円','20万円以上'];
 var HC_NOBLD=['写真・動画撮影','自動車','お墓の手入れ','IT・オンラインサービス','その他'];
 function hcHTML(sh,o){o=o||{};var p=sh.purpose||'',pl=sh.place||(ME&&PLACES.indexOf(ME.area)>=0&&ME.area!=='その他の地域'?ME.area:'松本市');
   return lnHTML('hcLn')+
     '<label for="hc_title">タイトル <em class="rq">必須</em></label><input id="hc_title" maxlength="30" value="'+esc(sh.title||'')+'" placeholder="例：リビングの床鳴りについて"><p class="pfh" style="margin:2px 0 8px">専門家の依頼一覧に表示されます（30文字以内）</p>'+
     '<div class="lab">依頼の目的 <em class="rq">必須</em></div><div class="hc-p" role="radiogroup">'+HC_P.map(function(x){return '<label class="hc-po'+(p===x[0]?' on':'')+'"><input type="radio" name="hcP" value="'+x[0]+'"'+(p===x[0]?' checked':'')+'><b>'+x[1]+'</b></label>';}).join('')+'</div>'+
-    '<label class="hc-svy hc-v" data-v="相談"><input type="checkbox" id="hc_svy"'+(sh.estOnly==='svy'?' checked':'')+'><span>現地で見てもらいたい（現地調査）</span></label>'+
+    '<div class="lab">相談の方法 <em class="rq">必須</em></div><div class="hc-m" role="radiogroup">'+HC_M.map(function(x){var on=(sh.method||(sh.estOnly==='svy'?'現地':''))===x[0];return '<label class="hc-mo'+(on?' on':'')+'"><input type="radio" name="hcM" value="'+x[0]+'"'+(on?' checked':'')+'><span>'+x[1]+'</span></label>';}).join('')+'</div>'+
     (o.form?'':'<div class="lab">分野</div><p class="hc-ro">'+esc(sh.bunya||'（相談先から決まります）')+'</p>')+
     '<label for="hc_sum">詳しい状況 <em class="rq">必須</em></label><textarea id="hc_sum" rows="'+(o.form?7:4)+'" maxlength="2000" placeholder="例：いつから・どこの・何が・どうなっているか、してほしいこと">'+esc(sh.summary||(o.form?'':sh.detail)||'')+'</textarea>'+
     (sh.conds&&sh.conds.length?'<details class="hc-cd" open><summary>お答えいただいた内容（専門家にも届きます）</summary><ul>'+sh.conds.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></details>':'')+
-    '<label for="hc_place">作業する場所（市町村） <em class="rq">必須</em></label><select id="hc_place">'+PLACES.map(function(a){return '<option'+(a===pl?' selected':'')+'>'+a+'</option>';}).join('')+'</select>'+
+    '<label for="hc_place" id="hc_plL">作業する場所（市町村） <em class="rq">必須</em></label><select id="hc_place"><option value="" class="hc-pl0">（なし）</option>'+PLACES.map(function(a){return '<option'+(a===pl?' selected':'')+'>'+a+'</option>';}).join('')+'</select>'+
     (HC_NOBLD.indexOf(sh.bunya)<0?'<div class="hc-v" data-v="費用 作業"><label for="hc_bld">建物の種類 <span class="hc-opt">任意</span></label><select id="hc_bld"><option value="">未選択</option>'+BTYPES.map(function(x){return '<option'+(sh.building===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select></div>':'')+
     '<div class="hc-v" data-v="費用 作業"><label for="hc_when">希望時期 <span class="hc-opt">任意</span></label><select id="hc_when"><option value="">相談して決めたい</option>'+RF_WHEN.map(function(x){return '<option'+(sh.when===x?' selected':'')+'>'+x+'</option>';}).join('')+(sh.when&&RF_WHEN.indexOf(sh.when)<0?'<option selected>'+esc(sh.when)+'</option>':'')+'</select></div>'+
     '<div class="hc-v" data-v="費用 作業"><label for="hc_bud">希望予算 <span class="hc-opt">任意</span></label><select id="hc_bud">'+HC_BUD.map(function(x){return '<option'+((sh.budget||'未定')===x?' selected':'')+'>'+x+'</option>';}).join('')+(sh.budget&&HC_BUD.indexOf(sh.budget)<0?'<option selected>'+esc(sh.budget)+'</option>':'')+'</select></div>'+
     '<label for="hc_ask">専門家に確認したいこと <span class="hc-opt">任意</span></label><textarea id="hc_ask" rows="2" maxlength="300" placeholder="例：原因と対処方法を知りたい">'+esc(sh.ask||'')+'</textarea>'+
     (o.form?'':'<div id="hcRt">'+hcRtHTML(sh)+'</div>')+
-    '<div class="lab">'+(o.form?'写真（5枚まで・任意）':'現状の写真（3枚まで・任意）')+'</div><div class="phs" id="hcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="hcIn" multiple hidden></label></div>'+
+    '<div class="lab">'+(o.form?'写真（5枚まで・任意）':'現状の写真（3枚まで・任意）')+'</div>'+(sh.photoNote?'<p class="pfh" style="margin:0 0 6px">前回の写真は引き継がれません。必要な場合は、もう一度追加してください</p>':'')+'<div class="phs" id="hcPh"><label class="phadd">＋ 追加<input type="file" accept="image/*" id="hcIn" multiple hidden></label></div>'+
     '<p class="qawarn">電話番号・メールアドレス・URL・番地を含む住所は入力できません（専門家とのやり取りはアプリのメッセージで行います）。</p>'+
     (o.form?'<label class="rf-ok"><input type="checkbox" id="hcAuto"><span>送ったあと相談先を選ばずに閉じたときは、1時間後に、おすすめのプロに届けてOK</span></label>':'')+
     '<p class="err" id="hcE" hidden></p><button class="big" type="submit" id="hcB">この内容で依頼する</button>';}
-function hcRtHTML(sh){return (sh.pros&&sh.pros.length?'<div class="pc-rt"><div class="rt-h" style="font-size:15px">相談先<span class="rt-mul">複数選択可</span></div>'+sh.pros.map(function(x,i){var on=x.item===sh.rec||(!sh.rec&&!i);return '<label class="rt-ck'+(on?' on':'')+'"><input type="checkbox" class="hcRt" value="'+esc(x.item)+'"'+(on?' checked':'')+'><span><b>'+esc(x.item)+'</b>'+(x.item===sh.rec?'<em class="rt-rec">おすすめ</em>':'')+(x.why?'<small>'+esc(x.why)+'</small>':'')+'</span></label>';}).join('')+'</div>':
+function hcRtHTML(sh){return (sh.pros&&sh.pros.length?'<div class="pc-rt"><div class="rt-h" style="font-size:15px">相談先<span class="rt-mul">複数選択可</span></div>'+sh.pros.map(function(x,i){var on=sh.allPick||x.item===sh.rec||(!sh.rec&&!i);return '<label class="rt-ck'+(on?' on':'')+'"><input type="checkbox" class="hcRt" value="'+esc(x.item)+'"'+(on?' checked':'')+'><span><b>'+esc(x.item)+'</b>'+(x.item===sh.rec?'<em class="rt-rec">おすすめ</em>':'')+(x.why?'<small>'+esc(x.why)+'</small>':'')+'</span></label>';}).join('')+'<label class="rt-ck'+(sh.near?' on':'')+'" style="margin-top:8px"><input type="checkbox" id="hcNear"'+(sh.near?' checked':'')+'><span><b>近い分野の専門家にも相談する</b><small>ぴったりの専門家が少ないとき、近い分野の専門家にも依頼を届けます</small></span></label></div>':
       '<div class="pc-rt"><div class="rt-h" style="font-size:15px">相談先</div><label class="rt-ck on"><input type="checkbox" id="hc_diag" checked><span><b>その他の相談（現地で見てもらう）</b><small>ぴったり合うプロが見つからなかったため、現地で見てもらえるプロに届けます</small></span></label></div>');}
 function hcBind(sh,o,photos,max){o=o||{};var pv=function(){var x=document.querySelector('input[name=hcP]:checked');return x?x.value:'';};
-  var vis=function(){var p=pv();each('.hc-v',document,function(el){el.hidden=!p||el.dataset.v.split(' ').indexOf(p)<0;});each('.hc-po',document,function(el){el.classList.toggle('on',el.querySelector('input').checked);});}; // 目的を変えても入力は消さない（隠すだけ）
-  each('input[name=hcP]',document,function(x){x.onchange=vis;});vis();
-  each('.hcRt',document,function(x){x.onchange=function(){x.closest('.rt-ck').classList.toggle('on',x.checked);};});
+  var mv=function(){var x=document.querySelector('input[name=hcM]:checked');return x?x.value:'';};
+  var vis=function(){var p=pv(),m=mv(),rm=m==='オンライン'; /* 12/20：打ち合わせ不要でも訪問がある仕事があるので、場所が任意なのはオンラインだけ */each('.hc-v',document,function(el){el.hidden=!p||el.dataset.v.split(' ').indexOf(p)<0;});each('.hc-po,.hc-mo',document,function(el){el.classList.toggle('on',el.querySelector('input').checked);});
+    var L=$('hc_plL');if(L)L.innerHTML=rm?'お住まいの地域 <span class="hc-opt">任意</span>':'作業する場所（市町村） <em class="rq">必須</em>';each('.hc-pl0',document,function(o){o.hidden=!rm;});var ps=$('hc_place');if(ps&&!rm&&!ps.value)ps.selectedIndex=1;}; // 12/20：オンライン・打ち合わせ不要なら場所は任意 // 目的を変えても入力は消さない（隠すだけ）
+  each('input[name=hcP],input[name=hcM]',document,function(x){x.onchange=vis;});vis();
+  each('.hcRt,#hcNear',document,function(x){x.onchange=function(){x.closest('.rt-ck').classList.toggle('on',x.checked);};});
   var draw=function(){var w=$('hcPh');each('.hpw',w,function(x){x.remove();});photos.forEach(function(u,i){var sp=document.createElement('span');sp.className='hpw';sp.innerHTML='<img src="'+u+'" alt="添付する写真"><button type="button" class="hpx" aria-label="この写真を消す">×</button>';sp.querySelector('.hpx').onclick=function(){photos.splice(i,1);draw();};w.insertBefore(sp,w.lastChild);});};draw();
   $('hcIn').onchange=function(e){var fs=[].slice.call(e.target.files).slice(0,max-photos.length);e.target.value='';fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(u){photos.push(u);});});},Promise.resolve()).then(draw);};
   return {p:pv,read:function(){var E=$('hcE'),bad=function(m,el){E.textContent=m;E.hidden=false;if(el)el.focus();return null;};E.hidden=true;
-    var lv=lnVal('hcLn');if(!lv.ok)return bad(lv.msg,lv.el);var t=$('hc_title').value.trim(),s=$('hc_sum').value.trim(),p=pv(),pl=$('hc_place').value;
-    if(!t)return bad('タイトルを入力してください',$('hc_title'));if(!p)return bad('依頼の目的を選んでください');if(!s)return bad('詳しい状況を入力してください',$('hc_sum'));
+    var lv=lnVal('hcLn');if(!lv.ok)return bad(lv.msg,lv.el);var t=$('hc_title').value.trim(),s=$('hc_sum').value.trim(),p=pv(),pl=$('hc_place').value,mt=mv();
+    if(!t)return bad('タイトルを入力してください',$('hc_title'));if(!p)return bad('依頼の目的を選んでください');if(!mt)return bad('相談の方法を選んでください');if(!pl&&mt!=='オンライン')return bad('作業する場所を選んでください',$('hc_place'));if(!s)return bad('詳しい状況を入力してください',$('hc_sum'));
     if(!okArea(pl))return bad('ごめんなさい。まち頼は今、松本エリアの市町村だけで受け付けています。',$('hc_place'));
     if(!okContent(t,s,sh.item))return bad('何をしてほしいか、何に困っているかを、ひと言でいいので書いてください。',$('hc_sum'));
     if(/\d[\d\-‐ー－ ]{8,}\d|@|＠|https?:|www\./i.test((t+s+$('hc_ask').value).replace(/[０-９]/g,function(x){return String.fromCharCode(x.charCodeAt(0)-65248);})))return bad('電話番号・メールアドレス・URLは入力できません');
     var on=function(id){var el=$(id);return el&&!el.closest('.hc-v').hidden?el.value:'';}; // 隠れている項目は送らない
     var det=s+(sh.conds&&sh.conds.length?'\n\n【お答えいただいた内容】\n'+sh.conds.join('\n'):'');
-    return {ln:lv.v,sheet:{title:t,what:t,detail:det,place:pl,building:on('hc_bld'),when:on('hc_when'),budget:on('hc_bud')==='未定'?'':on('hc_bud'),ask:$('hc_ask').value.trim(),purpose:p,estOnly:p==='費用'?true:(p==='相談'&&$('hc_svy').checked?'svy':false),bunya:sh.bunya||'',cats:sh.cats||[],item:sh.item||''},
-      picks:[].slice.call(document.querySelectorAll('.hcRt:checked')).map(function(x){return x.value;}),diag:!!($('hc_diag')&&$('hc_diag').checked),auto:!!($('hcAuto')&&$('hcAuto').checked)};}};}
-function hcSend(v,photos,reqId){var urls=[];return photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
-  .then(function(){return api('postCase',{sheet:v.sheet,photos:urls,lastName:v.ln,draft:true,autoOk:v.auto,reqId:reqId||''});})
+    return {ln:lv.v,sheet:{title:t,what:t,detail:det,place:pl,building:on('hc_bld'),when:on('hc_when'),budget:on('hc_bud')==='未定'?'':on('hc_bud'),ask:$('hc_ask').value.trim(),purpose:p,method:mt,estOnly:p==='費用'?true:false,bunya:sh.bunya||'',cats:sh.cats||[],item:sh.item||''},
+      picks:[].slice.call(document.querySelectorAll('.hcRt:checked')).map(function(x){return x.value;}),diag:!!($('hc_diag')&&$('hc_diag').checked),near:!!($('hcNear')&&$('hcNear').checked),auto:!!($('hcAuto')&&$('hcAuto').checked)};}};}
+function hcSend(v,photos,reqId,ex){var urls=[];return photos.reduce(function(p,u){return p.then(function(){return api('uploadPhoto',{dataUrl:u}).then(function(j){urls.push(j.url);});});},Promise.resolve())
+  .then(function(){return api('postCase',Object.assign({sheet:v.sheet,photos:urls,lastName:v.ln,draft:true,autoOk:v.auto,near:v.near,reqId:reqId||''},ex||{}));})
   .then(function(j){if(v.diag)return api('routeCase',{caseId:j.caseId,diag:true}).then(function(r){r.caseId=j.caseId;return r;});if(!v.picks.length)return j;return api('routeCase',{caseId:j.caseId,items:v.picks}).then(function(r){r.caseId=j.caseId;return r;});});}
 function hsConfirm(sh){var photos=(HS&&HS.photos||[]).slice(0,3),rq=HS&&HS.rq;
   openSheet('<h3>依頼内容の確認</h3><p class="sp s2">内容を確かめて、直したいところがあれば直してください。苗字以外のお名前・住所・電話番号は、必要な時点まで専門家には伝わりません。</p><form class="fm" id="hcF">'+hcHTML(sh)+'</form>');
@@ -2175,7 +2297,7 @@ function hsConfirm(sh){var photos=(HS&&HS.photos||[]).slice(0,3),rq=HS&&HS.rq;
   if(rq)$('hc_sum').onchange=function(){var w=$('hcRt');if(w)w.innerHTML='<p class="pfh">内容に合わせて、相談先を選び直しています…</p>';
     api('reqUpdate',{reqId:rq,form:form()}).then(function(j){if(j.sheet){Object.assign(sh,j.sheet);}var w2=$('hcRt');if(w2){w2.innerHTML=hcRtHTML(sh);each('.hcRt',w2,function(x){x.onchange=function(){x.closest('.rt-ck').classList.toggle('on',x.checked);};});}}).catch(function(){var w2=$('hcRt');if(w2)w2.innerHTML=hcRtHTML(sh);});}; // 12/19：直した内容を正本に戻し、相談先を判定し直す
   $('hcF').onsubmit=function(e){e.preventDefault();var v=f.read();if(!v)return;var b=$('hcB');b.disabled=true;b.textContent='送信中…';
-    (rq?api('reqUpdate',{reqId:rq,form:form(),judge:false}).catch(function(){}):Promise.resolve()).then(function(){return hcSend(v,photos,rq);}).then(function(j){closeSheet();HS=null;if(j.draft){refresh();return routePane(j.caseId,v.sheet.title);}cSay(j.hold?'受け付けました！今はまだ近くにプロがいないので、運営でも探しますね。'+j.due+'までにお知らせします。':'届けました！プロから返事が来たら、すぐお知らせしますね。',0);var tt=$('cTitle');if(tt)tt.textContent='依頼を受け付けました';refresh();})
+    (rq?api('reqUpdate',{reqId:rq,form:form(),judge:false}).catch(function(){}):Promise.resolve()).then(function(){return hcSend(v,photos,rq);}).then(function(j){closeSheet();HS=null;if(j.draft){refresh();return routePane(j.caseId,v.sheet.title);}cSay('ご依頼を受け付けました！ご相談内容に合う専門家をお探しします。応募がありましたら、お知らせしますね。',0);var tt=$('cTitle');if(tt)tt.textContent='依頼を受け付けました';refresh();})
       .catch(function(x){$('hcE').textContent=x.message;$('hcE').hidden=false;b.disabled=false;b.textContent='この内容で依頼する';});};}
 /* フォームから直接入力する人も、同じ共通フォーム（12/19） */
 function reqForm(c,item){var photos=[],sh={bunya:c,cats:[c],item:item||'',purpose:''};
@@ -2398,14 +2520,16 @@ function concExtras(showLine){var h=pane.querySelector('.ph2');if(h&&!$('fsB')){
   if(!showLine)return;api('threads').then(function(j){var t=j.items&&j.items[0],cl=$('cl');if(!t||!cl||C.tid||C.sent)return;
     var l=document.createElement('button');l.type='button';l.className='rcline';l.id='rcLine';l.innerHTML='<span>前回の続き：</span><b>'+esc(t.title)+'</b><i>›</i>';l.onclick=function(){concResume(t.id);};cl.parentNode.insertBefore(l,cl);}).catch(function(){});}
 /* 専門家ごとの進み具合（専門家とのメッセージの上に出す） */
-/* 進捗バー（12/18）：交渉中→見積もり→成約→対応中→完了。見積もりだけ・現地調査だけは2段 */
-function stpHTML(c,x,ms,u){var s=x.state,eo=c&&c.estOnly,typ=eo==='svy'?'svy':eo?'est':'',conv=!!x.conv||s==='won'||s==='done',cls='stp'+(u?' vstp':''),af=(function(){try{return typeof x.after==='string'?JSON.parse(x.after||'{}'):(x.after||{});}catch(e){return {};}})(),out=['lost','other','declined','expired','canceled'].indexOf(s)>=0||af.r==='no';
-  if(af.res)return '<div class="'+cls+' end">'+['交渉中','見積もり','成約','対応中','完了'].map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>'; // 相談で解決・見送りで終了（12/19）
-  if(typ&&!conv){var st2=[ '交渉中',typ==='svy'?'現地調査':'見積もり'];if(out)return '<div class="'+cls+' end">'+st2.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="stp-end">'+(typ==='svy'?'調査':'見積もり')+'のみで終了しました'+(u&&['lost','other','declined','canceled'].indexOf(s)<0?'<button type="button" class="stp-again" data-re="1">別の依頼を相談する</button>':'')+'</div>';
+/* 進捗バー（12/18）：やり取り中→見積もり→成約→対応中→完了。見積もりだけ・現地調査だけは2段 */
+function stpHTML(c,x,ms,u){var s=x.state,eo=c&&c.estOnly,typ=c&&c.purpose?'':eo==='svy'?'svy':eo?'est':'',conv=!!x.conv||s==='won'||s==='done',cls='stp'+(u?' vstp':''),af=(function(){try{return typeof x.after==='string'?JSON.parse(x.after||'{}'):(x.after||{});}catch(e){return {};}})(),out=['lost','other','declined','expired','canceled'].indexOf(s)>=0||af.r==='no';
+  if(s==='canceled')return '<div class="'+cls+' end">'+['やり取り中','見積もり','成約','対応中','完了'].map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="stp-end">キャンセル（'+esc(af.cxWho||'確定')+'）</div>'; // 12/20
+  if(af.res)return '<div class="'+cls+' end">'+['やり取り中','見積もり','成約','対応中','完了'].map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>'; // 相談で解決・見送りで終了（12/19）
+  if(typ&&!conv){var st2=[ 'やり取り中',typ==='svy'?'現地調査':'見積もり'];if(out)return '<div class="'+cls+' end">'+st2.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="stp-end">'+(typ==='svy'?'調査':'見積もり')+'のみで終了しました'+(u&&['lost','other','declined','canceled'].indexOf(s)<0?'<button type="button" class="stp-again" data-re="1">別の依頼を相談する</button>':'')+'</div>';
     var k2=typ==='svy'?(s==='fixd'?1:0):(s==='est'?1:0);return '<div class="'+cls+'">'+st2.map(function(t,i){return '<span class="'+(i<k2?'dn':i===k2?'cur':'')+'">'+t+(i===1?'（ゴール）':'')+'</span>';}).join('')+'</div>';}
   if(out&&u)return '<div class="vstp off">この専門家とのやり取りは終了しています</div>';
-  var k=s==='done'?4:s==='won'?((function(){var p=curPerC(ms);return p.s&&p.s<=ymd(new Date())?3:2;})()):s==='est'?1:0;
-  return '<div class="'+cls+'">'+['交渉中','見積もり','成約','対応中','完了'].map(function(t,i){return '<span class="'+(i<k?'dn':i===k?'cur':'')+'">'+t+'</span>';}).join('')+'</div>';}
+  var repW=s==='won'&&(ms||[]).some(function(m){return m.type==='rep'&&!(m.body||{}).done;}); // 12/20：完了報告が届いたら「対応中（完了確認待ち）」
+  var k=s==='done'?4:s==='won'?(repW?3:(function(){var p=curPerC(ms);return p.s&&p.s<=ymd(new Date())?3:2;})()):s==='est'?1:0;
+  return '<div class="'+cls+'">'+['やり取り中','見積もり','成約',repW?'完了確認待ち':'対応中','完了'].map(function(t,i){return '<span class="'+(i<k?'dn':i===k?'cur':'')+'">'+t+'</span>';}).join('')+'</div>';}
 function vStep(){return stpHTML(CH.c,CH.bid,CH.msgs,true)+prevLink(CH.bid);}
 
 function inquiry(){
@@ -2422,17 +2546,17 @@ function infoPop(t,msg,col,step,icon,ex){cmodal('<div class="cmh"><span class="c
 function celebrate(title,sub,note,col){var conf='';for(var q=0;q<22;q++)conf+='<i style="left:'+(3+q*4.4)+'%;animation-delay:'+(q%7)*0.1+'s;background:'+['#FFD25A','#E8613C','#5BC08A','#6AA6E8','#F59AB5'][q%5]+'"></i>';
   cmodal('<div class="conf">'+conf+'</div><div class="cmh cel2"><div class="celb">🎉</div></div><div class="cmc"><h3>'+title+'</h3><p class="cels">'+sub+'</p>'+(note?'<p class="celn">'+note+'</p>':'')+'<button type="button" class="big cmok">閉じる</button></div>',col);}
 function seen(k){try{if(localStorage.getItem('mph_'+k))return true;localStorage.setItem('mph_'+k,'1');}catch(e){}return false;}
-var UPH={1:['交渉中　投稿','📮','依頼を投稿しました','地元のプロからの連絡をお待ちください。届いたらお知らせします。'],
-  2:['交渉中　専門家選び','💬','気になる専門家に相談','メッセージで対応内容や費用の目安を確認できます。複数の専門家に相談可能です。'],
-  3:['交渉中　打ち合わせ','🔍','打ち合わせの日時が決まりました','当日は気になる点やご希望をお伝えください。打ち合わせ・現地調査は無料です。この時点では契約は成立しません。'],
+var UPH={1:['やり取り中　投稿','📮','依頼を投稿しました','地元のプロからの連絡をお待ちください。届いたらお知らせします。'],
+  2:['やり取り中　専門家選び','💬','気になる専門家に相談','メッセージで対応内容や費用の目安を確認できます。複数の専門家に相談可能です。'],
+  3:['やり取り中　打ち合わせ','🔍','打ち合わせの日時が決まりました','当日は気になる点やご希望をお伝えください。打ち合わせ・現地調査は無料です。この時点では契約は成立しません。'],
   4:['見積もり','📝','見積もりが届きました','作業内容・金額・期間・支払いの時期をご確認ください。不明点はメッセージで確認のうえ、承認してください。'],
   6:['完了','✅','完了報告が届きました','仕上がりを確認し、問題がなければ完了確認をお願いします。気になる点は、確認前にメッセージで専門家へお伝えください。']};
-var PPH={7:['交渉中','👂','要件の確認','この依頼は「見積もりだけ」です。<br>要件を確認後、見積もりを送信してください。<br>打ち合わせの提案も可能です。'],1:['交渉中','👂','依頼内容の確認','メッセージで状況を確認し、必要なら打ち合わせ（現地調査・対面・オンライン）を提案してください。提案には費用の目安を入れてください。対応方法で費用が異なる場合は、条件ごとに記載してください。',['部分補修の場合：○万円〜','交換が必要な場合：○万円〜']],
-  2:['交渉中　打ち合わせ','🔍','打ち合わせの日時が決まりました','当日は状態と必要な作業を確認し、依頼者に説明してください。打ち合わせのあとは、見積もりの提出をお願いします。'],
+var PPH={7:['やり取り中','👂','要件の確認','この依頼は「見積もりだけ」です。<br>要件を確認後、見積もりを送信してください。<br>打ち合わせの提案も可能です。'],1:['やり取り中','👂','依頼内容の確認','メッセージで状況を確認し、必要なら打ち合わせ（現地調査・対面・オンライン）を提案してください。提案には費用の目安を入れてください。対応方法で費用が異なる場合は、条件ごとに記載してください。',['部分補修の場合：○万円〜','交換が必要な場合：○万円〜']],
+  2:['やり取り中　打ち合わせ','🔍','打ち合わせの日時が決まりました','当日は状態と必要な作業を確認し、依頼者に説明してください。打ち合わせのあとは、見積もりの提出をお願いします。'],
   3:['見積もり','📝','見積もりを送信','作業内容と金額を入力してください。通常の依頼では、着手予定日・完了予定日・支払いの時期も入力します（見積もりだけ・現地調査だけの依頼では、日程は成約のあとに決めます）。詳しい内訳は、普段お使いの見積書を添付できます。'],
   5:['対応中','🛠️','開始予定日になりました','作業が終わったら、完了報告を送ってください。期間を変える場合は、依頼者と相談のうえ、メッセージの「＋」の「金額・期間の変更」から申請してください。'],
   6:['完了確認待ち','✅','完了報告を送りました','依頼者の確認、または報告から7日経過で完了となります。料金は月末で締めて、翌月にまとめて請求します。']};
-function uPop(caseId,k){if(!k||seen('u_'+caseId+'_'+k))return;setTimeout(function(){if(k===5){celebrate('依頼先が決定しました','成約','作業に向けて、当日の流れを専門家と確認してください。追加作業や費用の変更は、事前に内容を確認して承諾してください。','#E8613C');return;}var x=UPH[k];infoPop(x[2],x[3],'#E8613C',x[0],x[1]);},300);}
+function uPop(caseId,k){if(!k||seen('u_'+caseId+'_'+k))return;setTimeout(function(){if(k===5){celebrate('依頼先が決定しました','成約','これからの進め方を、専門家と確認してください。追加作業や費用の変更は、事前に内容を確認して承諾してください。','#E8613C');return;}var x=UPH[k];infoPop(x[2],x[3],'#E8613C',x[0],x[1]);},300);}
 function pPop(bidId,k){if(!k||seen('p_'+bidId+'_'+k))return;setTimeout(function(){if(k===4){celebrate('見積もりが承認されました','成約','依頼者が見積もり内容を承認し、正式に依頼が決まりました。メッセージで開始までの流れを案内してください。作業内容や金額に変更が生じる場合は、事前に依頼者の承認を得てください。次に「着工日を提案する」から、初回の着工日の候補を送信してください。','#2F6B45');return;}var x=PPH[k];infoPop(x[2],x[3],'#2F6B45',x[0],x[1],x[4]);},300);}
 /* 依頼者側：今の段階 */
 function uPhaseOf(c,bs){if(c.status==='withdrawn'||c.status==='hold'||c.status==='closed')return 0;var w=bs.filter(function(v){return v.state==='won'||v.state==='done';})[0];
@@ -2611,7 +2735,7 @@ function licCat(cat){var G=licGroups(),g=G.filter(function(x){return x.cat===cat
       return Promise.all(jb.fs.map(function(f){return suFile(f).then(function(r){return api('vDoc',{kind:'lic',mime:r.mime,b64:r.b64});}).then(function(r){n++;bt.textContent='送信中…（'+n+'/'+tot+'）';return {id:r.id,name:r.name};});}))
         .then(function(got){return api('vLicSubmit',{key:jb.x.key,lname:jb.nm,cats:c,files:got});});}))
     .then(function(rs){PRO.lic=rs[rs.length-1].lic;toast('書類を提出しました。審査をお待ちください');licCat(cat);}).catch(function(e){bt.disabled=false;bt.textContent='提出する';fail(e);});};}
-function PLAB(x){return {chat:'交渉中',prop:'提案の返事待ち',fixd:'打ち合わせ',est:'見積もりの返事待ち',won:'成約',done:'完了',lost:'見送り',other:'他社で決定',expired:'連絡がなく終了'}[x.state]||x.state;}
+function PLAB(x){return {chat:'やり取り中',prop:'提案の返事待ち',fixd:'打ち合わせ',est:'見積もりの返事待ち',won:'成約',done:'完了',lost:'見送り',other:'他社で決定',expired:'連絡がなく終了'}[x.state]||x.state;}
 var SKP=[['bunya','分野'],['building','建物の種類'],['when','希望時期'],['ask','確認したいこと'],['place','場所'],['detail','詳しい状況']];
 function newCase(c){openSheet('<h3>'+esc(c.title)+'</h3><div class="sht">'+SKP.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('')+estLbl(c)+'</div><p class="note2">応募すると、依頼者とメッセージできます。'+(c.estOnly?'この依頼は「'+(c.estOnly==='svy'?'現地調査だけ':'見積もりだけ')+'」です。応募は無料です。':'応募は無料です。成約すると、工事完了時に成約料（1,100円）と紹介手数料（5,000円を超える工事のみ6.6％）がかかります。')+'</p><button type="button" class="big" id="bidB" style="background:#2F6B45">応募する</button>');
   $('bidB').onclick=function(){bidMsg(c);};}
@@ -2653,7 +2777,7 @@ function introSetup(P,done,fromProf,c){var st={exp:P.exp||'',best:(P.best||[]).s
 var PC2=null;
 function openPro(bidId){setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>読み込み中…</b></div></div><div class="msgs" id="pm"></div>');
   api('proChat',{bidId:bidId}).then(function(j){PC2=j;PC2.first=1;drawPro();}).catch(function(e){fail(e);closePane();});}
-function proPoll(){if(!PC2||document.visibilityState!=='visible')return;var l=PC2.msgs[PC2.msgs.length-1];api('proChat',{bidId:PC2.bid.id,since:l?l.createdAt:''}).then(function(j){if(j.msgs.length||j.bid.state!==PC2.bid.state){PC2.msgs=PC2.msgs.concat(j.msgs);PC2.bid=j.bid;PC2.c=j.c;drawPro();}}).catch(function(){});}
+function proPoll(){if(!PC2||document.visibilityState!=='visible')return;var l=PC2.msgs[PC2.msgs.length-1];api('proChat',{bidId:PC2.bid.id,since:l?l.createdAt:''}).then(function(j){if(j.msgs.length||j.bid.state!==PC2.bid.state||j.bid.after!==PC2.bid.after||JSON.stringify(j.cost||null)!==JSON.stringify(PC2.cost||null)){PC2.msgs=PC2.msgs.concat(j.msgs);PC2.bid=j.bid;PC2.c=j.c;PC2.cost=j.cost;drawPro();}}).catch(function(){});}
 function pLast(t){var r=null;PC2.msgs.forEach(function(m){if(m.type===t)r=m;});return r;}
 function pFixed(){var f=null;PC2.msgs.forEach(function(m){if((m.body||{}).fixed)f=m.body.fixed;});return f;}
 function pOpen(t){var r=null;PC2.msgs.forEach(function(m){if(m.type===t&&!(m.body||{}).done)r=m;});return r;}
@@ -2669,13 +2793,15 @@ function drawPro(){
   if(s==='chat'&&eo)task='<div class="pc tsk"><div class="pc-h">次のステップ：見積もり</div><p class="sp s2" style="margin:0 0 8px">見積もりのみの依頼です。依頼内容を確認し、見積もりを送信してください</p><div class="pc-b"><button type="button" id="tNoSv">見積もりを作成</button></div><button type="button" id="tProp" class="tsvl"><small>打ち合わせ・現地調査が必要な場合は</small>打ち合わせを提案する ›</button></div>';
   else if(s==='chat')task='<div class="pc tsk"><div class="pc-h">次のステップ：打ち合わせの提案</div><p class="sp s2" style="margin:0 0 8px">依頼内容を確認し、費用の目安を提示してください</p><div class="pc-b"><button type="button" id="tProp">提案を作成</button><button type="button" id="tNoSv" class="sub">打ち合わせなしで見積もりを作成</button></div></div>';
   if(s==='prop'&&!eo)task='<div class="pc tsk"><div class="pc-h">打ち合わせの返事待ち</div><p class="sp s2" style="margin:0 0 8px">依頼者が候補日時を選ぶと確定します。打ち合わせをせずに見積もりを出すこともできます（出すと提案は取り下げられます）</p><div class="pc-b"><button type="button" id="tNoSv" class="sub">打ち合わせなしで見積もりを作成</button></div></div>';
-  if(s==='fixd')task='<div class="pc tsk"><div class="pc-h">次のステップ：見積もり</div><p class="sp s2" style="margin:0 0 8px">打ち合わせの内容をもとに、見積もりを送信してください</p><div class="pc-b"><button type="button" id="tEst">見積もりを作成</button></div></div>';
+  if(['chat','prop'].indexOf(s)>=0&&afOf(PC2.bid).estAsk)task='<div class="pc tsk alert"><div class="pc-h">依頼者が見積もりを希望しています</div><p class="sp s2" style="margin:0 0 8px">これまでの相談の内容をもとに、見積もりを作成してください</p><div class="pc-b"><button type="button" id="tNoSv">見積もりを作成</button></div></div>'; // 12/20
+  if(s==='fixd'&&afOf(PC2.bid).met&&!afOf(PC2.bid).estAsk&&c.purpose==='相談')task='<div class="pc tsk"><div class="pc-h">次のステップ：調査の結果を伝える</div><p class="sp s2" style="margin:0 0 8px">現地調査で分かったことを、メッセージで依頼者に伝えてください。依頼者が見積もりを希望したら、見積もりを作成します</p><div class="pc-b"><button type="button" id="tEst" class="sub">見積もりを作成</button></div></div>';
+  else if(s==='fixd')task='<div class="pc tsk"><div class="pc-h">次のステップ：見積もり</div><p class="sp s2" style="margin:0 0 8px">打ち合わせの内容をもとに、見積もりを送信してください</p><div class="pc-b"><button type="button" id="tEst">見積もりを作成</button></div></div>';
   if(s==='est'&&c.estOnly)task='<div class="pc tsk"><div class="pc-h">依頼者の返事待ち</div><p class="sp s2" style="margin:0 0 8px">依頼者は「この内容で依頼する」をいつでも押せます。金額などの相談があれば、見積もりを修正して送り直せます（依頼者に通知されます）</p><div class="pc-b"><button type="button" id="tEst">見積もりを修正</button></div></div>';
   if(s==='won'&&!fx&&!cxOpen&&!pOpen('sch')&&!pOpen('schc'))task='<div class="pc tsk"><div class="pc-h">次のステップ：日程の候補</div><p class="sp s2" style="margin:0 0 8px">対応できる日程（開始日・完了予定日）の候補を3つまで送ってください。依頼者が選ぶと日程が決まります</p><div class="pc-b"><button type="button" id="tSch">日程の候補を出す</button></div></div>';
   else if(s==='won'&&fx&&!repWait&&!cxOpen&&!pOpen('cxr'))task='<div class="pc tsk"><div class="pc-h">次のステップ：完了報告</div><p class="sp s2" style="margin:0 0 8px">工事完了後に報告してください</p><div class="pc-b"><button type="button" id="tRep">完了報告</button></div></div>';
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>'+esc(c.title)+'</b><span>'+esc(c.place||'')+'・依頼者</span></div><button type="button" class="kebab" id="pInfo" aria-label="依頼の内容">…</button></div>'+
-    '<div class="msgs" id="pm">'+schPin(PC2.msgs,s)+stpHTML(c,x,PC2.msgs,false)+prevLink(x)+aftTask()+pReqCard(c)+(task&&!HL?'':'<div class="nxt"><b>'+(HL?'あなたの立場':'次のステップ')+'</b>'+nxt+'</div>')+'<div id="pmL"></div>'+task+'</div>'+
-    (PC2.readonly?'<div class="lock">完了から30日が経過したため、閲覧のみ可能です。</div>':closed?'<div class="lock">このやり取りは終了しました。</div>':'<div class="pmenu" id="pmenu" hidden><label class="pmi"><span>写真</span>画像を送る<input type="file" accept="image/*" id="pImg" hidden></label>'+(PC2.canInvite?'<button type="button" class="pmi" id="pHlp" style="color:#2E3431"><span>応援</span>会員の応援を依頼する<small>審査済みの会員を選択し、このメッセージに招待します</small></button>':'')+(['chat','prop','fixd'].indexOf(s)>=0&&!HL?'<button type="button" class="pmi" id="pEstM"><span>見積</span>見積もりを作成<small>'+(s==='fixd'?'打ち合わせの内容をもとに作成します':'打ち合わせなしで、見積もりを送れます')+'</small></button>':'')+(s==='chat'&&!HL?'<button type="button" class="pmi" id="pPropM"><span>日程</span>打ち合わせを提案<small>現地調査・対面・オンラインの候補日時を送ります</small></button>':'')+(s==='won'&&!repWait?'<button type="button" class="pmi" id="pChg"><span>±円</span>金額・期間の変更<small>金額や期間が変わるときは、依頼者の承諾が必要です</small></button>':'')+(s==='won'&&!cxOpen?'<button type="button" class="pmi" id="pCx" style="color:#C23B22"><span>✕</span>キャンセル申請</button>':'')+'</div><form class="cmp" id="pf"><button type="button" class="ic plus" id="pmB" aria-label="メニュー" aria-expanded="false">＋</button><input id="ptx" placeholder="メッセージを入力" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>'),
+    (rcOf(x)&&rcOf(x).st==='wait'?(task=' ',''):'')+'<div class="msgs" id="pm">'+schPin(PC2.msgs,s)+stpHTML(c,x,PC2.msgs,false)+prevLink(x)+aftTask()+pReqCard(c)+(task&&!HL?'':'<div class="nxt"><b>'+(HL?'あなたの立場':'次のステップ')+'</b>'+nxt+'</div>')+'<div id="pmL"></div>'+task+'</div>'+
+    (PC2.readonly?'<div class="lock">完了から30日が経過したため、閲覧のみ可能です。</div>':rcOf(x)&&rcOf(x).st==='wait'?rcVHTML():closed?(s==='canceled'&&PC2.cost?costHTML('v')+(costOpenC('v')?'<div class="pmenu" id="pmenu" hidden><label class="pmi"><span>写真</span>画像を送る<input type="file" accept="image/*" id="pImg" hidden></label></div><form class="cmp" id="pf"><button type="button" class="ic plus" id="pmB" aria-label="メニュー" aria-expanded="false">＋</button><input id="ptx" placeholder="費用について相談する" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>':'<div class="lock">このやり取りは終了しました。</div>'):'<div class="lock">このやり取りは終了しました。</div>'):'<div class="pmenu" id="pmenu" hidden><label class="pmi"><span>写真</span>画像を送る<input type="file" accept="image/*" id="pImg" hidden></label>'+(PC2.canInvite?'<button type="button" class="pmi" id="pHlp" style="color:#2E3431"><span>応援</span>会員の応援を依頼する<small>審査済みの会員を選択し、このメッセージに招待します</small></button>':'')+(['chat','prop','fixd'].indexOf(s)>=0&&!HL?'<button type="button" class="pmi" id="pEstM"><span>見積</span>見積もりを作成<small>'+(s==='fixd'?'打ち合わせの内容をもとに作成します':'打ち合わせなしで、見積もりを送れます')+'</small></button>':'')+(s==='chat'&&!HL?'<button type="button" class="pmi" id="pPropM"><span>日程</span>打ち合わせを提案<small>現地調査・対面・オンラインの候補日時を送ります</small></button>':'')+(s==='won'&&!repWait?'<button type="button" class="pmi" id="pChg"><span>±円</span>金額・期間の変更<small>金額や期間が変わるときは、依頼者の承諾が必要です</small></button>':'')+(s==='won'&&!cxOpen?'<button type="button" class="pmi" id="pCx" style="color:#C23B22"><span>✕</span>キャンセル申請</button>':'')+'</div><form class="cmp" id="pf"><button type="button" class="ic plus" id="pmB" aria-label="メニュー" aria-expanded="false">＋</button><input id="ptx" placeholder="メッセージを入力" aria-label="メッセージ" autocomplete="off"><button class="sd">送信</button></form>'),
     function(){PC2=null;closePane();});
   chatT=setInterval(proPoll,8000);
   drawProMsgs();
@@ -2683,6 +2809,7 @@ function drawPro(){
   var e=$('tProp');if(e)e.onclick=propForm;e=$('tEst');if(e)e.onclick=function(){estForm();};e=$('tNoSv');if(e)e.onclick=function(){estForm(true);};
   e=$('pEstM');if(e)e.onclick=function(){$('pmenu').hidden=true;s==='fixd'?estForm():estForm(true);};e=$('pPropM');if(e)e.onclick=function(){$('pmenu').hidden=true;propForm();}; // 12/19：＋メニューからも見積もり・打ち合わせの提案e=$('tRep');if(e)e.onclick=repForm;e=$('tSch');if(e)e.onclick=schForm;
   $('pInfo').onclick=function(){openSheet('<h3>依頼の内容</h3><div class="sht">'+SKP.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('')+'</div>'+((c.photos||[]).length?'<div class="phs">'+c.photos.map(function(u){return '<img src="'+esc(u)+'" alt="依頼の写真">';}).join('')+'</div>':''));};
+  costBind('v');rcVBind();
   var f=$('pf');if(f){f.onsubmit=function(ev){ev.preventDefault();var t=$('ptx'),v=t.value.trim();if(!v)return;t.value='';pSend({text:v});};
     var mb=$('pmB'),mn=$('pmenu');mb.onclick=function(){mn.hidden=!mn.hidden;mb.classList.toggle('on',!mn.hidden);mb.setAttribute('aria-expanded',!mn.hidden);};
     e=$('pChg');if(e)e.onclick=function(){chgForm();};e=$('pHlp');if(e)e.onclick=hlpForm;e=$('pSchM');if(e)e.onclick=schForm;e=$('pCx');if(e)e.onclick=cxForm;
@@ -2837,10 +2964,14 @@ function eRead(box,ex){var it=[],mo=[];each('.eit',box,function(c){var n=c.query
   var tx=eTx(it,mo,ex);var si=it.reduce(function(s,r){return s+r[5];},0),sm=mo.reduce(function(s,r){return s+r[4];},0);return {items:it,monthly:mo,si:si,sm:sm,amt:txSum(tx),tx:tx,ex:!!ex};}
 var TXR={'10':0.1,'8':0.08,'1':0.01,'0':0};
 function eTx(items,mo,ex){var tx={},add=function(t,a){tx[t]=tx[t]||[0,0];tx[t][0]+=Number(a)||0;};(items||[]).forEach(function(r){add(r[4],r[5]);});(mo||[]).forEach(function(r){add(r[3],r[4]);});
-  Object.keys(tx).forEach(function(t){var rt=TXR[t]||0;if(ex){tx[t][1]=Math.floor(tx[t][0]*rt);tx[t][2]=tx[t][0];tx[t][0]+=tx[t][1];}else tx[t][1]=Math.floor(tx[t][0]*rt/(1+rt));});return tx;}
+  Object.keys(tx).forEach(function(t){var rt=TXR[t]||0;if(ex){tx[t][1]=txOut(tx[t][0],rt);tx[t][2]=tx[t][0];tx[t][0]+=tx[t][1];}else tx[t][1]=txIn(tx[t][0],rt);});return tx;}
+/* 消費税（12/20）：小数で計算すると1円ずれるので、税率を整数（％）にして計算する。端数は切り捨て */
+function txPct(rt){return Math.round(Number(rt||0)*100);}
+function txIn(amt,rt){var p=txPct(rt);return p?Math.floor(Math.round(amt)*p/(100+p)):0;}
+function txOut(amt,rt){var p=txPct(rt);return p?Math.floor(Math.round(amt)*p/100):0;}
 function txSum(tx){return Object.keys(tx||{}).reduce(function(s,t){return s+Number(tx[t][0]);},0);}
 function eTaxHTML(tx){var L={'10':'10%','8':'軽減8%','1':'1%'},h='';['10','8','1','0'].forEach(function(t){var v=tx&&tx[t];if(!v)return;var inc=Number(v[0])||0;if(!inc)return;
-    if(t==='0'){h+='<div class="et-tb"><span>対象外</span><span>'+inc.toLocaleString()+'円</span></div>';return;}var rt=TXR[t],tax=v[1]!==undefined?Number(v[1]):Math.floor(inc*rt/(1+rt));
+    if(t==='0'){h+='<div class="et-tb"><span>対象外</span><span>'+inc.toLocaleString()+'円</span></div>';return;}var rt=TXR[t],tax=v[1]!==undefined?Number(v[1]):txIn(inc,rt);
     if(v[2]!==undefined)h+='<div class="et-tb"><span>'+L[t]+'対象（税抜）</span><span>'+Number(v[2]).toLocaleString()+'円</span></div><div class="et-tb"><span>消費税（'+L[t]+'）</span><span>'+tax.toLocaleString()+'円</span></div>';
     else h+='<div class="et-tb"><span>'+L[t]+'対象（税込）</span><span>'+inc.toLocaleString()+'円</span></div><div class="et-tb"><span>うち消費税（'+L[t]+'）</span><span>'+tax.toLocaleString()+'円</span></div>';});
   return h?'<div class="et-tx">'+h+'<p class="et-nt">消費税は、税率ごとの合計から計算しています（1円未満切り捨て）。</p></div>':'';}
@@ -2999,10 +3130,10 @@ function schForm(){var n=1,es=pLast('est'),eb=es?es.body||{}:{};
   var bindChips=function(){each('.chips',pane,function(g){each('button',g,function(b){b.onclick=function(){each('button',g,function(x){x.classList.toggle('on',x===b);});};});});each('.cnd',pane,function(r){var a=r.querySelector('.c1'),b=r.querySelector('.c2');a.onchange=function(){if(b.value<a.value)b.value=a.value;};});};bindChips();
   $('cnA').onclick=function(){if(n>=3)return;$('cnL').insertAdjacentHTML('beforeend',cand(n));n++;bindChips();if(n>=3)this.hidden=true;};}
 /* キャンセル申請（成約のあと・11/22） */
-function cxForm(){var amt=Number(PC2.bid.amount)||0,fee=1100+Math.ceil(amt*0.066);
-  var K=[['chat','依頼者がメッセージでキャンセルを希望・承諾している','即時に確定します'],['other','メッセージ以外（電話・対面等）でキャンセルに合意した','依頼者の確認後、48時間で確定'],['nocontact','依頼者と連絡が取れない','依頼者の確認後、48時間で確定'],['self','自社都合によるキャンセル','キャンセル料（成約料1,100円＋見積もり金額の6.6％：'+fee.toLocaleString()+'円）がかかります']];
-  formPane('キャンセル申請','<div class="lab">申請理由</div>'+K.map(function(k){return '<label class="rdo'+(k[0]==='self'?' warnr':'')+'"><input type="radio" name="cxk" value="'+k[0]+'"><span><b>'+k[1]+'</b><br><small>→ '+k[2]+'</small></span></label>';}).join('')+'<label>詳細（任意・依頼者には表示されません）<textarea id="cxM" rows="2"></textarea></label><button class="big" type="submit" style="background:#2F6B45">申請する</button>',
-    function(){var r=pane.querySelector('input[name=cxk]:checked');if(!r)return '申請理由を選択してください';if(r.value==='self'&&!confirm('自社都合でキャンセルした場合、キャンセル料 '+fee.toLocaleString()+'円が発生します。申請しますか？'))return '';if(r.value!=='self'&&!confirm('キャンセルを申請しますか？'))return '';proCard('cxa',{kind:r.value,memo:$('cxM').value.trim()});});}
+function cxForm(){var amt=Number(PC2.bid.amount)||0,fee=1100+Math.ceil(amt*66/1000);
+  var K=[['chat','依頼者がメッセージでキャンセルを希望・承諾している','即時に確定します'],['other','メッセージ以外（電話・対面等）でキャンセルに合意した','依頼者の同意で確定。5日間回答がなければ、作業・手配が始まっていなければ確定、始まっている・不明なら運営に確認を依頼'],['nocontact','依頼者と連絡が取れない','依頼者の同意で確定。5日間回答がなければ、作業・手配が始まっていなければ確定、始まっている・不明なら運営に確認を依頼'],['self','自社都合によるキャンセル','キャンセル料（成約料1,100円＋見積もり金額の6.6％：'+fee.toLocaleString()+'円）がかかります']];
+  formPane('キャンセル申請','<div class="lab">申請理由</div>'+K.map(function(k){return '<label class="rdo'+(k[0]==='self'?' warnr':'')+'"><input type="radio" name="cxk" value="'+k[0]+'"><span><b>'+k[1]+'</b><br><small>→ '+k[2]+'</small></span></label>';}).join('')+'<label>詳細（任意・依頼者には表示されません）<textarea id="cxM" rows="2"></textarea></label>'+workQ('cxW')+'<button class="big" type="submit" style="background:#2F6B45">申請する</button>',
+    function(){var r=pane.querySelector('input[name=cxk]:checked');if(!r)return '申請理由を選択してください';var w=pane.querySelector('input[name=cxW]:checked');if(!w)return '作業や材料の手配が始まっているかを選んでください';if(r.value==='self'&&!confirm('自社都合でキャンセルした場合、キャンセル料 '+fee.toLocaleString()+'円が発生します。申請しますか？'))return '';if(r.value!=='self'&&!confirm('キャンセルを申請しますか？'))return '';proCard('cxa',{kind:r.value,memo:$('cxM').value.trim(),work:w.value});});}
 /* 完了報告 */
 function repForm(){var cur=Number(PC2.bid.amount)||0;
   var RP=curPerC(PC2.msgs);formPane('完了報告',(RP.e?'<div class="amtbox"><span>期間（予定）</span><b style="font-size:calc(15px*var(--fz,1))">'+perTxt(RP.s,RP.e)+'</b></div>':'')+'<label>完了日 <em class="rq">必須</em><input type="date" id="r1" value="'+ymd(new Date())+'" max="'+ymd(new Date())+'"></label><label>作業内容 <em class="rq">必須</em><textarea id="r2" rows="2"></textarea></label>'+
