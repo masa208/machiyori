@@ -57,7 +57,7 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="xgo" class="sub">読み込む</button><span id="xprog"></span></div><div id="xres"></div></div>
 <div class="box"><b>会話テスト（雑談・気持ち）</b><div class="mut">指示書の20発言を、2つの会話（雑談10・気持ち10）として順番に送ります。まちこの返事を並べ、気になる言い方に自動で印を付けます（最終の判定は人の目で）。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><label>くり返す回数 <input type="number" id="cn" value="3" min="1" max="5" style="width:56px"></label><button id="cgo">会話テストを実行する</button><span id="cprog"></span></div><div id="cres"></div></div>
-<div class="box"><b>モデルごとの結果</b><div class="mut">意図＝会話の意図判定の正解率／分類＝カテゴリ判定の正解率／反映＝依頼書に入るべき情報が入った割合／時間＝AI 1回あたりの平均／費用＝1案件あたり（料金は設定値）／安定＝くり返しで同じ作業に判定された割合</div><div id="sum"></div></div>
+<div class="box"><b>モデルごとの結果</b><div class="mut">意図＝会話の意図判定の正解率／分類＝カテゴリ判定の正解率／反映＝依頼書に入るべき情報が入った割合／時間＝AI 1回あたりの平均／費用＝1案件あたり（料金は設定値）／安定＝くり返しで同じ作業に判定された割合</div><div id="codev" class="mut" style="margin:4px 0"></div><div id="sum"></div></div>
 <div class="box"><b>台本ごとの結果</b><div id="det"></div></div>
 </main>
 <script>
@@ -106,10 +106,11 @@ function ansFor(c,q){ // 自動で答える：場所・写真・選択肢（pick
   if(q.type==='場所')return c.place||'松本市';if(q.type==='写真')return 'なし';
   if(q.o&&q.o.length){var p=(c.pick||[]);for(var i=0;i<q.o.length;i++)for(var j=0;j<p.length;j++)if(q.o[i].indexOf(p[j])>=0)return q.o[i];return q.o.indexOf('わからない')>=0?'わからない':q.o[0];}
   return 'わからない';}
+var CODEV='';
 function runCase(c,model,key){ // 1件を流す
   var st={reqId:'',row:''},log=[],asked=[],intents=[],use={calls:0,ms:0,yen:0,fail:0,fb:0,tin:0,tout:0,tr:0,models:{},errs:[]},ti=0,guard=0,last=null;
   var send=function(b){b.test=true;b.key=key;b.model=model;b.reqId=st.reqId;b.row=st.row;return api('hearStep',b).then(function(r){if(!r.ok)throw new Error(r.error||'エラー');
-    st.reqId=r.reqId;st.row=r.row;if(r.use){var u2=r.use;use.calls+=u2.calls||0;use.ms+=u2.ms||0;use.fail+=u2.err||0;use.fb+=u2.fb||0;use.tin+=u2.tin||0;use.tout+=u2.tout||0;use.tr+=u2.treason||0;if(u2.model)use.models[u2.model]=1;if(u2.resModel&&u2.resModel!==u2.model)use.models['応答：'+u2.resModel]=1;(u2.errs||[]).forEach(function(e){if(use.errs.length<5&&!use.errs.some(function(x){return x.code===e.code&&x.msg===e.msg;}))use.errs.push(e);});}use.yen+=r.yen||0;last=r;log.push({b:b.text||(b.choice&&b.choice.value),a:r.action,say:r.say,q:r.question&&r.question.t,intent:r.intent});
+    st.reqId=r.reqId;st.row=r.row;if(r.code){CODEV=r.code;var cv=document.getElementById('codev');if(cv)cv.textContent='サーバーのコードの版：'+r.code;}if(r.use){var u2=r.use;use.calls+=u2.calls||0;use.ms+=u2.ms||0;use.fail+=u2.err||0;use.fb+=u2.fb||0;use.tin+=u2.tin||0;use.tout+=u2.tout||0;use.tr+=u2.treason||0;if(u2.model)use.models[u2.model]=1;if(u2.resModel&&u2.resModel!==u2.model)use.models['応答：'+u2.resModel]=1;(u2.errs||[]).forEach(function(e){if(use.errs.length<5&&!use.errs.some(function(x){return x.code===e.code&&x.msg===e.msg;}))use.errs.push(e);});}use.yen+=r.yen||0;last=r;log.push({b:b.text||(b.choice&&b.choice.value),a:r.action,say:r.say,q:r.question&&r.question.t,intent:r.intent});
     if(r.question&&r.question.slot&&r.action==='ask')asked.push(r.question.slot);return r;});};
   var step=function(r){
     if(guard++>25)return r;
