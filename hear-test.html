@@ -33,6 +33,12 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
 </div>
 <div class="box"><b>運営：聞き取りの記録（本番）</b><div class="mut">利用者の聞き取り1回ごとの判定・時間・エラーと、相談ごとの正本（項目・更新の記録・会話）を見られます。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div><div id="ores"></div><div id="odet"></div></div>
+<div class="box"><b>運営：対応が必要な案件</b><div class="mut">費用の協議・受け取りの未確認・訂正の否認・当事者からの相談・キャンセルの5日無回答などが、案件ごとに1行で並びます。新しい出来事があると「新着」が付き、上に来ます。開くと既読になります（既読と対応済みは別です）。対応済みにしても、当事者の費用の状態は変わりません。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><input id="qby" placeholder="担当者の名前" style="width:9em"><button id="qgo" class="sub">読み込む</button><span id="qprog"></span></div><div id="qres"></div></div>
+<div class="box"><b>運営：募集中の依頼</b><div class="mut">届け先の専門家の数・通知した数・応募の数です。届け先がゼロの依頼は赤く表示します（専門家を探す手がかりにしてください）。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="rgo" class="sub">読み込む</button><span id="rprog"></span></div><div id="rres"></div></div>
+<div class="box"><b>運営：キャンセルの判断</b><div class="mut">回答待ちのキャンセル依頼・申請を見て、運営が「キャンセルを確定する」か「成約のまま続ける」を決めます。判断の理由と操作は記録に残ります。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="xgo" class="sub">読み込む</button><span id="xprog"></span></div><div id="xres"></div></div>
 <div class="box"><b>会話テスト（雑談・気持ち）</b><div class="mut">指示書の20発言を、2つの会話（雑談10・気持ち10）として順番に送ります。まちこの返事を並べ、気になる言い方に自動で印を付けます（最終の判定は人の目で）。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><label>くり返す回数 <input type="number" id="cn" value="3" min="1" max="5" style="width:56px"></label><button id="cgo">会話テストを実行する</button><span id="cprog"></span></div><div id="cres"></div></div>
 <div class="box"><b>モデルごとの結果</b><div class="mut">意図＝会話の意図判定の正解率／分類＝カテゴリ判定の正解率／反映＝依頼書に入るべき情報が入った割合／時間＝AI 1回あたりの平均／費用＝1案件あたり（料金は設定値）／安定＝くり返しで同じ作業に判定された割合</div><div id="sum"></div></div>
@@ -128,6 +134,27 @@ $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言�
     var ws=[];for(var k=0;k<par;k++)ws.push(worker());return Promise.all(ws);
   }).then(function(){$('prog').textContent=(STOP?'止めました ':'終わりました ')+done+' / '+jobs.length;}).catch(function(e){$('prog').textContent='止まりました：'+e.message;}).then(function(){$('go').disabled=false;$('stop').disabled=true;$('cp').disabled=false;});};
 $('stop').onclick=function(){STOP=true;};
+
+/* 運営：対応が必要な案件・募集中の依頼（12/20） */
+var QOPEN='';
+function qload(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}$('qprog').textContent='読み込み中…';
+  (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsQ',Object.assign({key:key,by:$('qby').value.trim()||'運営'},extra||{}));}).then(function(j){if(!j.ok)throw new Error(j.error);
+    var op=j.list.filter(function(q){return q.st==='open';});$('qprog').textContent='未対応 '+op.length+'件（新着 '+op.filter(function(q){return q.isNew;}).length+'件）';
+    $('qres').innerHTML=j.list.length?'<table><tr><th>状態</th><th>依頼</th><th>出来事</th><th>費用</th><th>最終更新</th><th></th></tr>'+j.list.map(function(q){return '<tr'+(q.st==='open'?'':' style="opacity:.6"')+'><td>'+(q.st==='open'?(q.isNew?'<b class="ng">新着</b><br>':'')+'未対応':'対応済み<br><small>'+esc(q.doneBy)+' '+ofmt(q.doneAt)+'</small>')+'</td><td>'+esc(q.title)+'</td><td>'+q.kinds.map(esc).join('<br>')+'</td><td>'+esc(q.cost||'')+'</td><td>'+ofmt(q.updatedAt)+(q.readBy?'<br><small>既読 '+esc(q.readBy)+'</small>':'')+'</td><td><button class="sub" data-qo="'+q.id+'">開く</button></td></tr>'+(QOPEN===q.id&&q.ev?'<tr><td colspan="6"><div style="background:#f7f8f7;padding:8px;border-radius:8px"><b>出来事の記録</b><table>'+q.ev.map(function(e){return '<tr><td>'+e.seq+'</td><td>'+ofmt(e.at)+'</td><td>'+esc(e.by)+'</td><td>'+esc(e.type)+'</td><td><small>'+esc(JSON.stringify(e.body))+'</small></td></tr>';}).join('')+'</table>'+(q.st==='open'?'<div style="margin-top:6px"><input data-qw="'+q.id+'" placeholder="対応の内容（必須）" style="width:70%"> <button data-qd="'+q.id+'">対応済みにする</button></div>':'<div class="mut">対応の内容：'+esc(q.why)+'</div>')+'</div></td></tr>':'');}).join('')+'</table>':'<div class="mut">ありません</div>';
+    document.querySelectorAll('[data-qo]').forEach(function(b){b.onclick=function(){QOPEN=b.dataset.qo;qload({op:'read',id:b.dataset.qo});};});
+    document.querySelectorAll('[data-qd]').forEach(function(b){b.onclick=function(){var w=document.querySelector('[data-qw="'+b.dataset.qd+'"]').value.trim();if(!w){alert('対応の内容を入力してください');return;}if(!confirm('対応済みにしますか？（当事者の費用の状態は変わりません）'))return;qload({op:'done',id:b.dataset.qd,why:w});};});
+    if(extra&&extra.rec!==false){$('rres').innerHTML=j.rec.length?'<table><tr><th>依頼</th><th>場所・作業</th><th>募集期限</th><th>届け先</th><th>通知済み</th><th>応募</th><th>進行中</th></tr>'+j.rec.map(function(r){return '<tr'+(r.sent===0?' style="background:#FDECEA"':'')+'><td>'+esc(r.title)+'</td><td>'+esc((r.place||'')+'／'+(r.item||''))+(r.near?'<br><small>近い分野にも同意</small>':'')+'</td><td>'+ofmt(r.due)+'</td><td>'+(r.targets<0?'-':r.targets)+'</td><td class="'+(r.sent===0?'ng':'')+'">'+r.sent+'</td><td>'+r.bids+'</td><td>'+r.active+'</td></tr>';}).join('')+'</table>':'<div class="mut">募集中の依頼はありません</div>';$('rprog').textContent='募集中 '+j.rec.length+'件';}
+  }).catch(function(e){$('qprog').textContent='できませんでした：'+e.message;});}
+$('qgo').onclick=function(){qload();};$('rgo').onclick=function(){qload({rec:true});};
+/* 運営：キャンセルの判断（12/20） */
+function xload(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}$('xprog').textContent='読み込み中…';
+  (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsCx',Object.assign({key:key},extra||{}));}).then(function(j){if(!j.ok)throw new Error(j.error);$('xprog').textContent='回答待ち '+j.open.length+'件';
+    $('xres').innerHTML=(j.open.length?'<table><tr><th>依頼</th><th>種類・理由</th><th>期限</th><th>判断</th></tr>'+j.open.map(function(o){return '<tr><td>'+esc(o.title)+'</td><td>'+esc(o.type)+'<br>'+esc(o.reason)+(o.memo?'<br><small>'+esc(o.memo)+'</small>':'')+'</td><td>回答 '+esc(o.due)+'<br>確定 '+esc(o.auto)+'</td><td><input type="text" placeholder="判断の理由（必須）" data-why="'+o.msgId+'" style="width:100%;margin-bottom:4px"><select data-who="'+o.msgId+'"><option value="">確定のとき：どちらの都合</option><option>依頼者の都合</option><option>専門家の都合</option><option>双方の合意</option></select><div style="margin-top:4px;display:flex;gap:6px"><button data-xc="'+o.msgId+'">キャンセルを確定する</button><button class="sub" data-xk="'+o.msgId+'">成約のまま続ける</button></div></td></tr>';}).join('')+'</table>':'<p class="mut">回答待ちはありません</p>')+
+      '<details style="margin-top:8px"><summary>判断の記録（'+j.logs.length+'件）</summary><table><tr><th>日時</th><th>操作</th><th>都合</th><th>理由</th><th>対象</th></tr>'+j.logs.map(function(l){return '<tr><td>'+ofmt(l.createdAt)+'</td><td>'+(l.op==='confirm'?'キャンセル確定':'成約継続')+'</td><td>'+esc(l.who)+'</td><td>'+esc(l.why)+'</td><td><small>'+esc(l.target)+'</small></td></tr>';}).join('')+'</table></details>';
+    document.querySelectorAll('[data-xc],[data-xk]').forEach(function(b){b.onclick=function(){var id=b.dataset.xc||b.dataset.xk,why=document.querySelector('[data-why="'+id+'"]').value.trim(),who=document.querySelector('[data-who="'+id+'"]').value;
+      if(!why){alert('判断の理由を入力してください');return;}if(b.dataset.xc&&!who){alert('どちらの都合かを選んでください');return;}if(!confirm(b.dataset.xc?'キャンセルを確定しますか？':'成約のまま続けますか？'))return;xload({msgId:id,op:b.dataset.xc?'confirm':'continue',who:who,why:why});};});
+  }).catch(function(e){$('xprog').textContent='できませんでした：'+e.message;});}
+$('xgo').onclick=function(){xload();};
 /* 運営：記録（12/19） */
 function ofmt(t){var d=new Date(t);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 $('ogo').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}$('oprog').textContent='読み込み中…';
