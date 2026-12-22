@@ -1034,7 +1034,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=192;
+var APPVER_N=193;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1698,7 +1698,7 @@ function drawCase(){
     else if(p1)todo='<button type="button" class="todo1" data-v="'+p1.id+'"><b>次のステップ</b>'+esc(p1.vendor.name)+'から打ち合わせの提案が届いています。日時を選択 ›</button>';
     else if(allHeld(bs)&&!bs.filter(bidAct).length)todo='<div class="todo1 inf"><b>保留中</b>7日間やり取りがなかったため、保留になっています。メッセージを送ると再開します。</div>';
     else if(!bs.filter(bidAct).length&&(recIn(c)||c.status==='hold')){var rn=afP({after:c.recN});todo='<div class="rec1"><div class="solo"><b>募集中</b><span>専門家をお探ししています</span></div>'+(c.recDue?'<small>'+esc(dueJP(c.recDue))+'</small>':'')+((rn.mid||(c.recDue&&new Date(c.recDue)-new Date(c.createdAt)<2*864e5))&&c.near!=='TRUE'&&c.item&&c.item!=='その他の相談'?'<button type="button" class="nearb" id="nearB">近い分野の専門家にも相談する</button>':'')+'</div>';}}
-  var lastTxt=function(v){var l=v.last;if(!l)return '';var t=l.type;return t==='text'?(l.body.text||''):t==='img'?'写真':t==='sys'?l.body.text:t==='prop'?'打ち合わせの提案が届きました':t==='est'?'見積もりが届きました':t==='chg'?'変更の申請が届きました':t==='rep'?'完了報告が届きました':t==='visit'?'現地調査の結果':'';};
+  var lastTxt=function(v){var l=v.last;if(!l)return '';var t=l.type;if((l.body||{}).un)return '送信が取り消されました';return t==='text'?(l.body.text||''):t==='img'?'写真':t==='sys'?l.body.text:t==='prop'?'打ち合わせの提案が届きました':t==='est'?'見積もりが届きました':t==='chg'?'変更の申請が届きました':t==='rep'?'完了報告が届きました':t==='visit'?'現地調査の結果':'';};
   var CK2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>';
   var vsH=bs.length?bs.map(function(v){var s=vstOf(v)||['',''],vn=v.vendor||{name:'専門家'},vc=v.card||{};
     var nm=String(vn.name||'専門家'),ini=nm.replace(/^(株式会社|有限会社|合同会社)/,'').charAt(0)||'業';
@@ -1750,7 +1750,7 @@ function openChat(bidId,back){
   setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>読み込み中…</b></div></div><div class="msgs" id="vm"></div>');
   api('getChat',{bidId:bidId}).then(function(j){CH=j;CH.back=back;drawChat();}).catch(function(e){fail(e);closePane();});
 }
-function pollChat(){if(!CH||document.visibilityState!=='visible')return;var l=CH.msgs[CH.msgs.length-1];api('getChat',{bidId:CH.bid.id,since:l?l.createdAt:''}).then(function(j){var ch=JSON.stringify(j.cost||null)!==JSON.stringify(CH.cost||null)||j.bid.state!==CH.bid.state||j.bid.after!==CH.bid.after;if(j.msgs.length||ch){CH.msgs=addMsgs(CH.msgs,j.msgs);CH.bid=j.bid;CH.cost=j.cost;if(ch){var y=$('vm')?$('vm').scrollTop:0;drawChat();}else drawMsgs();}}).catch(function(){});}
+function pollChat(){if(!CH||document.visibilityState!=='visible')return;var l=CH.msgs[CH.msgs.length-1];api('getChat',{bidId:CH.bid.id,since:l?l.createdAt:''}).then(function(j){var uc=unsApply(CH.msgs,j.uns),ch=JSON.stringify(j.cost||null)!==JSON.stringify(CH.cost||null)||j.bid.state!==CH.bid.state||j.bid.after!==CH.bid.after;if(j.msgs.length||ch||uc){CH.msgs=addMsgs(CH.msgs,j.msgs);CH.bid=j.bid;CH.cost=j.cost;if(ch){var y=$('vm')?$('vm').scrollTop:0;drawChat();}else drawMsgs();}}).catch(function(){});}
 /* ===== 依頼者のメッセージ：上に依頼の名前と状態、タブ（メッセージ・契約状況・専門家情報・口コミ）（12/7・ミツモア風） ===== */
 function ctLast(t){var r=null;(CH.msgs||[]).forEach(function(m){if(m.type===t)r=m;});return r;}
 function ctPrice(){var e=ctLast('est');if(e&&+(e.body||{}).amt>0){var fa=Number(CH.bid&&CH.bid.amount)||0;if(['won','done'].indexOf(CH.bid&&CH.bid.state)>=0&&fa&&fa!==+e.body.amt)return {k:'最終金額（税込）',t:yen(fa)};return {k:'見積もり（税込）',t:yen(e.body.amt)};}var p=ctLast('prop');if(p&&((p.body||{}).rows||[]).length)return {k:'概算（税込）',t:String(p.body.rows[0][1]||'')+(p.body.rows.length>1?' ほか':'')};return null;}
@@ -1826,8 +1826,24 @@ function meetWish(){var eo=CH.c&&CH.c.estOnly,ops=[['svy','現地調査','自宅
     '<p class="pc-n">専門家に伝わる情報：現地調査はお名前・住所・電話、対面はお名前・電話、オンラインはお名前だけです。</p><button type="button" class="big" id="mwS">専門家に伝える</button>');
   $('mwS').onclick=function(){var v=(sheet.querySelector('input[name=mw]:checked')||{}).value,o=ops.filter(function(x){return x[0]===v;})[0];if(!o)return;closeSheet();send({text:'【打ち合わせの希望】'+o[1]});toast('専門家に伝えました');};}
 /* 12/21：送信の返事と新着確認が重なっても、同じメッセージを2回足さない */
+/* 12/21：メッセージの送信取り消し（送信から24時間以内・文章と写真だけ。長押しまたは右クリックで選ぶ） */
+var UNS_MS=24*3600*1000;
+function unsHTML(m,me){var b=m.body||{};return '<div class="sys">'+(m.from===me?'メッセージの送信を取り消しました':esc(b.who||'相手')+'がメッセージの送信を取り消しました')+'</div>';}
+function unsAttr(m){return (m.type==='text'||m.type==='img')&&Date.now()-new Date(m.createdAt).getTime()<UNS_MS?' data-un="'+m.id+'"':'';}
+function unsApply(list,uns){var ch=false;(uns||[]).forEach(function(u){list.forEach(function(m){if(m.id===u.id&&!(m.body||{}).un){m.body={un:1,who:u.who};ch=true;}});});return ch;}
+function unsBind(box,side){each('[data-un]',box,function(el){var t=null,open=function(){unsMenu(el.dataset.un,side,el.textContent||'');};
+  el.addEventListener('contextmenu',function(e){e.preventDefault();open();});
+  el.addEventListener('touchstart',function(){t=setTimeout(function(){t=null;open();},500);},{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(function(k){el.addEventListener(k,function(){if(t){clearTimeout(t);t=null;}},{passive:true});});});}
+function unsMenu(id,side,txt){openSheet((txt?'<button type="button" class="big sub2" id="unC">コピー</button>':'')+'<button type="button" class="big sub2" id="unG" style="color:#B42318">送信を取り消す</button><button type="button" class="big sub2" id="unN">やめる</button>');
+  $('unN').onclick=closeSheet;if($('unC'))$('unC').onclick=function(){try{navigator.clipboard.writeText(txt);toast('コピーしました');}catch(e){}closeSheet();};
+  $('unG').onclick=function(){openSheet('<h3>送信を取り消しますか？</h3><p class="sp s2">メッセージは相手の画面からも消えます。取り消したことは相手に表示されます。</p><button type="button" class="big" id="unY">送信を取り消す</button><button type="button" class="big sub2" id="unX">やめる</button>');
+    $('unX').onclick=closeSheet;$('unY').onclick=function(){var b=$('unY');b.disabled=true;var L=side==='u'?CH.msgs:PC2.msgs,l=L[L.length-1];
+      api(side==='u'?'unsendMsg':'proUnsend',{bidId:side==='u'?CH.bid.id:PC2.bid.id,msgId:id,since:l?l.createdAt:''}).then(function(j){closeSheet();
+        if(side==='u'){unsApply(CH.msgs,j.uns);CH.msgs=addMsgs(CH.msgs,j.msgs);drawMsgs();}else{unsApply(PC2.msgs,j.uns);PC2.msgs=addMsgs(PC2.msgs,j.msgs);drawProMsgs();}toast('送信を取り消しました');
+      }).catch(function(e){b.disabled=false;fail(e);});};};}
 function addMsgs(a,b){var h={};a.forEach(function(m){h[m.id]=1;});return a.concat((b||[]).filter(function(m){if(h[m.id])return false;h[m.id]=1;return true;}));}
-function send(d){var l=CH.msgs[CH.msgs.length-1];d.bidId=CH.bid.id;d.since=l?l.createdAt:'';api('sendMsg',d).then(function(j){CH.msgs=addMsgs(CH.msgs,j.msgs);CH.bid=j.bid;drawMsgs();}).catch(fail);}
+function send(d){var l=CH.msgs[CH.msgs.length-1];d.bidId=CH.bid.id;d.since=l?l.createdAt:'';api('sendMsg',d).then(function(j){unsApply(CH.msgs,j.uns);CH.msgs=addMsgs(CH.msgs,j.msgs);CH.bid=j.bid;drawMsgs();}).catch(fail);}
 /* メッセージの見た目（11/24）：日付の区切り・送った時刻・相手の顔と名前（続けて送ったときは最初だけ） */
 var CK3='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>'; // メッセージの紹介で使う印（CK2は別の関数の中だけにあった・11/24）
 var CWD='',CWP='';
@@ -1866,10 +1882,11 @@ function drawMsgs(){
     if(m.type==='stq')return '<div class="pc alert"><div class="pc-h">工事の状況</div><p class="pc-n" style="margin-top:0">完了予定日を過ぎましたが、専門家から完了報告が届いていません。</p>'+(b.done?done(b):'<div class="pc-v"><button type="button" data-id="'+m.id+'" data-op="fin">工事は完了した</button><button type="button" class="w" data-id="'+m.id+'" data-op="notyet">工事は完了していない</button><button type="button" class="g" data-id="'+m.id+'" data-op="nocontact">専門家と連絡が取れない</button></div>')+'</div>';
     if(m.type==='schc')return '<div class="pc mine"><div class="pc-h">希望の日程を送りました</div><dl>'+(b.wishes||[]).map(function(w,i){return '<dt>希望'+(i+1)+'</dt><dd>'+esc(w.date+' '+w.slot)+'</dd>';}).join('')+'</dl>'+(b.msg?'<p class="pc-m">'+esc(b.msg)+'</p>':'')+(b.done?done(b):'<p class="pc-ok">専門家が24時間以内に確定します</p>')+'</div>';
     if(m.type==='cxr')return '<div class="pc mine"><div class="pc-h">キャンセルを依頼しました</div><dl><dt>理由</dt><dd>'+esc(b.reason)+'</dd></dl>'+(b.done?done(b):b.adm?'<p class="pc-ok">回答期限を過ぎたため、運営が確認しています</p>':b.ng?'<p class="pc-ok">専門家がメッセージでの相談を希望しています（キャンセルは確定していません）</p>':'<p class="pc-ok">専門家からの返信待ち（'+esc(b.due)+'まで）</p>')+'<button type="button" class="rept" data-rep="1">専門家が対応しない場合は運営へ報告</button></div>';
-    if(m.from===ME.id)return '<div class="mg me"><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="送った写真">':'')+esc(b.text||'')+'</div></div>';
+    if(b.un)return unsHTML(m,ME.id);
+    if(m.from===ME.id)return '<div class="mg me"><div class="bb"'+unsAttr(m)+'>'+(b.img?'<img src="'+esc(b.img)+'" alt="送った写真">':'')+esc(b.text||'')+'</div></div>';
     if(m.type==='text'||m.type==='img')return '<div class="mg"><span class="wn'+(b.hlp?' hlp':'')+'">'+esc(b.hlp||vn)+'</span><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+esc(b.text||'')+'</div></div>';
     return cardHTML(m);});}).join('');
-  box.scrollTop=box.scrollHeight;
+  box.scrollTop=box.scrollHeight;unsBind(box,'u');
   each('[data-op]',box,function(x){x.onclick=function(){if(x.dataset.op==='no')return noSheet(x.dataset.id);if(x.dataset.op==='schpick'){var sel=box.querySelector('input[name="sc_'+x.dataset.id+'"]:checked');if(!sel)return toast('候補を1つ選択してください');return cardDo(x.dataset.id,'pick',sel.value);}if(x.dataset.op==='schcounter')return wishSheet(x.dataset.id);if(x.dataset.op==='schlater')return laterSheet(x.dataset.id);if(x.dataset.op==='chgok'){var ca=$('cgA_'+x.dataset.id);if(!ca||!ca.checked)return toast('「これとは別に支払うことはありません」にチェックしてください');return cardDo(x.dataset.id,'ok','',{noExtra:1});}if(x.dataset.op==='finpay')return paidSheet(x.dataset.id);if(x.dataset.op==='cxok'||x.dataset.op==='cxng'){var cw=box.querySelector('input[name="cw_'+x.dataset.id+'"]:checked');if(!cw)return toast('作業や材料の手配が始まっているかを選んでください');if(x.dataset.op==='cxok'&&!confirm('キャンセルを確定しますか？'))return;return cardDo(x.dataset.id,x.dataset.op,'',{work:cw.value});}cardDo(x.dataset.id,x.dataset.op,x.dataset.slot);};});
   each('[data-rep]',box,function(x){x.onclick=repSheet;});
   each('.pc-no',box,function(x){x.onclick=function(){counter(x.dataset.id);};});
@@ -2782,7 +2799,7 @@ function introSetup(P,done,fromProf,c){var st={exp:P.exp||'',best:(P.best||[]).s
 var PC2=null;
 function openPro(bidId){setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>読み込み中…</b></div></div><div class="msgs" id="pm"></div>');
   api('proChat',{bidId:bidId}).then(function(j){PC2=j;PC2.first=1;drawPro();}).catch(function(e){fail(e);closePane();});}
-function proPoll(){if(!PC2||document.visibilityState!=='visible')return;var l=PC2.msgs[PC2.msgs.length-1];api('proChat',{bidId:PC2.bid.id,since:l?l.createdAt:''}).then(function(j){if(j.msgs.length||j.bid.state!==PC2.bid.state||j.bid.after!==PC2.bid.after||JSON.stringify(j.cost||null)!==JSON.stringify(PC2.cost||null)){PC2.msgs=PC2.msgs.concat(j.msgs);PC2.bid=j.bid;PC2.c=j.c;PC2.cost=j.cost;drawPro();}}).catch(function(){});}
+function proPoll(){if(!PC2||document.visibilityState!=='visible')return;var l=PC2.msgs[PC2.msgs.length-1];api('proChat',{bidId:PC2.bid.id,since:l?l.createdAt:''}).then(function(j){var uc=unsApply(PC2.msgs,j.uns);if(uc||j.msgs.length||j.bid.state!==PC2.bid.state||j.bid.after!==PC2.bid.after||JSON.stringify(j.cost||null)!==JSON.stringify(PC2.cost||null)){PC2.msgs=addMsgs(PC2.msgs,j.msgs);PC2.bid=j.bid;PC2.c=j.c;PC2.cost=j.cost;drawPro();}}).catch(function(){});}
 function pLast(t){var r=null;PC2.msgs.forEach(function(m){if(m.type===t)r=m;});return r;}
 function pFixed(){var f=null;PC2.msgs.forEach(function(m){if((m.body||{}).fixed)f=m.body.fixed;});return f;}
 function pOpen(t){var r=null;PC2.msgs.forEach(function(m){if(m.type===t&&!(m.body||{}).done)r=m;});return r;}
@@ -2827,14 +2844,15 @@ function drawPro(){
 function pReqCard(c){var rows=SKP.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('');if(!rows&&!(c.photos||[]).length)return '';
   var op=true;try{op=localStorage.getItem('mchy_rq_'+PC2.bid.id)!=='0';}catch(e){}
   return '<details class="prq"'+(op?' open':'')+' ontoggle="try{localStorage.setItem(\'mchy_rq_'+PC2.bid.id+'\',this.open?\'1\':\'0\')}catch(e){}"><summary>依頼内容'+(c.estOnly?'<small>'+(c.estOnly==='svy'?'現地調査だけ':'見積もりだけ')+'</small>':'')+'</summary><div class="sht">'+rows+'</div>'+((c.photos||[]).length?'<div class="phs">'+c.photos.map(function(u){return '<img src="'+esc(u)+'" alt="依頼の写真">';}).join('')+'</div>':'')+'</details>';}
-function pSend(d){var l=PC2.msgs[PC2.msgs.length-1];d.bidId=PC2.bid.id;d.since=l?l.createdAt:'';api('proSend',d).then(function(j){PC2.msgs=PC2.msgs.concat(j.msgs);PC2.bid=j.bid;drawProMsgs();}).catch(fail);}
+function pSend(d){var l=PC2.msgs[PC2.msgs.length-1];d.bidId=PC2.bid.id;d.since=l?l.createdAt:'';api('proSend',d).then(function(j){unsApply(PC2.msgs,j.uns);PC2.msgs=addMsgs(PC2.msgs,j.msgs);PC2.bid=j.bid;drawProMsgs();}).catch(fail);}
 function gsHTML(r){return '<div class="gs"><b>費用の目安（税込）</b><ul>'+(r||[]).map(function(a){return '<li><span>'+esc(a[0])+'</span><em>'+esc(a[1])+'</em></li>';}).join('')+'</ul><small>※正式な金額は、打ち合わせのあとに見積もりで提示します</small></div>';}
 /* 以前の自動あいさつ（11/23にやめた）は、前からある応募に残っていても見せない */
 function notOldHi(m){return !(m.type==='text'&&/^はじめまして、.+です。詳しい状況を教えていただけますか？$/.test((m.body||{}).text||''));}
 function drawProMsgs(){var box=$('pmL');if(!box)return;var me=PC2.vendor.id;
   CWD='';CWP='';box.innerHTML=PC2.msgs.filter(notOldHi).map(function(m){return pWrap(m,function(m){var b=m.body||{};
     if(m.type==='sys')return '<div class="sys">'+esc(b.text)+'</div>';
-    if(m.type==='text'||m.type==='img')return m.from===me?'<div class="mg me"><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="送った写真">':'')+esc(b.text||'')+'</div></div>':'<div class="mg"><span class="wn'+(b.hlp?' hlp':'')+'">'+esc(b.hlp||(m.from===PC2.bid.vendorId?'元請け':'依頼者'))+'</span><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+esc(b.text||'')+'</div></div>';
+    if(b.un&&(m.type==='text'||m.type==='img'))return unsHTML(m,me);
+    if(m.type==='text'||m.type==='img')return m.from===me?'<div class="mg me"><div class="bb"'+unsAttr(m)+'>'+(b.img?'<img src="'+esc(b.img)+'" alt="送った写真">':'')+esc(b.text||'')+'</div></div>':'<div class="mg"><span class="wn'+(b.hlp?' hlp':'')+'">'+esc(b.hlp||(m.from===PC2.bid.vendorId?'元請け':'依頼者'))+'</span><div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+esc(b.text||'')+'</div></div>';
     var st=b.done?'<p class="pc-ok">'+esc(b.done)+'</p>':'';
     if(m.type==='aft')return b.who==='v'?'<div class="pc'+(b.done?'':' alert')+'"><div class="pc-h">その後の結果を報告してください</div>'+(b.done?'<p class="pc-ok">'+esc(b.done)+'</p>':'<p class="pc-n" style="margin-top:0">'+(b.typ==='svy'?'現地調査':'見積もり')+'から14日たちました。この依頼がその後どうなったかを選んでください。</p><p class="pc-n">依頼者と会って連絡先を知っているため、報告が必要です。</p><label class="rdo mw"><input type="radio" name="ar_'+m.id+'" value="yes" checked><span><b>受注した</b><small>正式な見積もり（開始・完了予定日あり）を送ります</small></span></label><label class="rdo mw"><input type="radio" name="ar_'+m.id+'" value="no"><span><b>対応完了（案件には繋がらなかった）</b><small>この依頼は終了します</small></span></label><button type="button" class="big" data-aft="'+m.id+'" style="background:#2F6B45">報告する</button><p class="pc-n">報告がない場合、新しい依頼への応募が止まります。受注したのに報告しない場合は、規約の違約金の対象です。</p>')+'</div>':'<div class="sys">依頼者に、その後を確認しています'+(b.done?'（'+esc(b.done)+'）':'')+'</div>';
     if(m.type==='prop')return '<div class="pc"><div class="pc-h">'+meetName(b.meet)+'の提案（送信済み）</div>'+gsHTML(b.rows)+'<dl>'+(b.place?'<dt>場所</dt><dd>'+esc(b.place)+'</dd>':'')+(b.url?'<dt>URL</dt><dd>'+esc(b.url)+'</dd>':'')+'<dt>確認事項</dt><dd>'+esc(b.todo)+'</dd><dt>所要時間</dt><dd>約'+(b.dur||30)+'分</dd><dt>候補日時</dt><dd>'+(b.slots||[]).map(function(s){return esc(s[0]+' '+s[1]+'〜'+s[2]);}).join('<br>')+'</dd><dt>費用</dt><dd>無料</dd><dt>見積もり</dt><dd>'+esc(b.estDue)+'</dd></dl>'+(st||'<p class="pc-ok">依頼者の日時選択待ち</p>')+'</div>';
@@ -2867,7 +2885,7 @@ function drawProMsgs(){var box=$('pmL');if(!box)return;var me=PC2.vendor.id;
     if(k==='ext')return chgForm({per:1});
     openSheet('<h3>依頼者と相談中</h3><p class="sp s2">3日後に再度、状況を確認します。</p><textarea id="tkW" rows="2" placeholder="状況（任意）"></textarea><button type="button" class="big" id="tkS">送信</button>');
     $('tkS').onclick=function(){api('proAct',{bidId:PC2.bid.id,msgId:bt.dataset.id,op:'talk',why:$('tkW').value.trim()}).then(function(j){closeSheet();PC2.msgs=j.msgs;PC2.bid=j.bid;drawPro();}).catch(fail);};};});each('[data-cxtalk]',box,function(bt){bt.onclick=function(){var t=$('ptx');if(t)t.focus();};});
-  each('[data-undo]',box,function(u){u.onclick=function(){api('proUndo',{bidId:PC2.bid.id,msgId:u.dataset.undo}).then(function(j){PC2.msgs=j.msgs;PC2.bid=j.bid;drawPro();toast('完了報告を取り消しました');}).catch(fail);};});}
+  unsBind(box,'v');each('[data-undo]',box,function(u){u.onclick=function(){api('proUndo',{bidId:PC2.bid.id,msgId:u.dataset.undo}).then(function(j){PC2.msgs=j.msgs;PC2.bid=j.bid;drawPro();toast('完了報告を取り消しました');}).catch(fail);};});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-aft]');if(!a||!PC2)return;e.preventDefault();var v=(document.querySelector('input[name="ar_'+a.dataset.aft+'"]:checked')||{}).value;if(!v)return;
   api('afterReport',{bidId:PC2.bid.id,op:v}).then(function(j){PC2.msgs=j.msgs;PC2.bid=j.bid;drawPro();toast('報告しました');if(v==='yes')setTimeout(function(){estForm(true);},400);}).catch(fail);},true);
 function proCard(type,body,after){api('proCard',{bidId:PC2.bid.id,type:type,body:body}).then(function(j){PC2.msgs=j.msgs;PC2.bid=j.bid;PC2.c=j.c;drawPro();if(after)after();}).catch(fail);}
