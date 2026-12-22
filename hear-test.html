@@ -33,6 +33,8 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
 </div>
 <div class="box"><b>運営：聞き取りの記録（本番）</b><div class="mut">利用者の聞き取り1回ごとの判定・時間・エラーと、相談ごとの正本（項目・更新の記録・会話）を見られます。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div><div id="ores"></div><div id="odet"></div></div>
+<div class="box"><b>運営：DBの速さ計測（Supabase）</b><div class="mut">合言葉が必要です。今のシートと、Supabaseのダミーの表（bench_messages）で、読み書きの時間を比べます。本番のデータはSupabaseに送りません。1回の計測に数十秒かかります。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="bgo" class="sub">計測する</button><select id="bn"><option value="3">各3回</option><option value="5">各5回</option></select><span id="bprog"></span></div><div id="bres"></div></div>
 <div class="box"><b>テスト：時間を進める（テスト案件だけ）</b><div class="mut">合言葉と担当者名が必要です。テストモードのときだけ使えます。時刻を進められるのは、デモの依頼者（?demo=user）の依頼だけで、その依頼の記録だけを過去へずらします。テスト案件についての知らせは、デモの利用者にだけ届きます（実際の利用者には送りません）。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="tgo" class="sub">テスト案件を読み込む</button><select id="tcase" style="max-width:22em"></select><span id="tprog"></span></div>
   <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap" id="tbtn"></div>
@@ -154,6 +156,12 @@ $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言�
 $('stop').onclick=function(){STOP=true;};
 
 
+/* 運営：DBの速さ計測（12/22） */
+$('bgo').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}var b=$('bgo');b.disabled=true;$('bprog').textContent='計測中…';var t0=Date.now();
+  (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsBench',{key:key,n:$('bn').value});}).then(function(j){if(!j.ok)throw new Error(j.error);
+    $('bprog').textContent='終わりました（画面で待った時間 '+((Date.now()-t0)/1000).toFixed(1)+'秒・各'+j.n+'回）';
+    $('bres').innerHTML='<table><tr><th>計測</th><th>最短</th><th>平均</th><th>結果</th></tr>'+j.rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+(r.min==null?'-':r.min+'ms')+'</td><td>'+(r.avg==null?'-':r.avg+'ms')+'</td><td>'+(r.err?'<b class="ng">'+esc(r.err)+'</b>':esc(r.info||''))+'</td></tr>';}).join('')+'</table>';
+  }).catch(function(e){$('bprog').textContent='止まりました：'+e.message;}).then(function(){b.disabled=false;});};
 /* テスト：時間を進める（12/20） */
 function tcall(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return Promise.reject();}
   return (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsTime',Object.assign({key:key,by:($('qby')&&$('qby').value.trim())||'運営'},extra||{}));}).then(function(j){if(!j.ok)throw new Error(j.error);return j;});}
