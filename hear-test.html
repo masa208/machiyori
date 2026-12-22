@@ -35,7 +35,7 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
 <div class="box"><b>運営：聞き取りの記録（本番）</b><div class="mut">利用者の聞き取り1回ごとの判定・時間・エラーと、相談ごとの正本（項目・更新の記録・会話）を見られます。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div><div id="ores"></div><div id="odet"></div></div>
 <div class="box"><b>運営：DBの速さ計測（Supabase）</b><div class="mut">合言葉が必要です。今のシートと、Supabaseのダミーの表（bench_messages）で、読み書きの時間を比べます。本番のデータはSupabaseに送りません。1回の計測に数十秒かかります。</div>
-  <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="bgo" class="sub">計測する</button><select id="bn"><option value="3">各3回</option><option value="5">各5回</option></select><span id="bprog"></span></div><div id="bres"></div></div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="bgo" class="sub">計測する</button><button id="bdi" class="sub">ブラウザから直接計測する</button><select id="bn"><option value="3">各3回</option><option value="5">各5回</option></select><span id="bprog"></span></div><div id="bres"></div></div>
 <div class="box"><b>テスト：時間を進める（テスト案件だけ）</b><div class="mut">合言葉と担当者名が必要です。テストモードのときだけ使えます。時刻を進められるのは、デモの依頼者（?demo=user）の依頼だけで、その依頼の記録だけを過去へずらします。テスト案件についての知らせは、デモの利用者にだけ届きます（実際の利用者には送りません）。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="tgo" class="sub">テスト案件を読み込む</button><select id="tcase" style="max-width:22em"></select><span id="tprog"></span></div>
   <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap" id="tbtn"></div>
@@ -162,6 +162,21 @@ $('bgo').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言
   (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsBench',{key:key,n:$('bn').value});}).then(function(j){if(!j.ok)throw new Error(j.error);
     $('bprog').textContent='終わりました（画面で待った時間 '+((Date.now()-t0)/1000).toFixed(1)+'秒・各'+j.n+'回）';
     $('bres').innerHTML='<table><tr><th>計測</th><th>最短</th><th>平均</th><th>結果</th></tr>'+j.rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+(r.min==null?'-':r.min+'ms')+'</td><td>'+(r.avg==null?'-':r.avg+'ms')+'</td><td>'+(r.err?'<b class="ng">'+esc(r.err)+'</b>':esc(r.info||''))+'</td></tr>';}).join('')+'</table>';
+  }).catch(function(e){$('bprog').textContent='止まりました：'+e.message;}).then(function(){b.disabled=false;});};
+/* 運営：ブラウザから直接Supabaseを読む速さ（12/22）。比べるためにGASを1回往復する時間も測る */
+$('bdi').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}var b=$('bdi');b.disabled=true;$('bprog').textContent='計測中…';var N=Number($('bn').value)||3,rows=[];
+  var tm=function(name,fn){var ts=[],info='',chain=Promise.resolve();for(var i=0;i<N;i++)chain=chain.then(function(){var t=performance.now();return fn().then(function(x){info=x||info;ts.push(performance.now()-t);});});
+    return chain.then(function(){rows.push({name:name,min:Math.round(Math.min.apply(null,ts)),avg:Math.round(ts.reduce(function(a,c){return a+c;},0)/ts.length),info:info});}).catch(function(e){rows.push({name:name,err:e.message});});};
+  var S,H;(TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsBench',{key:key,op:'pk'});}).then(function(j){if(!j.ok)throw new Error(j.error);S=j.url+'/rest/v1/';H={apikey:j.pk};if(/^eyJ/.test(j.pk))H.Authorization='Bearer '+j.pk;
+    var sb=function(path,o){o=o||{};return fetch(S+path,{method:o.method||'GET',headers:Object.assign({},H,o.headers||{}),body:o.body}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('Supabase '+r.status+'：'+t.slice(0,120));});return o.method?'':r.json();});};
+    return tm('GAS：1回往復するだけ（何もしない）',function(){return api('opsBench',{key:key,op:'ping'}).then(function(){return '';});})
+    .then(function(){return tm('直接：1つのやり取りのメッセージを読む',function(){return sb('bench_messages?select=*&bid_id=eq.B7&order=created_at').then(function(a){return a.length+'件';});});})
+    .then(function(){return tm('直接：新着だけ読む（チャットの新着確認と同じ）',function(){return sb('bench_messages?select=*&bid_id=eq.B7&created_at=gt.'+encodeURIComponent(new Date(Date.now()-6e5).toISOString())).then(function(a){return a.length+'件';});});})
+    .then(function(){return tm('直接：1,000件を読む',function(){return sb('bench_messages?select=*',{}).then(function(a){return a.length+'件';});});})
+    .then(function(){return tm('直接：1件書いて消す',function(){var id='X'+Date.now()+Math.random().toString(36).slice(2,6);return sb('bench_messages',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:id,bid_id:'BX',type:'text',body:{text:'計測'}})}).then(function(){return sb('bench_messages?id=eq.'+id,{method:'DELETE'});}).then(function(){return '2回の通信';});});})
+    .then(function(){return tm('直接：3つまとめて読む（同時に送る）',function(){return Promise.all(['B1','B2','B3'].map(function(x){return sb('bench_messages?select=*&bid_id=eq.'+x);})).then(function(){return '3つ';});});});
+  }).then(function(){$('bprog').textContent='終わりました（ブラウザから直接・各'+N+'回）';
+    $('bres').innerHTML='<table><tr><th>計測</th><th>最短</th><th>平均</th><th>結果</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+(r.err?'-':r.min+'ms')+'</td><td>'+(r.err?'-':r.avg+'ms')+'</td><td>'+(r.err?'<b class="ng">'+esc(r.err)+'</b>':esc(r.info||''))+'</td></tr>';}).join('')+'</table>';
   }).catch(function(e){$('bprog').textContent='止まりました：'+e.message;}).then(function(){b.disabled=false;});};
 /* テスト：時間を進める（12/20） */
 function tcall(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return Promise.reject();}
