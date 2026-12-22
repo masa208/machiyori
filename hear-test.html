@@ -36,6 +36,8 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div><div id="ores"></div><div id="odet"></div></div>
 <div class="box"><b>運営：DBの速さ計測（Supabase）</b><div class="mut">合言葉が必要です。今のシートと、Supabaseのダミーの表（bench_messages）で、読み書きの時間を比べます。本番のデータはSupabaseに送りません。1回の計測に数十秒かかります。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="bgo" class="sub">計測する</button><button id="bdi" class="sub">ブラウザから直接計測する</button><select id="bn"><option value="3">各3回</option><option value="5">各5回</option></select><span id="bprog"></span></div><div id="bres"></div></div>
+<div class="box"><b>試験：LINEでSupabaseにログイン（計測用プロジェクト）</b><div class="mut">本番のログインとは別物です。LINEでログインし、Supabaseに登録されるかを確かめます。合言葉が必要です。</div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="lgo" class="sub">LINEでログインを試す</button><button id="lout" class="sub">ログアウト</button><span id="lprog"></span></div><div id="lres" class="mut" style="margin-top:6px"></div></div>
 <div class="box"><b>テスト：時間を進める（テスト案件だけ）</b><div class="mut">合言葉と担当者名が必要です。テストモードのときだけ使えます。時刻を進められるのは、デモの依頼者（?demo=user）の依頼だけで、その依頼の記録だけを過去へずらします。テスト案件についての知らせは、デモの利用者にだけ届きます（実際の利用者には送りません）。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="tgo" class="sub">テスト案件を読み込む</button><select id="tcase" style="max-width:22em"></select><span id="tprog"></span></div>
   <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap" id="tbtn"></div>
@@ -178,6 +180,14 @@ $('bdi').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言
   }).then(function(){$('bprog').textContent='終わりました（ブラウザから直接・各'+N+'回）';
     $('bres').innerHTML='<table><tr><th>計測</th><th>最短</th><th>平均</th><th>結果</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+(r.err?'-':r.min+'ms')+'</td><td>'+(r.err?'-':r.avg+'ms')+'</td><td>'+(r.err?'<b class="ng">'+esc(r.err)+'</b>':esc(r.info||''))+'</td></tr>';}).join('')+'</table>';
   }).catch(function(e){$('bprog').textContent='止まりました：'+e.message;}).then(function(){b.disabled=false;});};
+/* 試験：LINEでSupabaseにログイン（12/22）。公開してよい鍵はスクリプトプロパティから受け取る */
+var SBC=null;function sbClient(){if(SBC)return Promise.resolve(SBC);var key=$('key').value.trim()||sessionStorage.getItem('mkey')||'';if(!key)return Promise.reject(new Error('合言葉を入れてください'));
+  return (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsBench',{key:key,op:'pk'});}).then(function(j){if(!j.ok)throw new Error(j.error);
+    return new Promise(function(ok,ng){if(window.supabase)return ok();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=function(){ng(new Error('部品を読み込めません'));};document.head.appendChild(sc);}).then(function(){SBC=window.supabase.createClient(j.url,j.pk);return SBC;});});}
+function lShow(){return sbClient().then(function(c){return c.auth.getUser();}).then(function(r){var u=r.data&&r.data.user;$('lres').innerHTML=u?'<b>ログインできています</b>：Supabaseの利用者ID '+esc(u.id)+'／ログイン方法 '+esc((u.app_metadata||{}).provider||'')+'／名前 '+esc((u.user_metadata||{}).name||(u.user_metadata||{}).full_name||'')+'／メール '+esc(u.email||'なし'):'まだログインしていません';}).catch(function(e){$('lres').textContent=e.message;});}
+$('lgo').onclick=function(){var k=$('key').value.trim();if(k)sessionStorage.setItem('mkey',k);$('lprog').textContent='LINEへ移動します…';sbClient().then(function(c){return c.auth.signInWithOAuth({provider:'custom:line',options:{redirectTo:location.origin+location.pathname+'?sb=1'}});}).then(function(r){if(r&&r.error)throw r.error;}).catch(function(e){$('lprog').textContent='止まりました：'+e.message;});};
+$('lout').onclick=function(){sbClient().then(function(c){return c.auth.signOut();}).then(lShow);};
+if(/[?&]sb=1/.test(location.search)||/access_token|code=/.test(location.href)){setTimeout(function(){if(!$('key').value&&sessionStorage.getItem('mkey'))$('key').value=sessionStorage.getItem('mkey');lShow();},300);}
 /* テスト：時間を進める（12/20） */
 function tcall(extra){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return Promise.reject();}
   return (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsTime',Object.assign({key:key,by:($('qby')&&$('qby').value.trim())||'運営'},extra||{}));}).then(function(j){if(!j.ok)throw new Error(j.error);return j;});}
