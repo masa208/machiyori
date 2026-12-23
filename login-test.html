@@ -6,12 +6,15 @@
 main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:20px;margin:0}.sub{color:#666;font-size:13px;margin:4px 0 16px}
 #st{border-radius:12px;padding:16px;background:#fff;border:2px solid #ccc;margin-bottom:14px}#st b{display:block;font-size:19px}#st.ok{border-color:#2e7d4f;background:#eef7f0}#st.ng{border-color:#b3402e;background:#fbefec}#st span{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 dl{background:#fff;border-radius:12px;padding:4px 16px;margin:0 0 16px}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}dl div:last-child{border:0}dt{color:#666;flex:none}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
-button{display:block;width:100%;min-height:50px;border-radius:10px;font:600 16px/1.3 inherit;font-family:inherit;border:1px solid #bbb;background:#fff;color:#222;margin-bottom:10px}button.p{background:#067a3d;border-color:#067a3d;color:#fff}button:disabled{opacity:.5}
+button{display:block;width:100%;min-height:50px;border-radius:10px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;border:1px solid #bbb;background:#fff;color:#222;margin-bottom:10px}button.p{background:#067a3d;border-color:#067a3d;color:#fff}button:disabled{opacity:.5}button.k{background:#C94A28;border-color:#C94A28;color:#fff}
+#cd{background:#fff;border-radius:12px;padding:16px;margin:0 0 14px}#cd h2{font-size:18px;margin:0 0 6px}#cd p{font-size:14px;margin:0 0 10px}#cn{font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;border:1px solid #dce1dd;background:#f5f6f4;border-radius:10px;padding:8px 0;margin-bottom:6px}#cx{text-align:center;color:#555}#cd .wn{background:#fff3dc;border-radius:8px;padding:10px}
 </style></head><body><main>
 <h1>ログインの試験</h1><p class="sub">開発用のページです。一般の方はご利用になれません。</p>
 <div id="st" role="status"><b>準備しています</b><span></span></div>
 <dl><div><dt>開いた場所</dt><dd id="d0">—</dd></div><div><dt>入り方</dt><dd id="d1">—</dd></div><div><dt>かかった時間</dt><dd id="d2">—</dd></div><div><dt>LINEの番号（末尾4文字）</dt><dd id="d3">—</dd></div><div><dt>ログインの番号（先頭8文字）</dt><dd id="d4">—</dd></div><div><dt>データベース</dt><dd id="d5">—</dd></div></dl>
-<button class="p" id="b1" hidden>LINEでログイン</button><button class="p" id="b2" hidden>LIFFの証明でログイン</button><button id="b3" hidden>ログアウト</button>
+<button class="p" id="b1" hidden>LINEでログイン</button><button class="p" id="b2" hidden>LIFFの証明でログイン</button><button class="p" id="b4" hidden>アイコンで使う</button>
+<section id="cd" hidden><h2>アイコンからも使えるようにする</h2><p>次の画面でアイコンを追加してください。コードの入力を求められたら、このコードを入力します。</p><div id="cn"></div><p id="cx"></p><p class="wn">運営がこの番号をお聞きすることはありません。他の人に教えないでください。</p><button id="b5">コードをコピー</button><button class="k" id="b6">アイコンの追加に進む（試験1）</button><button id="b7">アイコンの追加に進む（試験2）</button></section>
+<button id="b3" hidden>ログアウト</button>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
@@ -25,7 +28,7 @@ const clean=()=>history.replaceState(null,'',location.origin+location.pathname);
 async function done(ses,how,ms){
   const u=ses.user,want=how==='LIFFの証明'?CFG.liffp:CFG.web,id=(u.identities||[]).find(x=>x.provider===want)||(u.identities||[])[0],sub=String(id&&(id.id||(id.identity_data||{}).sub)||'');
   set('d1',how);set('d2',ms);set('d3',sub?sub.slice(-4):'なし');set('d4',u.id.slice(0,8));say('ok','ログインできました','この画面を閉じて開き直すと、ログインが残っているかを確かめられます。');
-  show('b1',false);show('b2',false);show('b3',true);const t=performance.now(),r=await sb.from('users').select('id');set('d5',r.error?'エラー：'+r.error.message:'つながりました（'+r.data.length+'件・'+sec(t)+'）');
+  show('b1',false);show('b2',false);show('b3',true);show('b4',true);const t=performance.now(),r=await sb.from('users').select('id');set('d5',r.error?'エラー：'+r.error.message:'つながりました（'+r.data.length+'件・'+sec(t)+'）');
 }
 const fail=(w,e)=>{say('ng','ログインできませんでした',w+'：'+(e&&(e.message||e.code)||e||'不明'));show('b1',!isLiff);show('b2',isLiff);show('b3',false);};
 async function byLiff(){
@@ -47,6 +50,12 @@ const loadLiff=()=>new Promise((ok,ng)=>{const s=document.createElement('script'
   if(isLiff)return byLiff();
   say('','ログインしていません','下のボタンから試してください。');show('b1',true);
 }catch(e){fail('準備',e);}})();
+// アイコンをつなぐコードを出す
+let cd=null,tm;const tick=()=>{const l=Math.max(0,Math.ceil((new Date(cd.exp)-Date.now())/1000));$('cx').textContent=l?'有効期限：残り'+Math.floor(l/60)+'分'+('0'+l%60).slice(-2)+'秒':'有効期限が切れました。もう一度「アイコンで使う」を押してください';if(!l){clearInterval(tm);show('b4',true);$('b6').disabled=$('b7').disabled=true;}};
+$('b4').onclick=async()=>{$('b4').disabled=true;const a=await sb.rpc('login_me');if(a.error||a.data.state!=='ok'){$('b4').disabled=false;return say('ng','コードを表示できませんでした',a.error?a.error.message:'まち頼の利用者がまだ登録されていません（'+a.data.state+'）');}
+  const r=await sb.rpc('issue_code');$('b4').disabled=false;if(r.error)return say('ng','コードを表示できませんでした',r.error.message);cd=r.data;$('cn').textContent=cd.code.slice(0,4)+'-'+cd.code.slice(4);$('b6').disabled=$('b7').disabled=false;show('cd',true);show('b4',false);clearInterval(tm);tm=setInterval(tick,1000);tick();};
+$('b5').onclick=async()=>{try{await navigator.clipboard.writeText(cd.code);$('b5').textContent='コピーしました';}catch(e){$('b5').textContent='コピーできませんでした。番号を控えてください';}};
+const go=f=>{const u=new URL(f,location.href);u.search='?k='+cd.link;u.hash='';if(isLiff&&window.liff)liff.openWindow({url:u.href,external:true});else location.href=u.href;};$('b6').onclick=()=>go('icon-test.html');$('b7').onclick=()=>go('icon-test2.html');
 $('b1').onclick=byWeb;$('b2').onclick=byLiff;
-$('b3').onclick=async()=>{await sb.auth.signOut({scope:'local'});['d1','d2','d3','d4','d5'].forEach(i=>set(i,'—'));show('b3',false);show('b1',!isLiff);show('b2',isLiff);$('b1').disabled=false;say('','ログアウトしました');};
+$('b3').onclick=async()=>{await sb.auth.signOut({scope:'local'});['d1','d2','d3','d4','d5'].forEach(i=>set(i,'—'));show('b3',false);show('b4',false);show('cd',false);clearInterval(tm);show('b1',!isLiff);show('b2',isLiff);$('b1').disabled=false;say('','ログアウトしました');};
 </script></body></html>
