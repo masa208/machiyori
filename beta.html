@@ -510,7 +510,7 @@ body{background:#F5F6F4;margin:0}
 .inqbody{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:10px}.inqm{display:flex;gap:6px;align-items:flex-start}
 .inqav{width:30px;height:30px;border-radius:50%;background:#2F6B45;display:flex;align-items:center;justify-content:center;flex:none}.inqav svg{width:18px;height:18px;fill:#fff;stroke:none}
 .inqbub{background:#fff;border-radius:6px 14px 14px 14px;padding:8px 10px;flex:1;max-width:88%}.inqbub small{font-size:calc(12px*var(--fz,1));color:#66706A}.inqbub p{margin:2px 0 6px;font-size:calc(13px*var(--fz,1));line-height:1.65}
-.inqo{display:block;width:100%;text-align:left;font:inherit;font-size:calc(13px*var(--fz,1));font-weight:700;color:#2B2F2D;background:#fff;border:1.5px solid #2F6B45;border-radius:6px;padding:8px 10px;margin-top:6px;cursor:pointer}.inqo.sel{background:#EAF2EC}
+.inqo{display:block;width:100%;text-align:left;font:inherit;font-size:calc(13px*var(--fz,1));font-weight:700;color:#2B2F2D;background:#fff;border:1.5px solid #2F6B45;border-radius:6px;padding:8px 10px;margin-top:6px;cursor:pointer}.inqo.sel{background:#EAF2EC}.inqo small{display:block;font-weight:400;color:#66706A;font-size:calc(12px*var(--fz,1));margin-top:1px}.oab{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;background:#fff;border:1.5px solid #2F6B45;border-radius:8px;padding:12px 14px;margin:4px 0 14px;cursor:pointer}.oab b{display:block;font-size:calc(15px*var(--fz,1));color:#2F6B45}.oab small{display:block;font-size:calc(12px*var(--fz,1));line-height:1.6;color:#66706A;margin-top:2px}
 .inqme{align-self:flex-end;max-width:78%;background:#FFF6D9;border-radius:12px 4px 14px 14px;padding:8px 10px;font-size:calc(13px*var(--fz,1))}
 .inqf label{display:block;font-size:calc(13px*var(--fz,1));font-weight:700;margin-top:6px}.inqf em{font-style:normal;color:#C23B22;font-size:calc(12px*var(--fz,1))}.inqf textarea,.inqin textarea{width:100%;box-sizing:border-box;font:inherit;font-size:calc(13px*var(--fz,1));border:1px solid #CDD3CF;border-radius:6px;padding:6px;margin-top:3px}
 .inqs,.inqin button{display:block;margin:8px 0 0 auto;font:inherit;font-size:calc(13px*var(--fz,1));font-weight:700;color:#fff;background:#2F6B45;border:0;border-radius:18px;padding:7px 22px;cursor:pointer}.inqw{color:#C23B22;font-size:calc(13px*var(--fz,1));margin:4px 0 0}
@@ -1038,7 +1038,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=194;
+var APPVER_N=195;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1137,6 +1137,8 @@ function lgUser(bk,ttl){bk=typeof bk==='function'?bk:lgStart;lgPage(ttl||'相談
     lineBtn('LINEで登録 <small>おすすめ</small>',1,!AGREED)+'<button type="button" class="ghost2" id="obM"'+(AGREED?'':' disabled')+'>メールアドレスで登録</button><p class="note2">次回からはログインした状態で利用できます。</p>',bk);
   var ag=$('obAg');ag.onchange=function(){AGREED=ag.checked;$('lgLine').disabled=$('obM').disabled=!AGREED;$('lgLine').classList.toggle('off',!AGREED);};
   $('lgLine').onclick=function(){try{localStorage.setItem('mchy_agree','1');}catch(e){}if(this.tagName==='A')return;lineLogin();};$('obM').onclick=function(){lgMail('',bk);};}
+/* お問い合わせの方法（12/23）：LINE公式とアプリから選ぶ。OAURL が空なら、LINEは出さない */
+var OAURL='https://lin.ee/owTT45k';function oaOpen(){window.open(OAURL,'_blank','noopener');}
 var LG_BK=null;function lgMail(em,bk){if(bk)LG_BK=bk;lgPage('メールアドレスで登録','<form class="fm" id="mlF" novalidate><label for="lgE">メールアドレス</label><input id="lgE" type="email" autocomplete="email" inputmode="email" value="'+esc(em||'')+'"><label for="lgP">パスワード（8文字以上）</label><input id="lgP" type="password" autocomplete="new-password"><p class="err" id="lgErr" hidden></p><button class="big" type="submit">確認コードを送信</button></form>',function(){lgUser(LG_BK);});
   $('mlF').onsubmit=function(e){e.preventDefault();var er=$('lgErr');er.hidden=true;var bt=this.querySelector('.big'),m=$('lgE').value.trim(),pw=$('lgP').value;bt.disabled=true;
     api('mailCodeSend',{email:m,password:pw}).then(function(j){lgCode(m,pw,j.testCode);}).catch(function(x){er.textContent=x.message;er.hidden=false;}).then(function(){bt.disabled=false;});};}
@@ -1157,14 +1159,14 @@ function showLogin(mode){
     '<form class="fm" id="lgF" novalidate><label for="lgE">メールアドレス</label><input id="lgE" type="email" autocomplete="email" inputmode="email">'+
     '<label for="lgP">パスワード'+(mode==='new'?'（8文字以上）':'')+'</label><input id="lgP" type="password" autocomplete="'+(mode==='new'?'new-password':'current-password')+'">'+
     '<p class="err" id="lgErr" hidden></p><button class="big" type="submit">'+(mode==='new'?'登録する':'ログイン')+'</button></form>'+
-    (mode==='login'?'<p class="note2" style="text-align:center">パスワードをお忘れの方は<button type="button" class="lnk2" id="lgFg" style="display:inline;padding:0 2px">こちら</button></p>':'')+'</div>'+
+    (mode==='login'?'<p class="note2" style="text-align:center">パスワードをお忘れの方は<button type="button" class="lnk2" id="lgFg" style="display:inline;padding:0 2px">こちら</button></p>':'')+(OAURL?'<p class="note2" style="text-align:center">ログインでお困りの方は<button type="button" class="lnk2" id="lgOa" style="display:inline;padding:0 2px">LINEで問い合わせる</button></p>':'')+'</div>'+
     '<p class="note2">次回からはログインした状態で利用できます。<br>テスト版です。登録内容は本番公開前に削除する場合があります。</p>';
   lg.insertAdjacentHTML('beforeend','<p class="note2" style="text-align:center;opacity:.6">版 '+APPVER+'</p>');lg.insertAdjacentHTML('afterbegin','<button type="button" class="lgbk" id="lgBk" aria-label="前の画面に戻る">‹</button>');$('lgBk').onclick=lgStart;
   $('lgLine').onclick=function(){if(this.tagName==='A')return;lineLogin();};
   each('.tabs2 button',lg,function(b){b.onclick=function(){if(b.dataset.m==='new')lgStart(function(){showLogin('login');});else showLogin('login');};});
   $('lgF').onsubmit=function(e){e.preventDefault();var er=$('lgErr');er.hidden=true;var bt=this.querySelector('.big');bt.disabled=true;
     api(mode==='new'?'registerEmail':'loginEmail',{email:$('lgE').value,password:$('lgP').value}).then(saveLogin).catch(function(x){er.textContent=x.message;er.hidden=false;}).then(function(){bt.disabled=false;});};
-  var fg=$('lgFg');if(fg)fg.onclick=forgot;
+  var fg=$('lgFg');if(fg)fg.onclick=forgot;if($('lgOa'))$('lgOa').onclick=oaOpen;
 }
 function forgot(){
   lg.innerHTML='<h1>まち頼</h1><p class="lgs">パスワードの再設定</p><div class="lgbox"><form class="fm" id="fgF" novalidate><label for="fgE">登録済みのメールアドレス</label><input id="fgE" type="email" autocomplete="email"><button class="big" type="submit">再設定メールを送信</button></form><button type="button" class="lnk2" id="fgB">ログイン画面に戻る</button></div>';
@@ -2521,7 +2523,8 @@ var INQ={
   f3:{t:'打ち合わせ（現地調査・対面・オンライン）は無料です。専門家が提示した候補日時から選ぶと確定します。現地調査だけ・見積もりだけのご依頼もできます。',b:[]},
   f4:{t:'工事代金は専門家に直接お支払いください。まち頼が代金をお預かりすることはありません。お支払いは、工事完了後に完了報告を確認してから行ってください。',b:[]},
   f5:{t:'マイページ最下部の「退会」から手続きできます。進行中の依頼がある場合は、先に専門家とのやり取りを完了してください。',b:[]},
-  ops:{t:'運営スタッフが対応します。該当する項目を選択してください。',b:[['o1','専門家と連絡が取れない'],['o2','専門家とのトラブル'],['o3','ログインできない'],['o4','その他']]},
+  ops:{t:'お問い合わせの方法を選択してください。どちらも運営スタッフが対応します。',b:[['oln','LINEで問い合わせる','LINEのトークでやり取りします'],['app','アプリで問い合わせる','この画面で送信し、返信は履歴に残ります']]},
+  app:{t:'該当する項目を選択してください。',b:[['o1','専門家と連絡が取れない'],['o2','専門家とのトラブル'],['o3','ログインできない'],['o4','その他']]},
   form:{t:'ご意見・ご要望をお聞かせください。いただいた内容はサービス改善に活用します。',b:[],form:1}};
 function inqOpen(){var p=$('inqP');if(!p){p=document.createElement('div');p.id='inqP';p.className='inqp';p.setAttribute('role','dialog');p.setAttribute('aria-label','お問い合わせ');
     p.innerHTML='<div class="inqh"><b>お問い合わせ</b><button type="button" class="inqx" aria-label="とじる">✕</button></div><div class="inqbody" id="inqBody"></div>';ph.appendChild(p);
@@ -2530,14 +2533,15 @@ function inqOpen(){var p=$('inqP');if(!p){p=document.createElement('div');p.id='
 var INQAV='<span class="inqav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>';
 function inqBot(html){var bd=$('inqBody'),d=document.createElement('div');d.className='inqm';d.innerHTML=INQAV+'<div class="inqbub"><small>まち頼サポート</small>'+html+'</div>';bd.appendChild(d);setTimeout(function(){bd.scrollTop=bd.scrollHeight;},30);return d;}
 function inqMe(t){var bd=$('inqBody'),d=document.createElement('div');d.className='inqme';d.textContent=t;bd.appendChild(d);}
-function inqBtns(d){each('.inqo',d,function(z){z.onclick=function(){z.classList.add('sel');inqMe(z.textContent.replace(/^≫ /,''));var g=z.dataset.k;
+function inqBtns(d){each('.inqo',d,function(z){z.onclick=function(){z.classList.add('sel');inqMe(((z.querySelector('b')||z).textContent).replace(/^≫ /,''));var g=z.dataset.k;
+  if(g==='oln'){oaOpen();var o=inqBot('<p>LINEを開きます。依頼についてのお問い合わせは、依頼の題名を添えてお送りください。</p><button type="button" class="inqo" data-k="top">≫ はじめのメニューに戻る</button>');inqBtns(o);return;}
   if(g==='end'){inqBot('<p>ご利用ありがとうございました。またいつでもどうぞ。</p>');return;}
   if(g==='hist'){$('inqP').classList.remove('on');inquiry();return;}
   if(/^o\d$/.test(g)){inqChat(z.textContent);return;}inqSay(g);};});}
-function inqSay(k){var n=INQ[k],btns=n.b.slice();if(k!=='top')btns=btns.concat([['top','≫ はじめのメニューに戻る'],['end','≫ 終了する']]);
+function inqSay(k){if(k==='ops'&&!OAURL)k='app';var n=INQ[k],btns=n.b.slice();if(k!=='top')btns=btns.concat([['top','≫ はじめのメニューに戻る'],['end','≫ 終了する']]);
   var html='<p>'+esc(n.t).replace(/\n/g,'<br>')+'</p>';
   if(n.form)html+='<form class="inqf" novalidate><label>ご意見・ご要望 <em>必須</em><textarea rows="3" placeholder="内容をご記入ください"></textarea></label><p class="inqw" hidden>ご意見・ご要望を入力してください</p><button type="submit" class="inqs">送信</button></form>';
-  html+=btns.map(function(x){return '<button type="button" class="inqo" data-k="'+x[0]+'">'+x[1]+'</button>';}).join('');
+  html+=btns.map(function(x){return '<button type="button" class="inqo" data-k="'+x[0]+'">'+(x[2]?'<b>'+x[1]+'</b><small>'+x[2]+'</small>':x[1])+'</button>';}).join('');
   var d=inqBot(html);inqBtns(d);
   var f=d.querySelector('.inqf');if(f)f.onsubmit=function(e){e.preventDefault();var v=f.querySelector('textarea').value.trim();if(!v){f.querySelector('.inqw').hidden=false;return;}
     var s=f.querySelector('.inqs');s.disabled=true;api('inquiry',{type:'ご意見・ご要望',body:v}).then(function(){inqMe('（ご意見を送信しました）');inqBot('<p>送信しました。ありがとうございます。いただいたご意見は、運営がすべて確認しています。</p>');}).catch(function(err){s.disabled=false;fail(err);});};}
@@ -2569,8 +2573,9 @@ function stpHTML(c,x,ms,u){var s=x.state,eo=c&&c.estOnly,typ=c&&c.purpose?'':eo=
 function vStep(){return stpHTML(CH.c,CH.bid,CH.msgs,true)+prevLink(CH.bid);}
 
 function inquiry(){
-  setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>運営への問い合わせ</b><span>まち頼 運営事務局</span></div></div><div class="arw"><form class="pf pf2" id="qf" novalidate><div class="lab">お問い合わせの種類 <em class="rq">必須</em></div><div class="qty">'+QT.map(function(t){return '<label class="rd2"><input type="radio" name="qt" value="'+t+'">'+t+'</label>';}).join('')+'</div><label>内容 <em class="rq">必須</em><textarea id="qb" rows="6" placeholder="対象の依頼と、発生した内容を入力してください"></textarea></label><p class="warn" id="qw" hidden>種類を選択し、内容を入力してください</p><button class="big" type="submit">送信</button><p class="pc-n">1営業日以内に、アプリ内（この画面の「お問い合わせ履歴」）でご返信します。</p></form><div id="qh"></div></div>');
+  setPane('<div class="ph2"><button type="button" class="bk" aria-label="戻る">‹</button><div class="pt"><b>運営への問い合わせ</b><span>まち頼 運営事務局</span></div></div><div class="arw">'+(OAURL?'<div class="sec">LINEで問い合わせる</div><button type="button" class="oab" id="oaB"><b>LINEを開く</b><small>LINEのトークでやり取りします。依頼についてのお問い合わせは、依頼の題名を添えてください</small></button><div class="sec">アプリで問い合わせる</div>':'')+'<form class="pf pf2" id="qf" novalidate><div class="lab">お問い合わせの種類 <em class="rq">必須</em></div><div class="qty">'+QT.map(function(t){return '<label class="rd2"><input type="radio" name="qt" value="'+t+'">'+t+'</label>';}).join('')+'</div><label>内容 <em class="rq">必須</em><textarea id="qb" rows="6" placeholder="対象の依頼と、発生した内容を入力してください"></textarea></label><p class="warn" id="qw" hidden>種類を選択し、内容を入力してください</p><button class="big" type="submit">送信</button><p class="pc-n">1営業日以内に、アプリ内（この画面の「お問い合わせ履歴」）でご返信します。</p></form><div id="qh"></div></div>');
   api('inquiries').then(function(j){var h=$('qh');if(!h||!j.items.length)return;h.innerHTML='<div class="sec">お問い合わせ履歴</div><div class="list">'+j.items.map(function(q){return '<div class="card"><span class="tag" style="'+(q.reply?'':'background:#DCE1DD;color:var(--sb)')+'">'+(q.reply?'返信あり':'確認中')+'</span><b>'+esc(q.type)+'</b><span class="meta"><span>'+esc(q.body)+'</span></span>'+(q.reply?'<div class="qrep"><b>運営より</b>'+esc(q.reply)+'</div>':'')+'</div>';}).join('')+'</div>';}).catch(function(){});
+  if($('oaB'))$('oaB').onclick=oaOpen;
   $('qf').onsubmit=function(e){e.preventDefault();var r=document.querySelector('input[name=qt]:checked'),b=$('qb').value.trim();if(!r||!b){$('qw').hidden=false;return;}
     api('inquiry',{type:r.value,body:b}).then(function(){toast('送信しました');inquiry();}).catch(fail);};
 }
