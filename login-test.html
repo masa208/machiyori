@@ -13,7 +13,7 @@ button{display:block;width:100%;min-height:50px;border-radius:10px;font-family:i
 <div id="st" role="status"><b>準備しています</b><span></span></div>
 <dl><div><dt>開いた場所</dt><dd id="d0">—</dd></div><div><dt>入り方</dt><dd id="d1">—</dd></div><div><dt>かかった時間</dt><dd id="d2">—</dd></div><div><dt>LINEの番号（末尾4文字）</dt><dd id="d3">—</dd></div><div><dt>ログインの番号（先頭8文字）</dt><dd id="d4">—</dd></div><div><dt>データベース</dt><dd id="d5">—</dd></div></dl>
 <button class="p" id="b1" hidden>LINEでログイン</button><button class="p" id="b2" hidden>LIFFの証明でログイン</button><button class="p" id="b4" hidden>アイコンで使う</button>
-<section id="cd" hidden><h2>アイコンからも使えるようにする</h2><p>次の画面でアイコンを追加してください。コードの入力を求められたら、このコードを入力します。</p><div id="cn"></div><p id="cx"></p><p class="wn">運営がこの番号をお聞きすることはありません。他の人に教えないでください。</p><button id="b5">コードをコピー</button><button class="k" id="b6">アイコンの追加に進む（試験1）</button><button id="b7">アイコンの追加に進む（試験2）</button></section>
+<section id="cd" hidden><h2>アイコンからも使えるようにする</h2><p>次の画面でアイコンを追加してください。コードの入力を求められたら、このコードを入力します。</p><div id="cn"></div><p id="cx"></p><p class="wn">運営がこの番号をお聞きすることはありません。他の人に教えないでください。</p><button id="b5">コードをコピー</button><button class="k" id="b6">アイコンの追加に進む（試験1）</button><button id="b8">Safariで試す：アドレスをコピー</button></section>
 <button id="b3" hidden>ログアウト</button>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -45,17 +45,17 @@ const loadLiff=()=>new Promise((ok,ng)=>{const s=document.createElement('script'
   if(inLine&&!code&&!err&&!CFG.liff.startsWith('@@')){try{await loadLiff();await liff.init({liffId:CFG.liff});isLiff=liff.isInClient();}catch(e){set('d5','LIFF：'+(e.message||e));}}
   set('d0',place());
   if(err){clean();return fail('LINEでログイン',err);}
-  if(code){clean();const {data,error}=await sb.auth.exchangeCodeForSession(code);if(error)return fail('LINEでログイン',error);const t=+sessionStorage.getItem('t');return done(data.session,'LINEでログイン',t?((Date.now()-t)/1000).toFixed(1)+'秒（LINEの操作を含む）':'—');}
+  if(code){clean();const {data,error}=await sb.auth.exchangeCodeForSession(code);if(error&&/verifier/i.test(error.message||'')){if(!sessionStorage.getItem('again')){sessionStorage.setItem('again','1');say('','もう一度ログインしています','別のブラウザで開かれたため、続きから行います。');return byWeb();}sessionStorage.removeItem('again');return fail('LINEでログイン','別のブラウザで開かれました。もう一度「LINEでログイン」を押してください');}if(error)return fail('LINEでログイン',error);sessionStorage.removeItem('again');const t=+sessionStorage.getItem('t');return done(data.session,'LINEでログイン',t?((Date.now()-t)/1000).toFixed(1)+'秒（LINEの操作を含む）':'—');}
   const {data}=await sb.auth.getSession();if(data.session){const r=await sb.auth.getUser();if(!r.error){data.session.user=r.data.user;return done(data.session,'前回のログインが残っていた',sec(T0));}await sb.auth.signOut({scope:'local'});}
   if(isLiff)return byLiff();
   say('','ログインしていません','下のボタンから試してください。');show('b1',true);
 }catch(e){fail('準備',e);}})();
 // アイコンをつなぐコードを出す
-let cd=null,tm;const tick=()=>{const l=Math.max(0,Math.ceil((new Date(cd.exp)-Date.now())/1000));$('cx').textContent=l?'有効期限：残り'+Math.floor(l/60)+'分'+('0'+l%60).slice(-2)+'秒':'有効期限が切れました。もう一度「アイコンで使う」を押してください';if(!l){clearInterval(tm);show('b4',true);$('b6').disabled=$('b7').disabled=true;}};
+let cd=null,tm;const tick=()=>{const l=Math.max(0,Math.ceil((new Date(cd.exp)-Date.now())/1000));$('cx').textContent=l?'有効期限：残り'+Math.floor(l/60)+'分'+('0'+l%60).slice(-2)+'秒':'有効期限が切れました。もう一度「アイコンで使う」を押してください';if(!l){clearInterval(tm);show('b4',true);$('b6').disabled=$('b8').disabled=true;}};
 $('b4').onclick=async()=>{$('b4').disabled=true;const a=await sb.rpc('login_me');if(a.error||a.data.state!=='ok'){$('b4').disabled=false;return say('ng','コードを表示できませんでした',a.error?a.error.message:'まち頼の利用者がまだ登録されていません（'+a.data.state+'）');}
-  const r=await sb.rpc('issue_code');$('b4').disabled=false;if(r.error)return say('ng','コードを表示できませんでした',r.error.message);cd=r.data;$('cn').textContent=cd.code.slice(0,4)+'-'+cd.code.slice(4);$('b6').disabled=$('b7').disabled=false;show('cd',true);show('b4',false);clearInterval(tm);tm=setInterval(tick,1000);tick();};
+  const r=await sb.rpc('issue_code');$('b4').disabled=false;if(r.error)return say('ng','コードを表示できませんでした',r.error.message);cd=r.data;$('cn').textContent=cd.code.slice(0,4)+'-'+cd.code.slice(4);$('b6').disabled=$('b8').disabled=false;$('b8').textContent='Safariで試す：アドレスをコピー';show('cd',true);show('b4',false);clearInterval(tm);tm=setInterval(tick,1000);tick();};
 $('b5').onclick=async()=>{try{await navigator.clipboard.writeText(cd.code);$('b5').textContent='コピーしました';}catch(e){$('b5').textContent='コピーできませんでした。番号を控えてください';}};
-const go=f=>{const u=new URL(f,location.href);u.search='?k='+cd.link;u.hash='';if(isLiff&&window.liff)liff.openWindow({url:u.href,external:true});else location.href=u.href;};$('b6').onclick=()=>go('icon-test.html');$('b7').onclick=()=>go('icon-test2.html');
+const go=f=>{const u=new URL(f,location.href);u.search='?k='+cd.link;u.hash='';if(isLiff&&window.liff)liff.openWindow({url:u.href,external:true});else location.href=u.href;};$('b6').onclick=()=>go('icon-test.html');$('b8').onclick=async()=>{const u=new URL('icon-test.html',location.href);u.search='?k='+cd.link;u.hash='';try{await navigator.clipboard.writeText(u.href);$('b8').textContent='コピーしました。Safariに貼り付けてください';}catch(e){$('b8').textContent='コピーできませんでした';}};
 $('b1').onclick=byWeb;$('b2').onclick=byLiff;
 $('b3').onclick=async()=>{await sb.auth.signOut({scope:'local'});['d1','d2','d3','d4','d5'].forEach(i=>set(i,'—'));show('b3',false);show('b4',false);show('cd',false);clearInterval(tm);show('b1',!isLiff);show('b2',isLiff);$('b1').disabled=false;say('','ログアウトしました');};
 </script></body></html>
