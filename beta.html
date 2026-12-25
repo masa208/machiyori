@@ -1039,7 +1039,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=200;
+var APPVER_N=201;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1273,7 +1273,7 @@ function doneSheet(){
 }
 function welcome(){
   openSheet('<button type="button" class="shbk" id="shBk" aria-label="前の画面に戻る">‹</button><h3>プロフィール登録</h3><p class="sp s2">次の3項目を入力してください。あとからマイページで変更できます。</p><form class="fm" id="wcF">'+
-    '<label for="wcL">お名前（本名）</label><div class="two"><input id="wcL" value="'+esc(ME.lastName||'')+'" maxlength="10" autocomplete="family-name" placeholder="姓（例：滝澤）" aria-label="姓"><input id="wcFn" value="'+esc(ME.firstName||'')+'" maxlength="10" autocomplete="given-name" placeholder="名（例：雅大）" aria-label="名"></div>'+
+    '<label for="wcL">お名前（本名）</label><div class="two"><input id="wcL" value="'+esc(ME.lastName||'')+'" maxlength="10" autocomplete="family-name" placeholder="姓（例：山田）" aria-label="姓"><input id="wcFn" value="'+esc(ME.firstName||'')+'" maxlength="10" autocomplete="given-name" placeholder="名（例：雅大）" aria-label="名"></div>'+
     '<p class="sp s2" style="font-size:calc(13px*var(--fz,1));margin-top:-4px">依頼時、専門家への通知には「〇〇様から依頼が届きました」と姓だけが表示されます</p>'+
     '<label for="wcN">ニックネーム</label><input id="wcN" value="'+esc((ME.callName||ME.name||'').slice(0,8))+'" maxlength="8" placeholder="例：まさ">'+
     '<p class="sp s2" style="font-size:calc(13px*var(--fz,1));margin-top:-4px">8文字以内。まちこがこの名前でお呼びします</p>'+
@@ -1558,15 +1558,16 @@ function fvOpen(op){var w=document.querySelector('.fv-win'),px=$('kbpx');if(!px)
   setTimeout(function(){clearInterval(iv);start();},900);}
 function concResume(tid){C={tid:tid,opening:'',busy:false};concKeep(tid);concPane();concExtras(false);var box=$('cl');box.innerHTML='<div class="typing">読み込み中…</div>';
   api('threadGet',{threadId:tid}).then(function(j){box.innerHTML='';$('cTitle').textContent=j.thread.title;var lastSheet=-1;j.items.forEach(function(m,i){if(m.sheet)lastSheet=i;});
-    j.items.forEach(function(m,i){if(m.text)cSay(m.text,m.role==='user');if(m.sheet)sheetCard(m.sheet,i===lastSheet&&i===j.items.length-1);});
-    var n=document.createElement('div');n.className='sys';n.textContent='前回の続きからお話しいただけます';box.appendChild(n);box.scrollTop=box.scrollHeight;}).catch(function(e){fail(e);closePane();});}
+    var ls=j.items[j.items.length-1],lb=ls&&ls.role==='assistant'&&!ls.sheet&&ls.text&&(askPh(ls.text)||/【[^】]{1,40}】/.test(ls.text)); // 続きから開いたときも、最後の問いのボタンを出す（12/25）
+    j.items.forEach(function(m,i){if(m.text)cSay(lb&&m===ls?cTail(cStrip(m.text)):m.text,m.role==='user');if(m.sheet)sheetCard(m.sheet,i===lastSheet&&i===j.items.length-1);});
+    var n=document.createElement('div');n.className='sys';n.textContent='前回の続きからお話しいただけます';box.appendChild(n);box.scrollTop=box.scrollHeight;if(lb){if(askPh(ls.text))photoBtns();else choiceBtns(ls.text);}}).catch(function(e){fail(e);closePane();});}
 function conc(op,firstText,req){
   H=null;C={tid:null,opening:op,first:firstText,busy:false,req:!!req||op==='どんなことでお困りですか？'||op==='どうされましたか？'};
   concPane();concExtras(!firstText);
   cSay(op,0);
   if(firstText){if(C.req)hClassify(firstText);else cSend(firstText);}
 }
-function cSay(t,me){var box=$('cl');if(!box)return;var fc=0;if(!me){t=String(t).replace(/\*\*/g,'').replace(/\[\[PLACE\]\]/g,'').replace(/\[\[SEARCH\]\][^\n]*/g,'').replace(/\[\[FACE:(\d)\]\]/g,function(m,n){fc=+n;return '';}).trim();}var d=document.createElement('div');d.className='mg'+(me?' me':' ai2');d.innerHTML=(me?'':(fc>=1&&fc<=6?'<img class="av2 avf" src="faces/f'+fc+'.webp" alt="">':charaImg()))+'<div class="bb">'+esc(t).replace(/\n/g,'<br>')+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
+function cSay(t,me){var box=$('cl');if(!box)return;var fc=0;if(!me){t=String(t).replace(/\*\*/g,'').replace(/\[\[PLACE\]\]/g,'').replace(/\[\[SEARCH\]\][^\n]*/g,'').replace(/\[\[FACE:(\d)\]\]/g,function(m,n){fc=+n;return '';}).replace(/【(?:内容を訂正する|この内容で依頼する)】/g,'').replace(/\n{3,}/g,'\n\n').trim();}var d=document.createElement('div');d.className='mg'+(me?' me':' ai2');d.innerHTML=(me?'':(fc>=1&&fc<=6?'<img class="av2 avf" src="faces/f'+fc+'.webp" alt="">':charaImg()))+'<div class="bb">'+esc(t).replace(/\n/g,'<br>')+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function cSend(v){
   if(C.jq){var sj=C.jq;C.jq=null;cSay(v,1);$('atx').placeholder='返信を入力';sj.detail=(sj.detail?sj.detail+'\n':'')+'（補足）'+v;sj._ex=v;sj._jd=0;sheetCard(sj,true);return;}
   C.sent=true;var rl=$('rcLine');if(rl)rl.remove();cSay(v,1);C.busy=true;var box=$('cl'),w=document.createElement('div');w.className='typing';w.textContent=charaName()+'が入力中…';box.appendChild(w);box.scrollTop=box.scrollHeight;
@@ -1579,10 +1580,23 @@ function cSend(v){
     api('threadGet',{threadId:C.tid}).then(function(j){var it=j.items||[],l=it[it.length-1],p=it[it.length-2];
       if(l&&l.role==='assistant'&&p&&p.role==='user'&&p.text===v){cShow({threadId:C.tid,reply:l.text,sheet:l.sheet,askPlace:false});C.busy=false;}else retry();}).catch(retry);
   });
-  function cShow(j){if(j.threadId){C.tid=j.threadId;concKeep(j.threadId);}w.remove();var hasC=!j.sheet&&!j.askPlace&&/【[^】]{1,40}】/.test(j.reply||'');cSay(hasC?cStrip(j.reply):j.reply,0);if(j.sheet)sheetCard(j.sheet,true);else if(j.askPlace)placeBtns();else choiceBtns(j.reply);C.busy=false;}
+  function cShow(j){if(j.threadId){C.tid=j.threadId;concKeep(j.threadId);}w.remove();var hasC=!j.sheet&&!j.askPlace&&/【[^】]{1,40}】/.test(j.reply||'');var pq=!j.sheet&&!j.askPlace&&askPh(j.reply),tx=hasC||j.sheet||j.askPlace||pq?cTail(cStrip(j.reply),j.askPlace):j.reply;if(tx)cSay(tx,0);
+    if(j.sheet){if(C.photos&&C.photos.length)j.sheet.photos=C.photos.slice(0,3);sheetCard(j.sheet,true);}else if(j.askPlace)placeBtns();else if(pq)photoBtns();else choiceBtns(j.reply);C.busy=false;}
 }
 /* 選択肢を本文から外し、「から選んでください」などの残りも消す */
 function cStrip(t){return String(t).replace(/【[^】]{1,40}】/g,'').replace(/(?:の中|下)?から(?:お)?選んで(?:ください|くださいね|いただけますか[？?]?)。?/g,'').replace(/[、。]\s*$/,'。').replace(/？。/g,'？').replace(/[ 　]+\n/g,'\n').trim();}
+/* 文が途中で終わっているとき（「別の場所の場合は、」）：ボタンを選ぶ案内で結ぶ（12/25） */
+function cTail(t,pl){t=String(t);if(/(場合は|なら|ときは|でしたら)[、,]?。?$/.test(t))return t.replace(/[、,]?。?$/,'')+'、下から選んでください。';return pl&&t&&!/選[んび]/.test(t)?t+'\n市町村を下から選んでください。':t;}
+/* 写真をお願いする返事か（12/25）：写真を選ぶボタンと、写真なしで進むボタンを必ず出す */
+var PHB_=/写真を?(?:添付|送|選|追加|つけ|付け|アップ)/;
+function askPh(t){t=String(t||'');var m=t.match(/【[^】]{1,40}】/g);if(m)return m.some(function(x){return PHB_.test(x);});return /写真/.test(t)&&!/撮影/.test(t)&&/(添付|送って|送れ|見せて|アップロード|お持ち|あれば|ありますか|ありましたら)/.test(t);}
+function photoBtns(){var box=$('cl');if(!box)return;each('.cbt',box,function(x){x.remove();});C.photos=C.photos||[];var b=document.createElement('div');b.className='chs cbt';box.appendChild(b);
+  phPick(b,C.photos,function(n){if(C.busy)return;b.remove();cSend(n?'写真を'+n+'枚添付しました':'写真はありません');});}
+function phPick(b,ph,done){var box=$('cl'),draw=function(){b.innerHTML=(ph.length?'<div class="hs-ph">'+ph.map(function(u,i){return '<span><img src="'+u+'" alt="写真'+(i+1)+'"><button type="button" class="hpx" data-x="'+i+'" aria-label="この写真を消す">×</button></span>';}).join('')+'</div>':'')+
+      (ph.length<3?'<label class="hs-pk"><input type="file" accept="image/*" multiple hidden>'+(ph.length?'もう1枚選ぶ':'写真を選ぶ')+'</label>':'')+(ph.length?'<button type="button" class="pri" data-go="1">これで次へ</button>':'<button type="button" class="gr" data-no="1">写真はありません</button>');
+      var fi=b.querySelector('input[type=file]');if(fi)fi.onchange=function(e){var fs=[].slice.call(e.target.files).slice(0,3-ph.length);fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(u){ph.push(u);});});},Promise.resolve()).then(draw);};
+      each('[data-x]',b,function(x){x.onclick=function(){ph.splice(+x.dataset.x,1);draw();};});
+      var g=b.querySelector('[data-go]');if(g)g.onclick=function(){done(ph.length);};var n=b.querySelector('[data-no]');if(n)n.onclick=function(){done(0);};box.scrollTop=box.scrollHeight;};draw();}
 /* 返事が届かなかったときの案内と、送り直しのボタン */
 function cRetry(v){cSay('ごめんなさい、うまく届きませんでした。電波のよいところで、もう一度送ってみてください。',0);var box=$('cl');each('.cbt',box,function(x){x.remove();});var b=document.createElement('div');b.className='chs cbt';b.innerHTML='<button type="button">もう一度送る</button>';box.appendChild(b);box.scrollTop=box.scrollHeight;
   b.querySelector('button').onclick=function(){if(C.busy)return;b.remove();var ms=box.querySelectorAll('.mg.me');var lm=ms[ms.length-1];if(lm)lm.remove();cSend(v);};}
@@ -1642,7 +1656,7 @@ function scopeHTML(s){var sc=s.scope||'通常',L=['お住まいの地域で、�
   return '<div class="pcsc"><span>ご依頼を届ける相手</span>'+L.map(function(x){return '<b>'+esc(x)+'</b>';}).join('')+'<small>専門家のお名前は、応募があるまで表示されません。</small></div>';}
 /* 苗字（12/12・必須）：まだ入れていない人には、依頼のときに一度だけ聞く。専門家への通知に「〇〇さんから依頼が届きました」と出す */
 function fnVal(id){var e=$(id);if(!e)return {ok:true,v:''};var v=e.value.replace(/[\s　]/g,'');if(!v)return {ok:false,msg:'名を入力してください',el:e};if(/\d|@|https?:/i.test(v))return {ok:false,msg:'名に数字や記号は使えません',el:e};return {ok:true,v:v};}
-function lnHTML(id){return ME&&ME.lastName?'':'<label for="'+id+'">苗字 <em class="rq">必須</em></label><input id="'+id+'" maxlength="10" autocomplete="family-name" placeholder="例：滝澤"><p class="sp s2" style="font-size:calc(13px*var(--fz,1));margin-top:-4px">専門家へのお知らせに「〇〇様から依頼が届きました」と出ます。名前やご住所の詳細は出ません。</p>';}
+function lnHTML(id){return ME&&ME.lastName?'':'<label for="'+id+'">苗字 <em class="rq">必須</em></label><input id="'+id+'" maxlength="10" autocomplete="family-name" placeholder="例：山田"><p class="sp s2" style="font-size:calc(13px*var(--fz,1));margin-top:-4px">専門家へのお知らせに「〇〇様から依頼が届きました」と出ます。名前やご住所の詳細は出ません。</p>';}
 function lnVal(id){var e=$(id);if(!e)return {ok:true,v:''};var v=e.value.replace(/[\s　]/g,'');if(!v)return {ok:false,msg:'苗字を入力してください',el:e};if(/\d|@|https?:/i.test(v))return {ok:false,msg:'苗字に数字や記号は使えません',el:e};return {ok:true,v:v};}
 /* オプションは片方だけ（12/18） */
 function optOne(a,b){var A=$(a),B=$(b);if(!A||!B)return;A.addEventListener('change',function(){if(A.checked)B.checked=false;});B.addEventListener('change',function(){if(B.checked)A.checked=false;});}
@@ -2101,7 +2115,7 @@ function renderMy(){var lv=level(Number(ME.points)||0);
   setupBind(scr);
   each('.mrow',scr,function(b){b.onclick=function(){var k=b.dataset.m;
     if(k==='fs'){fsNext();var sm=b.querySelector('small');if(sm)sm.textContent=FS_L[fsGet()]+'';return;} /* 文字サイズ（12/16） */
-    if(k==='ln'){openSheet('<h3>お名前（本名）</h3><div class="fm"><div class="two"><input class="nmi" id="lnI" value="'+esc(ME.lastName||'')+'" maxlength="10" autocomplete="family-name" placeholder="姓（例：滝澤）" aria-label="姓"><input class="nmi" id="fnI" value="'+esc(ME.firstName||'')+'" maxlength="10" autocomplete="given-name" placeholder="名（例：雅大）" aria-label="名"></div></div><p class="sp s2" style="font-size:calc(13px*var(--fz,1))">依頼時、専門家への通知には「〇〇様から依頼が届きました」と姓だけが表示されます</p><button type="button" class="big" id="lnS">保存する</button>');$('lnS').onclick=function(){var lv=lnVal('lnI');if(!lv.ok){toast(lv.msg.replace('苗字','姓'));return;}var fv=fnVal('fnI');if(!fv.ok){toast(fv.msg);return;}prof({lastName:lv.v,firstName:fv.v});};} // 苗字（12/12）
+    if(k==='ln'){openSheet('<h3>お名前（本名）</h3><div class="fm"><div class="two"><input class="nmi" id="lnI" value="'+esc(ME.lastName||'')+'" maxlength="10" autocomplete="family-name" placeholder="姓（例：山田）" aria-label="姓"><input class="nmi" id="fnI" value="'+esc(ME.firstName||'')+'" maxlength="10" autocomplete="given-name" placeholder="名（例：雅大）" aria-label="名"></div></div><p class="sp s2" style="font-size:calc(13px*var(--fz,1))">依頼時、専門家への通知には「〇〇様から依頼が届きました」と姓だけが表示されます</p><button type="button" class="big" id="lnS">保存する</button>');$('lnS').onclick=function(){var lv=lnVal('lnI');if(!lv.ok){toast(lv.msg.replace('苗字','姓'));return;}var fv=fnVal('fnI');if(!fv.ok){toast(fv.msg);return;}prof({lastName:lv.v,firstName:fv.v});};} // 苗字（12/12）
     if(k==='nm'){openSheet('<h3>ニックネーム</h3><input class="nmi" id="nmI" value="'+esc(ME.callName||'')+'" maxlength="8" aria-label="ニックネーム"><button type="button" class="big" id="nmS">保存する</button>');$('nmS').onclick=function(){var v=$('nmI').value.trim();if(v)prof({callName:v});};}
     if(k==='ar'){openSheet('<h3>お住まいの市町村</h3><div class="fm">'+areaSel('arS',ME.area)+'</div><button type="button" class="big" id="arB">保存する</button>');$('arB').onclick=function(){prof({area:$('arS').value});};}
     if(k==='va'){if(PRO)areaPane();else api('proHome').then(function(j){PRO=j;areaPane();}).catch(fail);}
@@ -2273,12 +2287,7 @@ function hsAsk(q){HS.q=q;var box=hsBox();if(!box)return;var tt=$('cTitle');if(tt
   if(q.t)cSay(plc?'場所は'+ME.area+'で合っていますか？':q.t+(q.m?'\n（いくつでも選べます）':''),0);var b=document.createElement('div');b.className='chs cbt hq';box.appendChild(b);$('atx').placeholder='返信を入力';
   var send=function(v,shown){cSay(shown||[].concat(v).join('・'),1);hsGo({choice:{qid:q.id,value:v}});};
   if(!q.req&&q.id!=='_new'){var sk=document.createElement('div');sk.className='cbt hs-sk';sk.innerHTML='<button type="button">残りの質問はとばして確認へ</button>';sk.firstChild.onclick=function(){cSay('残りの質問はとばします',1);hsGo({choice:{qid:'_skip'}});};setTimeout(function(){if(b.parentNode)box.appendChild(sk);},0);} // 任意の質問はとばせる（12/19）
-  if(q.type==='写真'){var draw=function(){b.innerHTML=(HS.photos.length?'<div class="hs-ph">'+HS.photos.map(function(u,i){return '<span><img src="'+u+'" alt="写真'+(i+1)+'"><button type="button" class="hpx" data-x="'+i+'" aria-label="この写真を消す">×</button></span>';}).join('')+'</div>':'')+
-      (HS.photos.length<3?'<label class="hs-pk"><input type="file" accept="image/*" multiple hidden>'+(HS.photos.length?'もう1枚選ぶ':'写真を選ぶ')+'</label>':'')+(HS.photos.length?'<button type="button" class="pri" data-go="1">これで次へ</button>':'<button type="button" class="gr" data-no="1">写真はありません</button>');
-      var fi=b.querySelector('input[type=file]');if(fi)fi.onchange=function(e){var fs=[].slice.call(e.target.files).slice(0,3-HS.photos.length);fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(u){HS.photos.push(u);});});},Promise.resolve()).then(draw);};
-      each('[data-x]',b,function(x){x.onclick=function(){HS.photos.splice(+x.dataset.x,1);draw();};});
-      var g=b.querySelector('[data-go]');if(g)g.onclick=function(){send('あり','写真を'+HS.photos.length+'枚送りました');};var n=b.querySelector('[data-no]');if(n)n.onclick=function(){send('なし','写真はありません');};box.scrollTop=box.scrollHeight;};
-    return draw();}
+  if(q.type==='写真')return phPick(b,HS.photos,function(n){if(n)send('あり','写真を'+n+'枚送りました');else send('なし','写真はありません');});
   if(plc){b.innerHTML='<button type="button" data-v="1">はい</button><button type="button" data-v="0">違う場所</button>';b.querySelector('[data-v="1"]').onclick=function(){send(ME.area,'はい（'+ME.area+'）');};
     b.querySelector('[data-v="0"]').onclick=function(){HS.plx=1;b.remove();cSay('違う場所',1);hsAsk(Object.assign({},q,{t:'場所はどちらの市町村ですか？'}));};box.scrollTop=box.scrollHeight;return;}
   if(q.type==='場所'){var a=q.o.slice();if(ME&&ME.area&&a.indexOf(ME.area)>0){a.splice(a.indexOf(ME.area),1);a.unshift(ME.area);}
