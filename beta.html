@@ -2874,7 +2874,7 @@ function drawPro(){
   drawProMsgs();
 
   var e=$('tProp');if(e)e.onclick=propForm;e=$('tEst');if(e)e.onclick=function(){estForm();};e=$('tNoSv');if(e)e.onclick=function(){estForm(true);};
-  e=$('pEstM');if(e)e.onclick=function(){$('pmenu').hidden=true;s==='fixd'?estForm():estForm(true);};e=$('pPropM');if(e)e.onclick=function(){$('pmenu').hidden=true;propForm();}; // 12/19：＋メニューからも見積もり・打ち合わせの提案e=$('tRep');if(e)e.onclick=repForm;e=$('tSch');if(e)e.onclick=schForm;
+  e=$('pEstM');if(e)e.onclick=function(){$('pmenu').hidden=true;s==='fixd'?estForm():estForm(true);};e=$('pPropM');if(e)e.onclick=function(){$('pmenu').hidden=true;propForm();}; /* 12/19：＋メニューからも見積もり・打ち合わせの提案 */e=$('tRep');if(e)e.onclick=repForm;e=$('tSch');if(e)e.onclick=schForm;
   $('pInfo').onclick=function(){openSheet('<h3>依頼の内容</h3><div class="sht">'+SKP.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('')+'</div>'+((c.photos||[]).length?'<div class="phs">'+c.photos.map(function(u){return '<img src="'+esc(u)+'" alt="依頼の写真">';}).join('')+'</div>':''));};
   costBind('v');rcVBind();
   var f=$('pf');if(f){f.onsubmit=function(ev){ev.preventDefault();var t=$('ptx'),v=t.value.trim();if(!v)return;t.value='';pSend({text:v});};
