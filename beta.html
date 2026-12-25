@@ -1039,7 +1039,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=198;
+var APPVER_N=199;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1872,7 +1872,11 @@ function unsMenu(id,side,txt){openSheet((txt?'<button type="button" class="big s
         if(side==='u'){unsApply(CH.msgs,j.uns);CH.msgs=addMsgs(CH.msgs,j.msgs);drawMsgs();}else{unsApply(PC2.msgs,j.uns);PC2.msgs=addMsgs(PC2.msgs,j.msgs);drawProMsgs();}toast('送信を取り消しました');
       }).catch(function(e){b.disabled=false;fail(e);});};};}
 function addMsgs(a,b){var h={};a.forEach(function(m){h[m.id]=1;});return a.concat((b||[]).filter(function(m){if(h[m.id])return false;h[m.id]=1;return true;}));}
-function send(d){var l=CH.msgs[CH.msgs.length-1];d.bidId=CH.bid.id;d.since=l?l.createdAt:'';api('sendMsg',d).then(function(j){unsApply(CH.msgs,j.uns);CH.msgs=addMsgs(CH.msgs,j.msgs);CH.bid=j.bid;drawMsgs();}).catch(fail);}
+function send(d){var l=CH.msgs[CH.msgs.length-1];d.bidId=CH.bid.id;d.since=l?l.createdAt:'';api('sendMsg',d).then(function(j){unsApply(CH.msgs,j.uns);CH.msgs=addMsgs(CH.msgs,j.msgs);CH.bid=j.bid;drawMsgs();}).catch(function(e){backTxt('tx',d);fail(e);});}
+/* オンライン会議のURLか（サーバーの meetUrlOk_ と同じ・12/25） */
+function meetUrlOk(t){return /^https:\/\/((([a-z0-9-]+\.)*zoom\.us)|meet\.google\.com|teams\.microsoft\.com|teams\.live\.com|([a-z0-9-]+\.)*webex\.com)\/[^\s\/]\S*$/i.test(String(t||''));}
+/* 送れなかったときは、書いた文を欄に戻す（12/25） */
+function backTxt(id,d){var t=$(id);if(t&&!t.value&&d.text&&!d.img){t.value=d.text;try{t.dispatchEvent(new Event('input'));}catch(x){}}}
 /* メッセージの見た目（11/24）：日付の区切り・送った時刻・相手の顔と名前（続けて送ったときは最初だけ） */
 var CK3='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>'; // メッセージの紹介で使う印（CK2は別の関数の中だけにあった・11/24）
 var CWD='',CWP='';
@@ -2876,7 +2880,7 @@ function drawPro(){
 function pReqCard(c){var rows=SKP.map(function(k){return c[k[0]]?'<div class="sht-r"><span>'+k[1]+'</span><b>'+esc(c[k[0]])+'</b></div>':'';}).join('');if(!rows&&!(c.photos||[]).length)return '';
   var op=true;try{op=localStorage.getItem('mchy_rq_'+PC2.bid.id)!=='0';}catch(e){}
   return '<details class="prq"'+(op?' open':'')+' ontoggle="try{localStorage.setItem(\'mchy_rq_'+PC2.bid.id+'\',this.open?\'1\':\'0\')}catch(e){}"><summary>依頼内容'+(c.estOnly?'<small>'+(c.estOnly==='svy'?'現地調査だけ':'見積もりだけ')+'</small>':'')+'</summary><div class="sht">'+rows+'</div>'+((c.photos||[]).length?'<div class="phs">'+c.photos.map(function(u){return '<img src="'+esc(u)+'" alt="依頼の写真">';}).join('')+'</div>':'')+'</details>';}
-function pSend(d){var l=PC2.msgs[PC2.msgs.length-1];d.bidId=PC2.bid.id;d.since=l?l.createdAt:'';api('proSend',d).then(function(j){unsApply(PC2.msgs,j.uns);PC2.msgs=addMsgs(PC2.msgs,j.msgs);PC2.bid=j.bid;drawProMsgs();}).catch(fail);}
+function pSend(d){var l=PC2.msgs[PC2.msgs.length-1];d.bidId=PC2.bid.id;d.since=l?l.createdAt:'';api('proSend',d).then(function(j){unsApply(PC2.msgs,j.uns);PC2.msgs=addMsgs(PC2.msgs,j.msgs);PC2.bid=j.bid;drawProMsgs();}).catch(function(e){backTxt('ptx',d);fail(e);});}
 function gsHTML(r){return '<div class="gs"><b>費用の目安（税込）</b><ul>'+(r||[]).map(function(a){return '<li><span>'+esc(a[0])+'</span><em>'+esc(a[1])+'</em></li>';}).join('')+'</ul><small>※正式な金額は、打ち合わせのあとに見積もりで提示します</small></div>';}
 /* 以前の自動あいさつ（11/23にやめた）は、前からある応募に残っていても見せない */
 function notOldHi(m){return !(m.type==='text'&&/^はじめまして、.+です。詳しい状況を教えていただけますか？$/.test((m.body||{}).text||''));}
@@ -2935,7 +2939,7 @@ function propForm(){var rows=1,slots=1,dur=30,mt='svy',eo=PC2.c&&PC2.c.estOnly;i
   formPane('打ち合わせの提案',
     (eo==='svy'?'':'<section class="pps"><h4>やり方</h4><div class="mt3">'+Object.keys(MEET).map(function(k){return '<button type="button" data-m="'+k+'" class="'+(k===mt?'on':'')+'"><b>'+MEET[k][0]+'</b><small>'+MEET[k][1]+'</small></button>';}).join('')+'</div>'+
       '<div id="mtF" hidden><label>会う場所 <em class="rq">必須</em><input id="mtP" maxlength="60" placeholder="例：当社事務所（松本市○○町）"></label></div>'+
-      '<div id="mtO" hidden><label>会議のURL <em class="rq">必須</em><input id="mtU" inputmode="url" maxlength="300" placeholder="https://meet.google.com/…"></label><p class="ppn">URLは日時が決まったあと、依頼者にだけ表示されます。チャットにはURLを書けません。</p></div>'+
+      '<div id="mtO" hidden><label>会議のURL <em class="rq">必須</em><input id="mtU" inputmode="url" maxlength="300" placeholder="https://meet.google.com/…"></label><p class="ppn">Zoom・Google Meet・Microsoft Teams・WebexのURLを入力できます。URLは日時が決まったあと、依頼者にだけ表示されます。チャットにはURLを書けません。</p></div>'+
       (eo?'<div class="warn2" id="mtW">この依頼は「見積もりだけ」です。現地調査・対面で会う場合は、14日後に「その後の結果」の報告が必要になります。</div>':'')+'</section>')+
     '<section class="pps"><h4><i>①</i>費用の目安（税込）</h4><p class="pph">作業内容・条件と概算金額を入力してください</p><div id="gsList">'+row(0)+'</div><button type="button" class="addr" id="gsAdd">＋ 対応パターンを追加</button><p class="ppn">※正式な金額は、打ち合わせのあとに見積もりで提示します</p></section>'+
     '<section class="pps"><h4><i>②</i><span id="mtH">現地調査</span>について</h4><label>確認事項<input id="pp2" placeholder="例：状態と作業の範囲の確認"></label><div class="lab2">所要時間</div><div class="durs" role="radiogroup" aria-label="所要時間"><button type="button" role="radio" data-d="30" aria-checked="true" class="on">30分</button><button type="button" role="radio" data-d="60" aria-checked="false">60分</button></div><div class="lab2">候補日時 <small id="durN">依頼者が30分単位で開始時刻を選択します</small></div><div id="slList">'+slot(0)+'</div><button type="button" class="addr" id="slAdd">＋ 候補を追加</button><div class="free"><span>費用</span><b>無料</b></div><p class="ppn">打ち合わせ・現地調査は無料です。有料の調査・診断は、見積もりを出して依頼として受けてください。</p></section>'+
@@ -2947,7 +2951,7 @@ function propForm(){var rows=1,slots=1,dur=30,mt='svy',eo=PC2.c&&PC2.c.estOnly;i
       if(!out.length)return '費用の目安を1件以上入力してください';if(!$('pp2').value.trim())return '確認事項を入力してください';if(!sl.length)return '候補日時を入力してください（終了は開始より後の時刻にしてください）';
       var bd={rows:out,todo:$('pp2').value.trim(),dur:dur,slots:sl,estDue:'打ち合わせ後'+$('pp6').value,meet:mt};
       if(mt==='face'){bd.place=($('mtP').value||'').trim();if(!bd.place)return '会う場所を入力してください';}
-      if(mt==='online'){bd.url=($('mtU').value||'').trim();if(!/^https:\/\/\S+$/.test(bd.url))return '会議のURL（https://で始まるもの）を入力してください';}
+      if(mt==='online'){bd.url=($('mtU').value||'').trim();if(!meetUrlOk(bd.url))return 'オンライン会議のURLは、Zoom・Google Meet・Microsoft Teams・Webexのものを入力してください';}
       proCard('prop',bd);});
   function mtSet(k){mt=k;each('.mt3 button',pane,function(x){x.classList.toggle('on',x.dataset.m===k);});if($('mtF'))$('mtF').hidden=k!=='face';if($('mtO'))$('mtO').hidden=k!=='online';if($('mtW'))$('mtW').hidden=k==='online';$('mtH').textContent=k==='svy'?'現地調査':'打ち合わせ';}
   each('.mt3 button',pane,function(b){b.onclick=function(){mtSet(b.dataset.m);};});

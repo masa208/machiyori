@@ -1,61 +1,121 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ログイン試験"><title>ログインの試験</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>まち頼 会員登録の試験</title>
 <style>
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f4f5f3;color:#222;font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:20px;margin:0}.sub{color:#666;font-size:13px;margin:4px 0 16px}
-#st{border-radius:12px;padding:16px;background:#fff;border:2px solid #ccc;margin-bottom:14px}#st b{display:block;font-size:19px}#st.ok{border-color:#2e7d4f;background:#eef7f0}#st.ng{border-color:#b3402e;background:#fbefec}#st span{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-dl{background:#fff;border-radius:12px;padding:4px 16px;margin:0 0 16px}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}dl div:last-child{border:0}dt{color:#666;flex:none}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
-button{display:block;width:100%;min-height:50px;border-radius:10px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;border:1px solid #bbb;background:#fff;color:#222;margin-bottom:10px}button.p{background:#067a3d;border-color:#067a3d;color:#fff}button:disabled{opacity:.5}button.k{background:#C94A28;border-color:#C94A28;color:#fff}
-#cd{background:#fff;border-radius:12px;padding:16px;margin:0 0 14px}#cd h2{font-size:18px;margin:0 0 6px}#cd p{font-size:14px;margin:0 0 10px}#cn{font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;border:1px solid #dce1dd;background:#f5f6f4;border-radius:10px;padding:8px 0;margin-bottom:6px}#cx{text-align:center;color:#555}#cd .wn{background:#fff3dc;border-radius:8px;padding:10px}
-</style></head><body><main>
-<h1>ログインの試験</h1><p class="sub">開発用のページです。一般の方はご利用になれません。</p>
-<div id="st" role="status"><b>準備しています</b><span></span></div>
-<dl><div><dt>開いた場所</dt><dd id="d0">—</dd></div><div><dt>入り方</dt><dd id="d1">—</dd></div><div><dt>かかった時間</dt><dd id="d2">—</dd></div><div><dt>LINEの番号（末尾4文字）</dt><dd id="d3">—</dd></div><div><dt>ログインの番号（先頭8文字）</dt><dd id="d4">—</dd></div><div><dt>データベース</dt><dd id="d5">—</dd></div></dl>
-<button class="p" id="b1" hidden>LINEでログイン</button><button class="p" id="b2" hidden>LIFFの証明でログイン</button><button class="p" id="b4" hidden>アイコンで使う</button>
-<section id="cd" hidden><h2>アイコンからも使えるようにする</h2><p>次の画面でアイコンを追加してください。コードの入力を求められたら、このコードを入力します。</p><div id="cn"></div><p id="cx"></p><p class="wn">運営がこの番号をお聞きすることはありません。他の人に教えないでください。</p><button id="b5">コードをコピー</button><button class="k" id="b6">アイコンの追加に進む（試験1）</button><button id="b8">Safariで試す：アドレスをコピー</button></section>
-<button id="b3" hidden>ログアウト</button>
-</main>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#F5F6F4;color:#2B2F2D;font:16px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+main{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 40px}h1{font-size:28px;font-weight:900;color:#C94A28;text-align:center;margin:0;line-height:1.4}.sub{text-align:center;color:#5d6661;font-size:15px;margin:0 0 14px}
+.bx{background:#fff;border-radius:14px;padding:18px 16px;box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:14px}h2{font-size:20px;line-height:1.5;margin:0 0 6px;outline:0}.bx p{margin:0 0 12px;overflow-wrap:anywhere}.nt{font-size:14px;color:#4d5651}.ce{text-align:center}
+button,.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;border:1px solid #b9c2bc;background:#fff;color:#2B2F2D;margin-top:10px;padding:8px;text-decoration:none;cursor:pointer}.k{background:#C94A28;border-color:#C94A28;color:#fff}.g{background:#067a3c;border-color:#067a3c;color:#fff}.g small{background:#fff;color:#067a3c;border-radius:20px;padding:2px 9px;font-size:13px}button:disabled{opacity:.5;cursor:default}
+.lk{width:auto;min-height:44px;border:0;background:none;color:#1f5fae;text-decoration:underline;font-weight:400;font-size:16px;margin:0;padding:8px 0;justify-content:flex-start;text-align:left}
+.hp{border-top:1px solid #DCE1DD;margin-top:10px;padding-top:12px}.hp p{margin:0;font-size:15px}.hp .lk{display:flex;align-items:center}label{display:block;font-weight:700;margin:4px 0}input[type=email],input[type=text]{width:100%;font-family:inherit;font-size:18px;border:1px solid #7f8a83;border-radius:12px;padding:13px 12px;background:#fff;color:#2B2F2D}input.cd{font-size:32px;font-weight:800;letter-spacing:6px;text-align:center;border:2px solid #C94A28;padding:10px 4px}#nc{letter-spacing:2px}.cd::placeholder{color:#c3cac5;font-weight:400}
+input:focus-visible,button:focus-visible,.b:focus-visible{outline:3px solid #1f5fae;outline-offset:2px}.er{color:#A8321F;font-weight:700;font-size:15px;margin:8px 0 0!important}.er:empty{display:none}.wn{background:#FFF3DC;border-radius:10px;padding:11px 12px;font-size:15px;line-height:1.6;margin-top:14px}.or{display:flex;gap:8px;align-items:center;font-size:14px;color:#5d6661;margin:16px 0 4px}.or:before,.or:after{content:"";flex:1;border-top:1px solid #DCE1DD}
+select{width:100%;font-family:inherit;font-size:18px;border:1px solid #7f8a83;border-radius:12px;padding:12px;min-height:54px;background:#fff;color:#2B2F2D}select:focus-visible{outline:3px solid #1f5fae;outline-offset:2px}.f{margin-bottom:16px}.f .nt{margin:4px 0 0}.bad{border-color:#A8321F!important;border-width:2px!important}.ln{display:flex;flex-wrap:wrap;gap:0 18px}.oks{color:#2f7d57;font-weight:700;font-size:15px;white-space:nowrap}.bn{display:flex;align-items:center;gap:10px;background:#FFF3DC;border:1px solid #E5B95C;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:15px;line-height:1.5}.bn b{flex:1}.bn button{width:auto;min-height:44px;margin:0;padding:6px 14px;font-size:15px}#cn{font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;border:1px solid #DCE1DD;background:#F5F6F4;border-radius:10px;padding:8px 0}.ck{display:flex;gap:10px;align-items:center;min-height:48px;margin:8px 0 0}.ck input{width:26px;height:26px;flex:none;accent-color:#C94A28}.ok{width:64px;height:64px;border-radius:50%;background:#2f7d57;color:#fff;font-size:34px;display:grid;place-items:center;margin:4px auto 10px}
+details{font-size:14px;color:#4d5651}summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}dl{background:#fff;border-radius:12px;padding:4px 16px;margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee}dl div:last-child{border:0}dt{flex:none}dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}
+</style></head><body><main><h1>まち頼</h1><p class="sub" id="sub">確認しています</p>
+<section class="bx" id="wait"><p class="ce" id="wt" role="status" style="margin:0">確認しています</p><button id="again" hidden>もう一度試す</button></section>
+
+<section class="bx" id="start" hidden><button class="g" id="line" style="margin-top:0"></button><p class="nt" id="ln1" style="margin:8px 0 0"></p><p class="er" id="ln2" role="alert"></p><div class="or">または</div><button id="toMail">メールアドレスで続ける</button><p class="nt" style="margin:8px 0 0">登録もログインも同じボタンです。パスワードはありません。</p><p class="ce" style="margin:14px 0 0"><a href="https://lin.ee/owTT45k" style="color:#1f5fae">お困りの方はLINEで問い合わせる</a></p></section>
+
+<form class="bx" id="mail" hidden novalidate><p>入力したメールアドレスに、6桁の確認コードを送信します。</p><label for="em">メールアドレス</label><input type="email" id="em" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="example@example.jp" aria-describedby="e1"><p class="er" id="e1" role="alert"></p><button class="k" id="send">確認コードを送信</button><p class="nt" style="margin:12px 0 0">パスワードはありません。次回からはログインした状態で利用できます。</p><button type="button" class="lk" id="mbk">戻る</button></form>
+
+<form class="bx" id="code" hidden novalidate><h2 tabindex="-1">6桁の確認コードを入力</h2><p><b id="to"></b> に送信しました。</p><label for="cd">確認コード</label><input type="text" class="cd" id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-describedby="e2"><p class="nt ce" id="left" style="margin:6px 0 0"></p><p class="er" id="e2" role="alert"></p><button class="k" id="next">次へ</button><div class="wn">運営がこのコードをお聞きすることはありません。他の人に教えないでください。</div><p style="margin:16px 0 2px"><b>届かない場合</b></p><p class="nt" style="margin:0">迷惑メールフォルダと、受信の設定をご確認ください。</p><button type="button" class="lk" id="re">再送信</button><button type="button" class="lk" id="fix">別のメールアドレスで試す</button><div class="hp" id="ltB" hidden><button type="button" id="lt" style="margin-top:4px">あとで確認する</button><p class="nt" style="margin:8px 0 0">登録はこのまま完了します。初めて依頼する前に、もう一度確認をお願いします。</p></div><div class="hp mo"><p><b>初めての方・LINEで登録した方</b></p><button type="button" class="lk" data-to="start">LINEで続ける</button><p><b>メールで登録した方</b></p><a class="lk" href="https://lin.ee/owTT45k">LINEで問い合わせる</a></div></form>
+
+<section class="bx" id="stop" hidden><h2 tabindex="-1">確認コードを再送信してください</h2><p>入力の誤りが続いたため、この確認コードは使えなくなりました。</p><p class="er" id="e3" role="alert"></p><button class="k" id="re2">確認コードを再送信</button><button class="lk" id="fix2">別のメールアドレスで試す</button><div class="hp mo"><p><b>初めての方・LINEで登録した方</b></p><button type="button" class="lk" data-to="start">LINEで続ける</button><p><b>メールで登録した方</b></p><a class="lk" href="https://lin.ee/owTT45k">LINEで問い合わせる</a></div></section>
+
+<form class="bx" id="new" hidden novalidate><div class="f"><label for="ln">苗字</label><input type="text" id="ln" autocomplete="family-name" maxlength="20" placeholder="例：滝澤"><p class="nt">専門家へのお知らせに「〇〇様から依頼が届きました」と表示されます</p></div><div class="f"><label for="nk">ニックネーム</label><input type="text" id="nk" autocomplete="nickname" maxlength="20" placeholder="例：まさ"><p class="nt">8文字以内。本名でなくてもかまいません</p></div><div class="f"><label for="ar">お住まいの市町村</label><select id="ar"></select></div><div class="f" id="emL"><label for="ne">メールアドレス</label><input type="email" id="ne" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="example@example.jp"><p class="nt">LINEを利用できなくなったときに、ログインするためのアドレスです</p></div><div class="f" id="emM"><p style="margin:0;font-weight:700">メールアドレス</p><p style="margin:0"><b id="nm"></b> <span class="oks">✓ 確認済み</span></p></div><div class="ln"><button type="button" class="lk doc">利用規約を読む</button><button type="button" class="lk doc">プライバシーポリシーを読む</button></div><label class="ck"><input type="checkbox" id="ag">内容を確認し、同意します</label><p class="er" id="e4" role="alert"></p><button class="k" id="reg" disabled></button><div class="hp" id="lt2B" hidden><button type="button" id="lt2" style="margin-top:4px">あとで確認する</button><p class="nt" style="margin:8px 0 0">登録はこのまま完了します。初めて依頼する前に、もう一度確認をお願いします。</p></div></form>
+
+<section class="bx" id="taken" hidden><h2 tabindex="-1">このメールアドレスは登録済みです</h2><p><b id="tk"></b></p><p>以前に登録した内容を利用する場合は、LINEではなくSafariやChromeでまち頼を開き、「メールアドレスで続ける」からログインしてください。</p><button class="k" id="other">別のメールアドレスを使う</button><a class="b" href="https://lin.ee/owTT45k">LINEで問い合わせる</a></section>
+
+<form class="bx" id="num" hidden novalidate><h2 tabindex="-1">LINEで登録した方</h2><p>LINEでまち頼を開き、メニューの「アイコンの追加」に表示される<b>8桁の番号</b>を入力してください。</p><label for="nc">アイコン用の番号</label><input type="text" class="cd" id="nc" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000-0000" aria-describedby="e5"><p class="er" id="e5" role="alert"></p><button class="k" id="ngo">ログインする</button><div class="wn">運営がこの番号をお聞きすることはありません。</div><div style="border-top:1px solid #DCE1DD;margin:18px 0 14px"></div><h2>メールで登録した方</h2><button type="button" id="toMail2">メールアドレスで続ける</button></form>
+
+<section id="done" hidden><div class="bn" id="bn" hidden><b>メールアドレスの確認がまだです</b><button id="bnG">確認する</button></div><div class="bx"><div class="ok" aria-hidden="true">✓</div><h2 class="ce" tabindex="-1" id="dh">ログインしました</h2><p class="ce" id="dp">次回からは、ログインした状態で利用できます。</p><button class="k" id="go">まち頼をはじめる</button><button id="ic">ホーム画面にアイコンを追加する</button><p class="nt ce" id="gt" role="status" style="margin:10px 0 0">アイコンは、マイページからも追加できます。</p></div><div class="bx" id="icB" hidden><h2 tabindex="-1">アイコンからも利用できるようにする</h2><p>次の画面でアイコンを追加してください。番号の入力を求められたら、この番号を入力します。</p><div id="cn"></div><p class="nt ce" id="cx" style="margin:6px 0 0"></p><div class="wn">運営がこの番号をお聞きすることはありません。他の人に教えないでください。</div><button class="k" id="icG">アイコンの追加に進む</button></div></section>
+
+<details id="dt"><summary>試験の記録（開発用）</summary><dl><div><dt>開いた場所</dt><dd id="d0">—</dd></div><div><dt>入り方</dt><dd id="d1">—</dd></div><div><dt>送信にかかった時間</dt><dd id="d2">—</dd></div><div><dt>利用者の番号</dt><dd id="d3">—</dd></div></dl><button id="out">試験をやり直す（この端末だけログアウト）</button></details></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
 // 公開してよい値だけを書く（秘密の鍵は書かない）
-const CFG={url:'https://ejgbtuklktgmtsxvlowo.supabase.co',key:'sb_publishable_9hO_TK5JEk8VlgHH2GEgGA_kTsmnk2K',liff:'2011196111-XL0H0Zn2',web:'custom:line',liffp:'custom:line-liff'};
-const $=i=>document.getElementById(i),set=(i,t)=>{$(i).textContent=t;},say=(c,t,s)=>{$('st').className=c;$('st').children[0].textContent=t;$('st').children[1].textContent=s||'';},show=(i,v)=>{$(i).hidden=!v;};
-const T0=performance.now(),sec=t=>((performance.now()-t)/1000).toFixed(2)+'秒';const ua=navigator.userAgent,inLine=/\bLine\//.test(ua),alone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-const place=()=>alone?'ホーム画面のアイコン':inLine?(isLiff?'LINEアプリの中（LIFF）':'LINEアプリの中（普通のブラウザ）'):'ブラウザ（'+(/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iPhone':'パソコン')+'）';
-let sb,isLiff=false;
-const clean=()=>history.replaceState(null,'',location.origin+location.pathname);
-async function done(ses,how,ms){
-  const u=ses.user,want=how==='LIFFの証明'?CFG.liffp:CFG.web,id=(u.identities||[]).find(x=>x.provider===want)||(u.identities||[])[0],sub=String(id&&(id.id||(id.identity_data||{}).sub)||'');
-  set('d1',how);set('d2',ms);set('d3',sub?sub.slice(-4):'なし');set('d4',u.id.slice(0,8));say('ok','ログインできました','この画面を閉じて開き直すと、ログインが残っているかを確かめられます。');
-  show('b1',false);show('b2',false);show('b3',true);show('b4',true);const t=performance.now(),r=await sb.from('users').select('id');set('d5',r.error?'エラー：'+r.error.message:'つながりました（'+r.data.length+'件・'+sec(t)+'）');
-}
-const fail=(w,e)=>{say('ng','ログインできませんでした',w+'：'+(e&&(e.message||e.code)||e||'不明'));show('b1',!isLiff);show('b2',isLiff);show('b3',false);};
-async function byLiff(){
-  const t=performance.now();say('','確認しています');show('b2',false);const tk=liff.getIDToken();if(!tk)return fail('LIFFの証明','証明を受け取れませんでした');
-  const {data,error}=await sb.auth.signInWithIdToken({provider:CFG.liffp,token:tk});if(error)return fail('LIFFの証明',error);await done(data.session,'LIFFの証明',sec(t));
-}
-async function byWeb(){sessionStorage.setItem('t',Date.now());$('b1').disabled=true;const {error}=await sb.auth.signInWithOAuth({provider:CFG.web,options:{redirectTo:location.origin+location.pathname}});if(error){$('b1').disabled=false;fail('LINEでログイン',error);}}
+const CFG={url:'https://ejgbtuklktgmtsxvlowo.supabase.co',key:'sb_publishable_9hO_TK5JEk8VlgHH2GEgGA_kTsmnk2K',liff:'2011196111-XL0H0Zn2',web:'custom:line',liffp:'custom:line-liff',region:'ap-northeast-1',icon:'icon-test.html'};
+const NAGANO=[['中信（松本・木曽・北アルプス）',['松本市','塩尻市','安曇野市','大町市','麻績村','生坂村','山形村','朝日村','筑北村','木曽町','上松町','南木曽町','木祖村','王滝村','大桑村','池田町','松川村','白馬村','小谷村']],['南信（諏訪・上伊那・南信州）',['岡谷市','諏訪市','茅野市','伊那市','駒ヶ根市','飯田市','下諏訪町','富士見町','原村','辰野町','箕輪町','飯島町','南箕輪村','中川村','宮田村','松川町','高森町','阿南町','阿智村','平谷村','根羽村','下條村','売木村','天龍村','泰阜村','喬木村','豊丘村','大鹿村']],['東信（佐久・上田）',['上田市','小諸市','佐久市','東御市','小海町','佐久穂町','軽井沢町','御代田町','立科町','川上村','南牧村','南相木村','北相木村','長和町','青木村']],['北信（長野・北信）',['長野市','須坂市','千曲市','中野市','飯山市','坂城町','小布施町','高山村','信濃町','小川村','飯綱町','山ノ内町','木島平村','野沢温泉村','栄村']]];
+const $=i=>document.getElementById(i),set=(i,t)=>{$(i).textContent=t;},show=(i,v)=>{$(i).hidden=!v;},ua=navigator.userAgent,iOS=/iPhone|iPad/.test(ua),And=/Android/.test(ua),inLine=/\bLine\//.test(ua),alone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const dev=(iOS?'iPhone':And?'Android':'パソコン')+'・'+(alone?'アイコン':inLine?'LINE':/CriOS|Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'ブラウザ');
+const SUB={start:'ログイン・会員登録',mail:'メールアドレスで続ける',code:'メールの確認',stop:'メールの確認',new:'会員登録',taken:'メールの確認',num:'ログイン',done:'ログイン完了',wait:'確認しています'},FOCUS={mail:'em',code:'cd'};
+let ME=null,LINE=false,isLiff=false,busy='',failed=false,first=false,READY=false; // ME：登録済みの人／LINE：LINEで入った、登録がまだの人／READY：LINEの人で、アドレスの確認は済んでいる（登録の返事が届かなかったときなど）
+const home=()=>ME?'done':LINE?'new':alone?'num':'start';
+const view=v=>{if(v==='start')v=home();Object.keys(SUB).forEach(i=>show(i,i===v));set('sub',v==='done'&&first?'登録完了':v==='mail'&&ME?'メールの確認':SUB[v]);['e1','e2','e3','e4','e5'].forEach(i=>set(i,''));
+  document.querySelectorAll('.mo').forEach(e=>{e.hidden=LINE||!!ME;});set('fix',LINE?'メールアドレスを直す':'別のメールアドレスで試す');set('fix2',$('fix').textContent);show('emL',LINE&&!READY);show('emM',!LINE||READY);document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
+  tick();const f=FOCUS[v]?$(FOCUS[v]):$(v).querySelector('h2');if(f)f.focus();scrollTo(0,0);};
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:false,storageKey:'machiyori-login-test'}});
+// 途中の状態。メールのアプリを見に行くと画面が読み直されることがあるので、端末に残して続きから始める（コードは残さない。登録が終わったら消す）
+const KEY='machiyori-mail-step';let P=null;const save=o=>{P=o;try{o?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY);}catch(e){}},load=()=>{try{P=JSON.parse(localStorage.getItem(KEY));}catch(e){P=null;}return P;};
+const NET='通信できませんでした。電波の良い所でお試しください';
+const msg=e=>/rate limit/i.test(e.message||'')||e.status===429?'アクセスが集中しています。しばらく待ってからお試しください':/anonymous/i.test(e.message||'')?'設定が終わっていません（仮のログインがオフです）':/sign_up|schema cache/i.test(e.message||'')?'設定が終わっていません（登録の処理がまだです）':e.name==='TimeoutError'||e.name==='AbortError'||/fetch|network|load failed/i.test(e.message||'')?NET:(e.message||'不明なエラー');
+// 残り時間。画面が裏に回っても狂わないよう、毎回いまの時刻から計算する
+function tick(){const now=Date.now(),w=P&&P.at?Math.min(60,Math.ceil((P.at+60000-now)/1000)):0,l=P&&P.exp?Math.max(0,Math.ceil((P.exp-now)/1000)):0,t=w>0?'（'+w+'秒）':'';
+  $('re').disabled=$('re2').disabled=!!busy||w>0;set('re','再送信'+t);set('re2','確認コードを再送信'+t);$('send').disabled=!!busy||w>0;set('send',busy==='send'?'送信しています':'確認コードを送信'+t);
+  set('left',l?'有効期限：残り'+Math.floor(l/60)+'分'+('0'+l%60).slice(-2)+'秒':'有効期限が切れました。再送信してください');$('next').disabled=!!busy||!l;set('next',busy==='claim'?'確認しています':'次へ');
+  // 「あとで確認する」は、LINEの人だけ。初めて送ってから2分たつか、送信できなかったときに出す
+  show('ltB',LINE&&!!P&&!!P.t0&&now-P.t0>=120000);show('lt2B',LINE&&failed);$('lt').disabled=$('lt2').disabled=!!busy;
+  $('reg').disabled=!!busy||!$('ag').checked||(LINE&&!READY&&w>0);set('reg',busy==='reg'?'登録しています':busy==='send'?'送信しています':LINE&&!READY?'確認コードを送信'+t:'登録する');}
+setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+// 仮のログインは、送るとき（番号を入れるとき）に初めて作る。画面を開いただけでは作らない
+async function session(fresh){if(fresh)await sb.auth.signOut({scope:'local'});const {data}=await sb.auth.getSession();if(data.session)return data.session;const a=await sb.auth.signInAnonymously();if(a.error)throw a.error;return a.data.session;}
+async function ask(email){for(let i=0;i<2;i++){const s=await session(i>0),r=await fetch(CFG.url+'/functions/v1/mail-code?forceFunctionRegion='+CFG.region,{method:'POST',signal:AbortSignal.timeout(45000),headers:{authorization:'Bearer '+s.access_token,apikey:CFG.key,'content-type':'application/json'},body:JSON.stringify({email})});if(r.status===401&&!i&&!LINE&&!ME)continue;const j=await r.json().catch(()=>({}));return j.ok||j.error?j:{ok:false,error:'確認コードを送信できませんでした。しばらく待ってからお試しください'};}}
+async function sendTo(email,er){if(busy)return;busy='send';tick();set(er,'');const t=performance.now();let r;try{r=await ask(email);}catch(x){r={ok:false,error:msg(x)};}busy='';set('d2',((performance.now()-t)/1000).toFixed(2)+'秒');
+  if(r.ok){const n=Date.now();failed=false;save({...P,step:'code',email:r.email,at:n,t0:P&&P.t0||n,exp:n+r.exp*1000});set('to',r.email);$('cd').value='';view('code');}else{failed=!/形式/.test(r.error);tick();set(er,r.error);}}
+const okMail=m=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(m),fixMail=i=>$(i).value.normalize('NFKC').trim();
+$('mail').onsubmit=e=>{e.preventDefault();const m=fixMail('em');if(!okMail(m)){set('e1','メールアドレスの形式をご確認ください');return $('em').focus();}sendTo(m,'e1');};
+$('re').onclick=()=>sendTo(P.email,'e2');$('re2').onclick=()=>sendTo(P.email,'e3');$('mbk').onclick=()=>view('start');
+const other=()=>{if(LINE){save({...P,step:'form'});return view('new');}if(ME)save(null);view('mail');};$('fix').onclick=$('fix2').onclick=$('other').onclick=other;
+const digits=v=>v.normalize('NFKC').replace(/\D/g,'');$('cd').oninput=()=>{$('cd').value=digits($('cd').value).slice(0,6);};
+const rpc=async(f,a)=>{const x=await sb.rpc(f,a);if(x.error)throw x.error;return x.data;};
+$('code').onsubmit=async e=>{e.preventDefault();if(busy)return;const c=digits($('cd').value);if(c.length!==6){set('e2','6桁の数字を入力してください');return $('cd').focus();}busy='claim';tick();set('e2','');let r;try{r=await rpc('claim_mail',{p_code:c,p_device:dev});}catch(x){busy='';tick();return set('e2',msg(x));}busy='';
+  if(r.stop){save({...P,step:'stop'});return view('stop');}if(!r.ok){tick();set('e2',r.error);return $('cd').select();}
+  if(r.state==='taken'){set('tk',P.email);save({...P,step:'form',at:0,exp:0,t0:0});return view('taken');}
+  if(r.state==='new'&&LINE)return signUp(false);state(r,'メールの確認コード');};
+// 会員登録
+const F=()=>({ln:$('ln').value,nk:$('nk').value,ar:$('ar').value,em:$('ne').value,ag:$('ag').checked}),keep=()=>save({...(P||{step:'form'}),form:F()}),fill=f=>{if(!f)return;$('ln').value=f.ln||'';$('nk').value=f.nk||'';$('ar').value=f.ar||'';$('ne').value=f.em||'';$('ag').checked=!!f.ag;};
+$('new').oninput=$('new').onchange=()=>{keep();tick();};
+const FLD={ln:'ln',nk:'nk',ar:'ar',em:'ne',ag:'ag'},bad=(f,t)=>{if($('new').hidden)view('new');set('e4',t);const el=$(FLD[f]);if(el&&!el.closest('[hidden]')){el.classList.add('bad');el.focus();}};
+const check=()=>{const f=F(),z=s=>s.normalize('NFKC'),l=f.ln.replace(/\s/g,''),k=f.nk.trim(),L=s=>[...s].length;
+  if(!l)return ['ln','苗字を入力してください'];if(L(l)>10)return ['ln','苗字は10文字以内で入力してください'];if(/[0-9@<>]|https?:/i.test(z(l)))return ['ln','苗字に数字・記号は使用できません'];
+  if(!k)return ['nk','ニックネームを入力してください'];if(L(k)>8)return ['nk','ニックネームは8文字以内で入力してください'];if(/[@<>]|https?:|www\.|[0-9]{4,}/i.test(z(k)))return ['nk','電話番号やURLは使用できません'];
+  if(!f.ar)return ['ar','お住まいの市町村を選択してください'];if(LINE&&!READY&&!okMail(fixMail('ne')))return ['em','メールアドレスの形式をご確認ください'];if(!f.ag)return ['ag','利用規約とプライバシーポリシーへの同意が必要です'];};
+async function signUp(later){if(busy)return;busy='reg';tick();const f=F(),er=$('new').hidden?'e2':'e4';set(er,'');let r;try{r=await rpc('sign_up',{p_last:f.ln,p_nick:f.nk,p_area:f.ar,p_agree:f.ag,p_mail:later?fixMail('ne'):null,p_device:dev});}catch(x){busy='';tick();if(!later&&LINE){READY=true;set('nm',P&&P.email||'');save({...P,step:'form'});view('new');return set('e4',msg(x)+'。もう一度「登録する」を押してください');}return set(er,msg(x));}busy='';
+  if(r.ok){first=!!r.first;return state(r,first?'会員登録':'登録済みだった');}if(r.taken){set('tk',P&&P.email||'');save({step:'form',form:f});return view('taken');}if(r.field==='em')READY=false;bad(r.field,r.error);tick();}
+$('new').onsubmit=e=>{e.preventDefault();if(busy)return;document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));set('e4','');const c=check();if(c)return bad(...c);keep();if(LINE&&!READY)return sendTo(fixMail('ne'),'e4');signUp(false);};
+$('lt').onclick=()=>signUp(true);$('lt2').onclick=()=>{const c=check();if(c)return bad(...c);signUp(true);};
+document.querySelectorAll('.doc').forEach(b=>{b.onclick=()=>set('e4','試験のため、本文はまだ入っていません。');});
+function state(r,how){if(r.state==='new'){save({...(P||{}),step:'form',mail:r.mail});set('nm',r.mail||'');set('d1',how+'（登録なし）');return view('new');}
+  ME=r;LINE=false;READY=false;save(null);set('d1',how);set('d3',r.userId||'—');show('bn',r.mail==='wait');if(first){set('dh','登録が完了しました');set('dp','住まいのお困りごとは、まち頼の専門家にご相談ください。');}else if(r.done){set('dh','メールアドレスを確認しました');set('dp','LINEを利用できないときも、このアドレスでログインできます。');}
+  if(r.state==='stopped'){set('dh','利用を停止しています');set('dp','お問い合わせは、LINEからお願いします。');show('go',false);show('ic',false);show('gt',false);}if(alone){show('ic',false);set('gt','');}view('done');if(r.done)first=false;}
+$('bnG').onclick=async()=>{const {data}=await sb.from('users').select('mailWait');$('em').value=data&&data[0]&&data[0].mailWait||'';view('mail');};
+$('num').onsubmit=async e=>{e.preventDefault();const c=digits($('nc').value);if(c.length!==8){set('e5','8桁の数字を入力してください');return $('nc').focus();}$('ngo').disabled=true;set('e5','');try{await session();const x=await rpc('claim_code',{p_code:c,p_device:dev});if(!x.ok)set('e5',x.error);else await begin('アイコン用の番号');}catch(x){set('e5',msg(x));}$('ngo').disabled=false;};
+$('nc').oninput=()=>{const v=digits($('nc').value).slice(0,8);$('nc').value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v;};
+$('toMail').onclick=$('toMail2').onclick=()=>view('mail');document.querySelectorAll('[data-to]').forEach(b=>{b.onclick=()=>view(b.dataset.to);});$('go').onclick=()=>set('gt','試験はここまでです。');
+// ホーム画面のアイコン
+let ic=null,tm;const icT=()=>{const l=Math.max(0,Math.ceil((new Date(ic.exp)-Date.now())/1000));set('cx',l?'有効期限：残り'+Math.floor(l/60)+'分'+('0'+l%60).slice(-2)+'秒':'有効期限が切れました。もう一度「ホーム画面にアイコンを追加する」を押してください');$('icG').disabled=!l;if(!l){clearInterval(tm);show('ic',true);}};
+$('ic').onclick=async()=>{$('ic').disabled=true;try{ic=await rpc('issue_code');set('cn',ic.code.slice(0,4)+'-'+ic.code.slice(4));show('icB',true);show('ic',false);clearInterval(tm);tm=setInterval(icT,1000);icT();$('icB').querySelector('h2').focus();}catch(x){set('gt',msg(x));}$('ic').disabled=false;};
+$('icG').onclick=()=>{const u=new URL(CFG.icon,location.href);u.search='?k='+ic.link;u.hash='';if(isLiff&&window.liff)liff.openWindow({url:u.href,external:true});else location.href=u.href;};
+$('out').onclick=async()=>{await sb.auth.signOut({scope:'local'});save(null);location.href=location.pathname;};$('again').onclick=()=>location.reload();
+// LINE で入る
 const loadLiff=()=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=ok;s.onerror=()=>ng(new Error('LIFFを読み込めません'));document.head.append(s);});
+const byWeb=async()=>{$('line').disabled=true;const {error}=await sb.auth.signInWithOAuth({provider:CFG.web,options:{redirectTo:location.origin+location.pathname}});if(error){$('line').disabled=false;set('ln2',msg(error));}};
+const lineErr=t=>{view('start');set('ln2',t);};
+async function begin(how){let {data}=await sb.auth.getSession();load();
+  if(!data.session&&isLiff){const tk=liff.getIDToken();if(!tk)throw new Error('LINEの証明を受け取れませんでした。LINEで開き直してください');const x=await sb.auth.signInWithIdToken({provider:CFG.liffp,token:tk});if(x.error)throw x.error;data={session:x.data.session};how='LINE（LIFF）';}
+  if(!data.session){save(null);return view('start');}
+  let r;try{r=await rpc('login_me');}catch(x){if(!/JWT|expired|not exist|401|ログインして/i.test((x.message||'')+(x.code||'')+(x.status||''))||begin.re)throw x;begin.re=1;await sb.auth.signOut({scope:'local'});return begin(how);}
+  if(r.state!=='new')return state(r,how);
+  LINE=!data.session.user.is_anonymous;fill(P&&P.form);set('d1',how+'（登録なし）');
+  if(LINE){if(r.mail){READY=true;set('nm',r.mail);}if(P&&P.step==='code'&&!r.mail||P&&P.step==='stop'){set('to',P.email);return view(P.step);}return view('new');}
+  if(r.mail){save({...(P||{}),step:'form',mail:r.mail});set('nm',r.mail);return view('new');}if(P&&(P.step==='code'||P.step==='stop')){set('to',P.email);return view(P.step);}view('start');}
 (async()=>{try{
-  if(CFG.key.startsWith('@@'))return say('ng','設定がまだです');
-  const q=new URLSearchParams(location.search),code=q.get('code'),err=q.get('error_description')||q.get('error')||new URLSearchParams(location.hash.slice(1)).get('error_description');
-  // 戻り先の値は自分で読む。LIFFが付ける値を、ログインの結果と取り違えないため
-  sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:false,storageKey:'machiyori-login-test'}});
-  if(inLine&&!code&&!err&&!CFG.liff.startsWith('@@')){try{await loadLiff();await liff.init({liffId:CFG.liff});isLiff=liff.isInClient();}catch(e){set('d5','LIFF：'+(e.message||e));}}
-  set('d0',place());
-  if(err){clean();return fail('LINEでログイン',err);}
-  if(code){clean();const {data,error}=await sb.auth.exchangeCodeForSession(code);if(error&&/verifier/i.test(error.message||'')){if(!sessionStorage.getItem('again')){sessionStorage.setItem('again','1');say('','もう一度ログインしています','別のブラウザで開かれたため、続きから行います。');return byWeb();}sessionStorage.removeItem('again');return fail('LINEでログイン','別のブラウザで開かれました。もう一度「LINEでログイン」を押してください');}if(error)return fail('LINEでログイン',error);sessionStorage.removeItem('again');const t=+sessionStorage.getItem('t');return done(data.session,'LINEでログイン',t?((Date.now()-t)/1000).toFixed(1)+'秒（LINEの操作を含む）':'—');}
-  const {data}=await sb.auth.getSession();if(data.session){const r=await sb.auth.getUser();if(!r.error){data.session.user=r.data.user;return done(data.session,'前回のログインが残っていた',sec(T0));}await sb.auth.signOut({scope:'local'});}
-  if(isLiff)return byLiff();
-  say('','ログインしていません','下のボタンから試してください。');show('b1',true);
-}catch(e){fail('準備',e);}})();
-// アイコンをつなぐコードを出す
-let cd=null,tm;const tick=()=>{const l=Math.max(0,Math.ceil((new Date(cd.exp)-Date.now())/1000));$('cx').textContent=l?'有効期限：残り'+Math.floor(l/60)+'分'+('0'+l%60).slice(-2)+'秒':'有効期限が切れました。もう一度「アイコンで使う」を押してください';if(!l){clearInterval(tm);show('b4',true);$('b6').disabled=$('b8').disabled=true;}};
-$('b4').onclick=async()=>{$('b4').disabled=true;const a=await sb.rpc('login_me');if(a.error||a.data.state!=='ok'){$('b4').disabled=false;return say('ng','コードを表示できませんでした',a.error?a.error.message:'まち頼の利用者がまだ登録されていません（'+a.data.state+'）');}
-  const r=await sb.rpc('issue_code');$('b4').disabled=false;if(r.error)return say('ng','コードを表示できませんでした',r.error.message);cd=r.data;$('cn').textContent=cd.code.slice(0,4)+'-'+cd.code.slice(4);$('b6').disabled=$('b8').disabled=false;$('b8').textContent='Safariで試す：アドレスをコピー';show('cd',true);show('b4',false);clearInterval(tm);tm=setInterval(tick,1000);tick();};
-$('b5').onclick=async()=>{try{await navigator.clipboard.writeText(cd.code);$('b5').textContent='コピーしました';}catch(e){$('b5').textContent='コピーできませんでした。番号を控えてください';}};
-const go=f=>{const u=new URL(f,location.href);u.search='?k='+cd.link;u.hash='';if(isLiff&&window.liff)liff.openWindow({url:u.href,external:true});else location.href=u.href;};$('b6').onclick=()=>go('icon-test.html');$('b8').onclick=async()=>{const u=new URL('icon-test.html',location.href);u.search='?k='+cd.link;u.hash='';try{await navigator.clipboard.writeText(u.href);$('b8').textContent='コピーしました。Safariに貼り付けてください';}catch(e){$('b8').textContent='コピーできませんでした';}};
-$('b1').onclick=byWeb;$('b2').onclick=byLiff;
-$('b3').onclick=async()=>{await sb.auth.signOut({scope:'local'});['d1','d2','d3','d4','d5'].forEach(i=>set(i,'—'));show('b3',false);show('b4',false);show('cd',false);clearInterval(tm);show('b1',!isLiff);show('b2',isLiff);$('b1').disabled=false;say('','ログアウトしました');};
+  $('ar').innerHTML='<option value="">選択してください</option>'+NAGANO.map(g=>'<optgroup label="'+g[0]+'">'+g[1].map(a=>'<option>'+a+'</option>').join('')+'</optgroup>').join('');
+  set('d0',dev);const direct=iOS||inLine;$('line').textContent=direct?'LINEで開く':'LINEでログイン';$('line').insertAdjacentHTML('beforeend','<small>おすすめ</small>');$('line').onclick=()=>{if(direct)location.href='https://liff.line.me/'+CFG.liff;else byWeb();};set('ln1',direct?'LINEアプリが開きます。登録もログインも、このボタンから進めます。':'登録もログインも、このボタンから進めます。');
+  const q=new URLSearchParams(location.search),code=q.get('code'),err=q.get('error_description')||q.get('error');
+  if(inLine&&!code&&!err){try{await loadLiff();await liff.init({liffId:CFG.liff});isLiff=liff.isInClient();}catch(e){}}
+  if(code||err)history.replaceState(null,'',location.pathname);if(err)return lineErr('LINEでログインできませんでした。もう一度お試しください');
+  if(code){const {error}=await sb.auth.exchangeCodeForSession(code);if(error){if(/verifier/i.test(error.message||'')&&!sessionStorage.getItem('again')){sessionStorage.setItem('again','1');return byWeb();}sessionStorage.removeItem('again');return lineErr('LINEでログインできませんでした。もう一度お試しください');}sessionStorage.removeItem('again');return await begin('LINEでログイン');}
+  await begin('前回のログインが残っていた');
+}catch(e){view('wait');set('wt',msg(e));show('again',true);}})();
 </script></body></html>
