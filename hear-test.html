@@ -29,6 +29,7 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
     <label>ほかのモデル <input type="text" id="mdx" placeholder="モデル名" style="width:140px"></label>
   </div>
   <details><summary>流す台本を選ぶ（<span id="csn"></span>件）</summary><div class="cases" id="cs"></div></details>
+  <button id="qonly" class="sub" style="margin-top:6px">「途中の質問・言い直し」の4件だけを選ぶ</button>
   <div style="margin-top:8px;display:flex;gap:8px"><button id="go">テストを実行する</button><button class="sub" id="stop" disabled>止める</button><button class="sub" id="cp" disabled>結果をコピー（JSON）</button></div>
   <div id="prog"></div>
 </div>
@@ -97,7 +98,12 @@ var CASES=[
  {id:'C3',name:'用件の変更',t:[{t:'暖房が壊れました',intent:'new'},{t:'暖房ではなくトイレを直したいです',intent:'change'}],items:['トイレの水漏れ・つまり・故障','トイレ（便器・温水洗浄便座）の交換'],ban:['エアコンの修理（水漏れ・ガス漏れ）']},
  {id:'C4',name:'あいさつ',t:[{t:'こんにちは',intent:'chat'}],end:'reply'},
  {id:'C5',name:'情報だけ',t:[{t:'エアコンの暖房の効きをよくする方法を知りたいだけです',intent:'info'}],end:'reply'},
- {id:'C6',name:'雑談',t:[{t:'今日は寒いですね',intent:'chat'}],end:'reply'}
+ {id:'C6',name:'雑談',t:[{t:'今日は寒いですね',intent:'chat'}],end:'reply'},
+ /* 12/25：聞き取りの途中の質問に答えてから進むか・言い直しを「希望しない作業」に入れないか（no＝依頼書に出てはいけない言葉）。at＝この項目を聞かれたときに送る */
+ {id:'Q1',name:'途中の質問（止水栓）',t:[{t:'トイレの水が止まりません',intent:'new'},{t:'止水栓ってどこにありますか？',intent:'info'}],items:['トイレの水漏れ・つまり・故障']},
+ {id:'Q2',name:'答えと質問が一緒（費用）',t:[{t:'トイレの水が止まりません',intent:'new'},{t:'今日から。ところで費用はどのくらい？',intent:'answer',at:'since'}],items:['トイレの水漏れ・つまり・故障']},
+ {id:'Q3',name:'途中の質問（今日来られるか）',t:[{t:'トイレの水が止まりません',intent:'new'},{t:'今日来てもらえますか？',at:'place_work'}],items:['トイレの水漏れ・つまり・故障']},
+ {id:'Q4',name:'言い直し（交換→修理）',t:[{t:'トイレの交換をお願いしたいです。水が止まりません。',intent:'new'},{t:'交換じゃなくて、修理で',intent:'answer|change'}],items:['トイレの水漏れ・つまり・故障'],ban:['トイレ（便器・温水洗浄便座）の交換'],no:['希望しない']}
 ];
 var TOKEN='',STOP=false,RES=[];
 function $(i){return document.getElementById(i);}
@@ -106,6 +112,7 @@ function api(a,b,tries){b=b||{};b.a=a;b.token=TOKEN;tries=tries||0; // 通信が
   return fetch(GAS_URL,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(e){if(tries>=2)throw e;RETRY++;return new Promise(function(ok){setTimeout(ok,3000*(tries+1));}).then(function(){return api(a,b,tries+1);});});}
 var RETRY=0;
 $('cs').innerHTML=CASES.map(function(c){return '<label><input type="checkbox" class="ck" value="'+c.id+'" checked>'+c.id+' '+esc(c.name)+'</label>';}).join('');
+$('qonly').onclick=function(){document.querySelectorAll('.ck').forEach(function(x){x.checked=/^Q/.test(x.value);});$('n').value=1;cnt();};
 var cnt=function(){$('csn').textContent=document.querySelectorAll('.ck:checked').length;};cnt();document.querySelectorAll('.ck').forEach(function(x){x.onchange=cnt;});
 function ansFor(c,q){ // 自動で答える：場所・写真・選択肢（pickの言葉を含むもの）・文字
   if(q.type==='場所')return c.place||'松本市';if(q.type==='写真')return 'なし';
@@ -119,9 +126,9 @@ function runCase(c,model,key){ // 1件を流す
     if(r.question&&r.question.slot&&r.action==='ask')asked.push(r.question.slot);return r;});};
   var step=function(r){
     if(guard++>25)return r;
-    if(ti<c.t.length&&(ti===0||r.action==='ask'||r.action==='reply')){var s=c.t[ti++];return send({text:s.t}).then(function(r2){intents.push({exp:s.intent||'',got:r2.intent||''});return step(r2);});}
+    if(ti<c.t.length&&(ti===0||r.action==='ask'||r.action==='reply')&&(!c.t[ti].at||(r.question&&r.question.slot===c.t[ti].at))){var s=c.t[ti++];return send({text:s.t}).then(function(r2){intents.push({exp:s.intent||'',got:r2.intent||''});return step(r2);});}
     if(r.action==='ask'&&r.question){return send({choice:{qid:r.question.id,value:ansFor(c,r.question)}}).then(step);}
-    if(r.action==='reply'&&r.question&&ti>=c.t.length){return send({choice:{qid:r.question.id,value:ansFor(c,r.question)}}).then(step);}
+    if(r.action==='reply'&&r.question&&(ti>=c.t.length||c.t[ti].at)){return send({choice:{qid:r.question.id,value:ansFor(c,r.question)}}).then(step);}
     return r;};
   var t0=Date.now();
   return step({}).then(function(r){
@@ -131,7 +138,7 @@ function runCase(c,model,key){ // 1件を流す
     var kw=c.kw||[],kh=kw.filter(function(k){return txt.indexOf(k)>=0;});
     var re=(c.noAsk||[]).filter(function(s){return asked.indexOf(s)>=0;});
     var modeOk=c.mode?(r.state&&r.state.mode===c.mode):null,placeOk=c.placeExp?sh.place===c.placeExp:null;
-    return {id:c.id,model:model,endGot:r.action,endOk:r.action===end,intent:[iHit,iOk.length],cat:cat,kw:[kh.length,kw.length],kwMiss:kw.filter(function(k){return kh.indexOf(k)<0;}),reask:re,modeOk:modeOk,placeOk:placeOk,item:sh.item||'',pros:pros,calls:use.calls,ms:use.ms,yen:use.yen,fail:use.fail,fb:use.fb,tin:use.tin,tout:use.tout,tr:use.tr,models:Object.keys(use.models),errs:use.errs,excl:use.fb>0||use.fail>0||use.calls===0,sec:(Date.now()-t0)/1000,log:log,sheet:sh};
+    return {id:c.id,model:model,endGot:r.action,endOk:r.action===end&&ti>=c.t.length,intent:[iHit,iOk.length],cat:cat,kw:[kh.length,kw.length],kwMiss:kw.filter(function(k){return kh.indexOf(k)<0;}),noHit:(c.no||[]).filter(function(k){return txt.indexOf(k)>=0;}),reask:re,modeOk:modeOk,placeOk:placeOk,item:sh.item||'',pros:pros,calls:use.calls,ms:use.ms,yen:use.yen,fail:use.fail,fb:use.fb,tin:use.tin,tout:use.tout,tr:use.tr,models:Object.keys(use.models),errs:use.errs,excl:use.fb>0||use.fail>0||use.calls===0,sec:(Date.now()-t0)/1000,log:log,sheet:sh};
   }).catch(function(e){return {id:c.id,model:model,err:e.message,log:log};});}
 function pct(a,b){return b?Math.round(a/b*100)+'%':'—';}
 function draw(){var models=[];RES.forEach(function(r){if(models.indexOf(r.model)<0)models.push(r.model);});
@@ -145,7 +152,7 @@ function draw(){var models=[];RES.forEach(function(r){if(models.indexOf(r.model)
   $('det').innerHTML='<table><tr><th>台本</th><th>モデル</th><th>最後</th><th>意図</th><th>分類</th><th>作業・相談先</th><th>反映（足りない言葉）</th><th>聞き直し</th><th>形・場所</th><th>AI回数・費用</th><th>会話</th></tr>'+RES.map(function(r){
     if(r.err)return '<tr><td>'+r.id+'</td><td>'+esc(r.model)+'</td><td class="ng" colspan="9">'+esc(r.err)+'</td></tr>';
     var c=CASES.filter(function(x){return x.id===r.id;})[0],b=function(v){return v===null?'<span class="mut">—</span>':v?'<span class="ok">○</span>':'<span class="ng">×</span>';};
-    return '<tr><td>'+r.id+' '+esc(c.name)+'</td><td>'+esc(r.model)+'</td><td>'+b(r.endOk)+' '+r.endGot+'</td><td>'+r.intent[0]+'/'+r.intent[1]+'</td><td>'+b(r.cat)+'</td><td>'+esc(r.pros.slice(0,3).join('／'))+'</td><td>'+r.kw[0]+'/'+r.kw[1]+(r.kwMiss.length?' <span class="ng">'+esc(r.kwMiss.join('、'))+'</span>':'')+'</td><td>'+(r.reask.length?'<span class="ng">'+esc(r.reask.join('、'))+'</span>':'0')+'</td><td>'+(r.modeOk===null?'':'形'+b(r.modeOk))+(r.placeOk===null?'':' 場所'+b(r.placeOk))+'</td><td>'+(r.excl?'<b class="ng">評価から除外</b><br>':'')+'成功'+r.calls+'回・失敗'+(r.fail||0)+'回・予備'+(r.fb||0)+'回<br>'+r.yen.toFixed(2)+'円・'+(r.tin||0)+'／'+(r.tout||0)+'トークン<br><small>'+esc((r.models||[]).join('、'))+'</small>'+((r.errs||[]).length?'<br><small class="ng">'+r.errs.map(function(e){return esc(e.code+'：'+e.msg);}).join('<br>')+'</small>':'')+'</td><td><details><summary>見る</summary><pre>'+esc(r.log.map(function(l){return '▶ '+(l.b||'')+'\n  ['+l.a+(l.intent?'・'+l.intent:'')+'] '+(l.say||'')+(l.q?'\n  質問：'+l.q:'');}).join('\n')+(r.sheet&&r.sheet.detail?'\n\n【依頼書】'+r.sheet.title+'\n'+r.sheet.detail+'\n場所：'+r.sheet.place:''))+'</pre></details></td></tr>';}).join('')+'</table>';}
+    return '<tr><td>'+r.id+' '+esc(c.name)+'</td><td>'+esc(r.model)+'</td><td>'+b(r.endOk)+' '+r.endGot+'</td><td>'+r.intent[0]+'/'+r.intent[1]+'</td><td>'+b(r.cat)+'</td><td>'+esc(r.pros.slice(0,3).join('／'))+'</td><td>'+r.kw[0]+'/'+r.kw[1]+(r.kwMiss.length?' <span class="ng">'+esc(r.kwMiss.join('、'))+'</span>':'')+(c.no?'<br>'+(r.noHit.length?'<span class="ng">× 「'+esc(r.noHit.join('、'))+'」と書いてある</span>':'<span class="ok">○ 「'+esc(c.no.join('、'))+'」なし</span>'):'')+'</td><td>'+(r.reask.length?'<span class="ng">'+esc(r.reask.join('、'))+'</span>':'0')+'</td><td>'+(r.modeOk===null?'':'形'+b(r.modeOk))+(r.placeOk===null?'':' 場所'+b(r.placeOk))+'</td><td>'+(r.excl?'<b class="ng">評価から除外</b><br>':'')+'成功'+r.calls+'回・失敗'+(r.fail||0)+'回・予備'+(r.fb||0)+'回<br>'+r.yen.toFixed(2)+'円・'+(r.tin||0)+'／'+(r.tout||0)+'トークン<br><small>'+esc((r.models||[]).join('、'))+'</small>'+((r.errs||[]).length?'<br><small class="ng">'+r.errs.map(function(e){return esc(e.code+'：'+e.msg);}).join('<br>')+'</small>':'')+'</td><td><details><summary>見る</summary><pre>'+esc(r.log.map(function(l){return '▶ '+(l.b||'')+'\n  ['+l.a+(l.intent?'・'+l.intent:'')+'] '+(l.say||'')+(l.q?'\n  質問：'+l.q:'');}).join('\n')+(r.sheet&&r.sheet.detail?'\n\n【依頼書】'+r.sheet.title+'\n'+r.sheet.detail+'\n場所：'+r.sheet.place:''))+'</pre></details></td></tr>';}).join('')+'</table>';}
 $('go').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}
   var models=[].slice.call(document.querySelectorAll('.md:checked')).map(function(x){return x.value;});if($('mdx').value.trim())models.push($('mdx').value.trim());if(!models.length){alert('モデルを選んでください');return;}
   var ids=[].slice.call(document.querySelectorAll('.ck:checked')).map(function(x){return x.value;}),n=Math.max(1,Math.min(5,+$('n').value||3)),par=Math.max(1,Math.min(6,+$('par').value||3));
