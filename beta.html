@@ -1013,6 +1013,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
 .gf-h{margin:0 0 4px;font-size:17px;font-weight:800;color:var(--m)}.gf-l b{font-size:16px;color:#2B2F2D;margin-right:2px}.gf-pp{margin-left:auto;font-size:13px;font-weight:700;color:#2B2F2D}.gf-more summary{cursor:pointer;font-size:13px;color:#5f6662;padding:6px 0 0;list-style:none}.gf-more summary::-webkit-details-marker{display:none}.gf-more summary::after{content:' ▼';font-size:10px}.gf-more[open] summary::after{content:' ▲'}.gf-more .gf-lad{border-top:0;margin-top:4px;padding-top:0}.gf-more{border-top:1px solid #ECEEED;margin-top:10px}
 .gf-tl{margin:14px auto 4px;text-align:center;border-top:1px solid #ECEEED;padding-top:12px}.gf-tl p{margin:0;font-size:13px;font-weight:700;color:#2B2F2D}.gf-tl svg{width:34px;height:34px;margin:6px 0 2px;fill:none;stroke:var(--m);stroke-width:1.6;stroke-linecap:round}.gf-tl .gf-tn{font-size:28px;font-weight:800;line-height:1.1}.gf-tn small{font-size:.5em;margin-left:2px}
 .gf-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}.gf-hd .gf-h{margin:0}.gf-se{font-size:12px;color:#5f6662}.gf-lf{margin-left:auto;font-size:13px;color:#2B2F2D}.gf-lf b{font-size:18px;font-weight:800;margin:0 2px;color:var(--m)}
+#demoB{position:absolute;top:58px;left:0;right:0;z-index:4;display:flex;align-items:center;gap:10px;background:#FFF3DC;border-bottom:1px solid #E5B95C;padding:9px 14px;color:#2B2F2D}#demoB p{flex:1;margin:0;font-size:calc(14px*var(--fz,1));line-height:1.5}#demoB b{display:block;font-size:calc(15px*var(--fz,1))}#demoB small{display:block;font-size:calc(12px*var(--fz,1));color:#5d5136}#demoB button{flex:none;min-height:44px;padding:4px 10px;border:1px solid #B9925A;border-radius:10px;background:#fff;color:#2B2F2D;font:inherit;font-size:calc(13px*var(--fz,1));font-weight:700;line-height:1.35}
 </style>
 </head>
 <body>
@@ -1038,7 +1039,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   if(!('ontouchstart' in window))return;
   document.addEventListener('focusin',function(ev){var e=ev.target;if(!isTxt(e)||!e.closest('#scr'))return;clearTimeout(T);document.body.classList.add('kb');setTimeout(function(){try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
-var APPVER_N=197;
+var APPVER_N=198;
 function verCheck(){try{fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!(j.v>APPVER_N))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
@@ -1111,7 +1112,7 @@ function noAuto(){try{return sessionStorage.getItem('mchy_noauto')==='1';}catch(
 function entryTest(){try{sessionStorage.setItem('mchy_noauto','1');['mchy_had','mchy_biz','mchy_agree','machiyori_mode2'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
   var go=function(){MODE='user';logoutLocal();};if(TOKEN)api('logout').catch(function(){}).then(go);else go();}
 function logoutLocal(){TOKEN='';ME=null;HOME=null;PRO=null;MB=null;MJ=null;try{localStorage.removeItem('mchy_boot');}catch(e){}try{localStorage.removeItem(TK);}catch(e){}stopPoll();showLogin();}
-function saveLogin(j){TOKEN=j.token;ME=j.user;try{localStorage.setItem(TK,TOKEN);localStorage.setItem('mchy_had','1');}catch(e){}if(ME.callName&&!needWelcome()&&ME.notifySet&&ME.agreedAt)setTimeout(function(){toast(ME.callName+'さん、おかえりなさい');},400);lg.hidden=true;if(history.replaceState)history.replaceState(null,'',location.pathname);afterLogin();}
+function saveLogin(j){TOKEN=j.token;ME=j.user;if(!isDemo())try{localStorage.removeItem('mchy_demo');localStorage.removeItem('mchy_prev');}catch(e){}try{localStorage.setItem(TK,TOKEN);localStorage.setItem('mchy_had','1');}catch(e){}if(ME.callName&&!needWelcome()&&ME.notifySet&&ME.agreedAt)setTimeout(function(){toast(ME.callName+'さん、おかえりなさい');},400);lg.hidden=true;if(history.replaceState)history.replaceState(null,'',location.pathname);afterLogin();}
 /* ===== はじめての人の入口（11/20） ===== */
 var U_TOS=['依頼者は、まち頼を無料で利用できます','1つの依頼に応募できる専門家は5社まで。募集は投稿から14日です（延ばせます）','成約する前なら、いつでも依頼を取り下げられます','工事代金は、依頼者から専門家へ直接支払います。まち頼は代金を預かりません','お名前・住所・電話番号は、打ち合わせのやり方に合わせて必要な分だけ、その専門家にだけ伝わります（オンラインならお名前だけ）','まち頼で知り合った専門家と、まち頼を通さずに取引することは禁止です','口コミは、工事が完了した依頼者だけが書けます','支払い済みの依頼で専門家と連絡が取れなくなったときは、条件を満たせば最大10万円まで、やり直しの手配か返金を行います','うその内容での依頼、なりすまし、相手を脅す・しつこく連絡することは禁止です','運営は工事の当事者ではなく、工事の内容・品質・事故について責任を負いません（保証を除く）'];
 var U_PP=['取得する情報：ニックネーム、苗字、市町村、依頼の内容と写真、メッセージ、（打ち合わせ・成約のとき、やり方に応じて）お名前・住所・電話番号','使いみち：専門家とつなぐ、やり取り、AIの相談、お知らせ、トラブルの防止','専門家に伝わるもの：依頼の内容と市町村。お名前・住所・電話番号は打ち合わせ・成約のときに、やり方に応じて必要な分だけ','AIに送る前に、電話番号・住所などは「XX」に置き換えます。登録されたお名前は送りませんが、相談の文に書いたお名前などは送られます','AIに送った内容は、不正利用の監視のため、OpenAIに最長30日間残ることがあります','使っているサービス：Google、LINE、OpenAI、Stripe（日本国外を含む）','記録は依頼が終わってから5年保管し、そのあと消します','お問い合わせ：soft keys（softkeys33@gmail.com）'];
@@ -1202,13 +1203,14 @@ function finishLine(){
 }
 
 /* ===== 起動 ===== */
+var DEMO_PM='user';
 function boot(){
   var q=new URLSearchParams(location.search);
   var dm=q.get('demo')||(((q.get('liff.state')||'').match(/demo(?:%3D|=)(pro[1-5]?|user)/)||[])[1]); // 説明用のデモ（12/5）：?demo=pro で専門家、?demo=user で依頼者としてログインなしで入る（テスト版だけ）
   var dgl=q.get('diag')==='line';try{if(dgl)sessionStorage.setItem('mchy_diag','1');else if(sessionStorage.getItem('mchy_diag')){dgl=true;}}catch(e){} // 更新で開き直されても確認画面を出す
   if(dgl)setTimeout(function(){api('adminLineTest').then(function(j){try{sessionStorage.removeItem('mchy_diag');}catch(e){}infoPop('運営LINEの確認','送り元の公式アカウント：'+esc(j.bot||'')+'<br>送り先：'+esc(j.friend||'')+'<br>トークン：'+j.token+'<br>送り先ID：'+j.id+'<br>前回の結果：'+esc(j.before)+'<br>今回の結果：'+esc(j.now)+'<br>'+(j.sent?'テスト通知を送りました。LINEを見てください。':'送れませんでした。この画面を見せてください。'),'#2E3431','確認','🔔');}).catch(function(e){toast(e.message);});},4000); // 運営LINEの確認（12/12・テスト版）：?demo=user&diag=line
-  var dp=/^pro[1-5]?$/.test(dm||'');if(dp||dm==='user'){try{history.replaceState(null,'',location.pathname);localStorage.setItem('machiyori_mode2',dp?'pro':'user');}catch(e){}MODE=dp?'pro':'user';ph.dataset.mode=MODE;
-    api('demoLogin',{as:dm}).then(function(j){saveLogin(j);setTimeout(function(){toast(dm==='pro'?'デモ工務店（専門家）として見ています':dp?'テスト専門家'+dm.slice(3)+'として見ています':'デモ（依頼者）として見ています');},600);}).catch(function(x){toast(x.message);lg.hidden=false;});return;}
+  var dp=/^pro[1-5]?$/.test(dm||'');try{DEMO_PM=localStorage.getItem('machiyori_mode2')||'user';}catch(e){}if(dp||dm==='user'){try{history.replaceState(null,'',location.pathname);localStorage.setItem('machiyori_mode2',dp?'pro':'user');}catch(e){}MODE=dp?'pro':'user';ph.dataset.mode=MODE;
+    api('demoLogin',{as:dm}).then(function(j){try{if(!localStorage.getItem('mchy_demo')){var pt=localStorage.getItem(TK);if(pt)localStorage.setItem('mchy_prev',JSON.stringify({t:pt,m:DEMO_PM}));else localStorage.removeItem('mchy_prev');}localStorage.setItem('mchy_demo','1');localStorage.removeItem('mchy_boot');}catch(e){}saveLogin(j);setTimeout(function(){toast(dm==='pro'?'デモ工務店（専門家）として見ています':dp?'テスト専門家'+dm.slice(3)+'として見ています':'デモ（依頼者）として見ています');},600);}).catch(function(x){toast(x.message);lg.hidden=false;});return;}
   var hv=q.get('hinv')||(((q.get('liff.state')||'').match(/hinv(?:%3D|=)([\w-]+)/)||[])[1]);
   if(hv){try{history.replaceState(null,'',location.pathname);}catch(e){}if(!TOKEN){lg.hidden=false;lg.classList.remove('wlm');lg.innerHTML='<div class="hout"><div class="ic">!</div><h3>このリンクはアプリ内で開いてください</h3><p>会員への応援依頼は、安全のため、依頼を受けた会員がまち頼のアプリ内でのみ開けます。</p><a class="big" href="'+LIFF_URL+'" style="background:#2E3431;text-decoration:none;display:block;text-align:center">まち頼を開く</a></div>';return;}setTimeout(function(){hInvOpen(hv);},2500);}
   if(q.get('entry')==='1'||/entry(?:%3D|=)1/.test(q.get('liff.state')||'')){try{history.replaceState(null,'',location.pathname);}catch(e){}entryTest();return;}
@@ -1234,7 +1236,18 @@ function bizGo(){if(bizFlag()===2)memberJoin();else vendorSignup();}
 function bizWanted(){if(HOME&&HOME.test){var ss='';try{ss=sessionStorage.getItem('mchy_bizs');}catch(e){}if(!ss){try{localStorage.removeItem('mchy_biz');}catch(e){}return false;}}try{return !!localStorage.getItem('mchy_biz')||!!(ME&&localStorage.getItem('mchy_su_'+ME.id));}catch(e){return false;}} // 専門家登録の途中なら、依頼者向けの質問より先に続きを出す
 /* ログイン中のアカウント（11/24）：同じ呼び名でも見分けられるように、ログインに使ったものと番号の末尾4桁 */
 function acctLine(){if(!ME)return '';var m=String(ME.email||''),at=m.indexOf('@'),mm=at>0?m.charAt(0)+'●●●'+m.slice(at):'';return (ME.provider==='line'?'LINE：'+(ME.name||'（名前なし）'):'メール：'+(mm||'—'))+'・番号 '+String(ME.id||'').slice(-4);}
-function betaPaint(){var b=$('betaB');if(!b||!ME||!(HOME&&HOME.test))return;b.innerHTML='テスト版<small>'+esc(ME.callName||'名前なし')+'</small>';b.onclick=function(){openSheet('<h3>ログイン中のアカウント</h3><div class="sht"><div class="sht-r"><span>呼び名</span><b>'+esc(ME.callName||'')+'</b></div><div class="sht-r"><span>ログイン</span><b>'+esc(acctLine())+'</b></div></div><p class="sp s2">テスト版だけの表示です。2台で試すときに、どのアカウントか確かめられます。</p>');};}
+/* 見本の案内（12/25）：?demo=pro／?demo=user で入った人だけに、上に1本の帯で「見本であること・次に押す所」を出す */
+function isDemo(){return !!(ME&&(ME.id==='UDEMOPRO'||ME.id==='UDEMOUSR'));}
+/* 見本を終わる：見本に入る前のログインがあれば、そのアカウントに戻す。なければ最初の画面へ */
+function demoEnd(){var pv=null;try{pv=JSON.parse(localStorage.getItem('mchy_prev')||'null');localStorage.removeItem('mchy_prev');localStorage.removeItem('mchy_demo');localStorage.removeItem('mchy_boot');}catch(e){}var d=$('demoB');if(d)d.remove();scr.style.top='';
+  try{localStorage.setItem('machiyori_mode2',pv&&pv.m||'user');}catch(e){}if(pv&&pv.t){try{localStorage.setItem(TK,pv.t);localStorage.removeItem('mchy_last');}catch(e){}location.replace(location.pathname);return;}MODE='user';ph.dataset.mode='user';logoutLocal();}
+function demoPaint(){var d=$('demoB');if(!isDemo()){if(d){d.remove();scr.style.top='';}return;}
+  if(!d){d=document.createElement('div');d.id='demoB';ph.insertBefore(d,scr);}
+  var t=MODE==='pro'?(tab==='job'?(jobSub==='run'?'依頼を押すと、依頼者とのやり取りを見られます（見本のため、返事は届かないことがあります）':PRO&&!(PRO.fresh||[]).length?'「進行中」を押すと、応募した依頼を見られます':'「新着」の依頼を押すと、内容と応募の流れを見られます'):'自由に見て回れます'):(tab==='home'?'「返信を入力」に、暮らしの困りごとを入力してみてください':'自由に見て回れます');
+  var h='<p><b>見本の画面です</b>'+t+'<small>見本はほかの方と共用です。本名や電話番号などは入力しないでください。</small></p><button type="button" id="demoX">見本を<br>終わる</button>';
+  if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h;$('demoX').onclick=demoEnd;}
+  scr.style.top=(d.offsetTop+d.offsetHeight)+'px';}
+function betaPaint(){demoPaint();var b=$('betaB');if(!b||!ME||!(HOME&&HOME.test))return;b.innerHTML='テスト版<small>'+esc(ME.callName||'名前なし')+'</small>';b.onclick=function(){openSheet('<h3>ログイン中のアカウント</h3><div class="sht"><div class="sht-r"><span>呼び名</span><b>'+esc(ME.callName||'')+'</b></div><div class="sht-r"><span>ログイン</span><b>'+esc(acctLine())+'</b></div></div><p class="sp s2">テスト版だけの表示です。2台で試すときに、どのアカウントか確かめられます。</p>');};}
 /* ロゴを押すと最新にする（11/24）：新しい版があれば読み込み直し、なければ今のモードの最初の画面を読み直す */
 function logoRefresh(){if(!ME)return;toast('最新の内容にしています…');try{sessionStorage.removeItem('mchy_rl');}catch(e){}verCheck();if(pane.classList.contains('on'))pane.classList.remove('on');stopChat&&stopChat();
   HOME_AT=0;PRO=null;MB=null;MJ=null;tab=MODE==='pro'?'job':MODE==='member'?'board':'home';refresh();}
@@ -2668,7 +2681,7 @@ function renderPro(){if(tab==='pqa'){renderProQa();return;}if(tab==='me'){render
   api('proHome').then(function(j){var same=had&&JSON.stringify(j)===JSON.stringify(PRO);PRO=j;
     if(MODE!=='pro'||tab==='me'||pane.classList.contains('on')||same)return;paintPro(j);
   }).catch(function(e){fail(e);if(!had)showErr(e);});}
-function paintPro(j){licNudge(j);var f=j.fresh,r=flagSort(j.run||[],function(x){return 'b:'+x.id;});
+function paintPro(j){demoPaint();if(!isDemo())licNudge(j);var f=j.fresh,r=flagSort(j.run||[],function(x){return 'b:'+x.id;});
     scr.innerHTML=(setupBar(j)?'<div style="padding:10px 14px 0">'+setupBar(j)+'</div>':'')+'<div class="jseg" role="tablist"><button type="button" role="tab" data-s="new" aria-selected="'+(jobSub==='new')+'">新着 <small>'+f.length+'</small></button><button type="button" role="tab" data-s="run" aria-selected="'+(jobSub==='run')+'">進行中 <small>'+r.length+'</small></button></div><div class="mp" style="padding-top:4px">'+
       (jobSub==='new'?(f.length?'<div class="list">'+f.map(function(c){return '<button type="button" class="card bp" data-nc="'+c.id+'"><span class="tag">新着</span>'+(c.outA?'<span class="tag gy">エリア外</span>':c.altI?'<span class="tag gy">近い業種</span>':'')+'<b>'+esc(c.title)+'</b><span class="meta"><span>'+esc(c.place||'')+'　'+esc(c.item||c.bunya||'')+'</span></span></button>';}).join('')+'</div>':'<div class="empty">新着の依頼はありません。<br>依頼者モードで依頼を投稿すると、ここに表示されます（テスト版）</div>')+(j.outside?'<p class="adesc" style="margin-top:10px">対応エリア外の依頼が'+j.outside+'件あります（マイページの「対応エリア」で変更できます）</p>':''):
       (r.length?'<div class="list">'+r.map(function(x){return '<button type="button" class="card bp" data-pb="'+x.id+'">'+flagBtn('b:'+x.id)+'<span class="tag"'+(x.state==='lost'||x.state==='other'||x.state==='expired'?' style="background:#DCE1DD;color:var(--sb)"':'')+'>'+PLAB(x)+'</span>'+(x.unread?'<span class="unr runr">'+x.unread+'</span>':'')+'<b>'+esc(x.c.title)+'</b><span class="meta"><span>'+(x.cname?esc(x.cname)+'さん・':'')+esc(x.c.place||'')+'</span></span>'+(x.last?'<span class="rlast'+(x.unread?' on':'')+'">'+(x.last.me?'あなた：':'')+esc(x.last.t)+'<i>'+esc(mdhm(x.last.at))+'</i></span>':'')+'</button>';}).join('')+'</div>':'<div class="empty">進行中の依頼はありません</div>'))+'</div>';
