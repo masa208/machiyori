@@ -1325,6 +1325,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* 12/20：募集中・保留の見え方。進行中の数は、見送り・辞退・終了・キャンセル・保留・再相談の承諾待ちを数えない（サーバーの応募枠と同じ数え方） */
 function afP(v){try{var a=v&&v.after;return typeof a==='string'?JSON.parse(a||'{}'):(a||{});}catch(e){return {};}}
 function bidAct(v){var a=afP(v);return ['lost','declined','other','expired','canceled'].indexOf(v.state)<0&&!a.ah&&!(a.rc&&a.rc.st==='wait')&&!a.res;}
+function jDay(x){return Math.floor((new Date(x).getTime()+9*3600e3)/864e5);} /* 日本の日付の通し番号 */
+function recSoon(c,bs){var d=new Date(c.recDue||0).getTime();return recIn(c)&&!!c.recDue&&!c.stopBids&&d-Date.now()<=864e5&&d-new Date(c.createdAt)>=2*864e5&&!(bs||[]).some(function(v){return v.state==='won'||v.state==='done';});} /* 募集の終わりまで24時間以内 */
 function recEnd(c,bs){return c.status==='open'&&!c.stopBids&&!recIn(c)&&!(bs||[]).some(function(v){return v.state==='won'||v.state==='done';});} /* 募集期間だけが終わっている（12/25） */
 function recIn(c){return c.status==='open'&&(!c.recDue||Date.now()<new Date(c.recDue).getTime());}
 function dueJP(iso){var d=new Date(iso);return isNaN(d)?'':'募集期限：'+(d.getMonth()+1)+'月'+d.getDate()+'日';}
@@ -1730,7 +1732,6 @@ function drawCase(){
   if(c.closedReason==='相談で解決')todo='<div class="todo1 inf"><b>相談で解決しました</b>成約せずに終了しました。また困ったときは、同じ専門家にも相談できます。</div>';
   else if(c.status==='withdrawn')todo='<div class="todo1 inf"><b>取り下げました</b>この依頼は終了しました。</div>';
   else if(c.status==='closed'&&(c.closedReason==='notfound'||c.closedReason==='expired'))todo='<div class="todo1 inf">'+(c.closedReason==='expired'?'<b>この依頼の募集期間（7日間）が終了しました</b>募集を続ける場合は、下のボタンを押してください。<button type="button" class="big" id="moreB" style="margin:12px 0 8px">募集を7日間続ける</button><div class="t1b"><button type="button" id="reEx">内容を変更して依頼し直す</button></div><button type="button" class="pslk" id="admB">運営に相談する</button>':'<b>募集終了</b>条件を見直して、もう一度依頼できます。<div class="t1b"><button type="button" id="reEx">条件を見直して再依頼する</button><button type="button" id="admB">運営に相談する</button></div>')+'</div>';
-  else if(recEnd(c,bs))todo='<div class="todo1 inf"><b>新しい専門家の受付を終了しました</b>募集期間（7日間）が終わりました。やり取り中の専門家とは、そのまま続けられます。<button type="button" class="big" id="moreB" style="margin:12px 0 4px">募集を7日間続ける</button></div>';
   else if(c.status==='postponed')todo='<div class="todo1 pp"><b>先送り中</b>再開予定 '+mdhm(c.postponeAt)+'<div class="t1b"><button type="button" id="chgB">日時を変更</button><button type="button" id="nowB">今すぐ再開</button></div></div>';
   else if(dn&&!dn.reviewed)todo='<button type="button" class="todo1" data-rv="'+dn.id+'"><b>次のステップ</b>工事が完了しました。'+esc(dn.vendor.name)+'の口コミを投稿 ›</button>';
   else if(dn)todo='<div class="todo1 okk"><b>完了しました</b>口コミを投稿いただき、ありがとうございました。<small class="t1n">'+esc(dn.vendor.name)+'とのメッセージは、完了から30日間利用できます</small></div>';
@@ -1743,6 +1744,9 @@ function drawCase(){
     else if(p1)todo='<button type="button" class="todo1" data-v="'+p1.id+'"><b>次のステップ</b>'+esc(p1.vendor.name)+'から打ち合わせの提案が届いています。日時を選択 ›</button>';
     else if(allHeld(bs)&&!bs.filter(bidAct).length)todo='<div class="todo1 inf"><b>保留中</b>7日間やり取りがなかったため、保留になっています。メッセージを送ると再開します。</div>';
     else if(!bs.filter(bidAct).length&&(recIn(c)||c.status==='hold')){var rn=afP({after:c.recN});todo='<div class="rec1"><div class="solo"><b>募集中</b><span>専門家をお探ししています</span></div>'+(c.recDue?'<small>'+esc(dueJP(c.recDue))+'</small>':'')+((rn.mid||(c.recDue&&new Date(c.recDue)-new Date(c.createdAt)<2*864e5))&&c.near!=='TRUE'&&c.item&&c.item!=='その他の相談'?'<button type="button" class="nearb" id="nearB">近い分野の専門家にも相談する</button>':'')+'</div>';}}
+  /* 募集期間の案内は、次のステップのカードを隠さないよう下に足す（12/26） */
+  if(recEnd(c,bs))todo+='<div class="todo1 inf"><b>新しい専門家の受付を終了しました</b>募集期間（7日間）が終わりました。やり取り中の専門家とは、そのまま続けられます。<button type="button" class="big" id="moreB" style="margin:12px 0 4px">募集を7日間続ける</button></div>';
+  else if(recSoon(c,bs))todo+='<div class="todo1 inf"><b>募集は'+(jDay(c.recDue)>jDay(Date.now())?'明日':'今日')+'で終わります</b>続ける場合は、下のボタンを押してください。'+(bs.filter(bidAct).length?'押さなくても、やり取り中の専門家とはそのまま続けられます。':'終わったあとでも、続けられます。')+'<button type="button" class="big" id="moreB" style="margin:12px 0 4px">募集を7日間続ける</button></div>';
   var lastTxt=function(v){var l=v.last;if(!l)return '';var t=l.type;if((l.body||{}).un)return '送信が取り消されました';return t==='text'?(l.body.text||''):t==='img'?'写真':t==='sys'?l.body.text:t==='prop'?'打ち合わせの提案が届きました':t==='est'?'見積もりが届きました':t==='chg'?'変更の申請が届きました':t==='rep'?'完了報告が届きました':t==='visit'?'現地調査の結果':'';};
   var CK2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>';
   var vsH=bs.length?bs.map(function(v){var s=vstOf(v)||['',''],vn=v.vendor||{name:'専門家'},vc=v.card||{};
@@ -1766,7 +1770,7 @@ function drawCase(){
   each('[data-rv]',pane,function(b){b.onclick=function(){openReview(bs.filter(function(v){return v.id===b.dataset.rv;})[0]);};});
   var e=$('chgB');if(e)e.onclick=postpone;
   e=$('nowB');if(e)e.onclick=function(){caseOp('resume');};
-  e=$('moreB');if(e)e.onclick=function(){var b=this;b.disabled=true;api('caseMore',{caseId:c.id}).then(function(j){CUR=j;drawCase();refresh();toast('募集を7日間続けます');}).catch(function(x){b.disabled=false;fail(x);});};
+  e=$('moreB');if(e)e.onclick=function(){var b=this;b.disabled=true;api('caseMore',{caseId:c.id}).then(function(j){CUR=j;drawCase();refresh();toast('募集を7日間延ばしました');}).catch(function(x){b.disabled=false;fail(x);});};
   e=$('reEx');if(e)e.onclick=function(){reCxOpen(c.id);};e=$('admB');if(e)e.onclick=function(){inquiry();};
   e=$('nearB');if(e)e.onclick=function(){this.disabled=true;api('caseNear',{caseId:c.id}).then(function(){toast('近い分野の専門家にも相談しました');openCase(c.id);}).catch(fail);};
   e=$('manyX');if(e)e.onclick=function(){manySet(c.id,1);var y=pane.scrollTop;drawCase();pane.scrollTop=y;};
