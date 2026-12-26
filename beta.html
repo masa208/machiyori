@@ -1475,13 +1475,13 @@ function catChoose(c,item){openSheet('<h3>'+esc(item||c)+'</h3><p class="sp s2">
   $('cchC').onclick=function(){closeSheet();catGo(c,item);};$('cchF').onclick=function(){closeSheet();reqForm(c,item);};}
 var RF_WHEN=['なるべく早く','1週間以内','今月中','2〜3か月以内','半年以上先','時期は未定'];
 /* 12/22（試作）：地元のプロに依頼された金額と、段階ごとのゴール（クラファン風・NEXTゴール） */
-function yen(n){return Math.round(n).toLocaleString('ja-JP');}
+function yenN(n){return Math.round(n).toLocaleString('ja-JP');}
 function giftHTML(){var g=HOME&&HOME.gift;if(!g||!g.steps||!g.steps.length)return '';var nx=g.steps[g.next-1]||null,pc=nx?Math.min(100,Math.floor(g.total/nx.goal*100)):100;
-  var row=function(st){var c=st.done?'dn':nx&&st.n===nx.n?'nx':'ft';return '<li class="'+c+'"><span class="gf-dot" aria-hidden="true">'+(st.done?'✓':st.n)+'</span><div><b>'+yen(st.goal)+'円'+(st.done?'<i>達成</i>':c==='nx'?'<i>NEXTゴール</i>':'')+'</b><span>'+esc(st.what).replace(/\n/g,'<br>')+'</span></div></li>';};
-  return '<section class="uh-box gf" aria-label="まちファン"><div class="gf-hd"><h2 class="gf-h">まちファン</h2>'+(g.season?'<span class="gf-se">'+g.season+'（'+g.months+'）</span><span class="gf-lf">残り<b>'+g.left+'</b>日</span>':'')+'</div><p class="gf-l"><b>'+yen(g.people)+'人</b>が地元のプロに依頼しました</p>'+
-  '<p class="gf-n">'+yen(g.total)+'<small>円</small></p>'+
+  var row=function(st){var c=st.done?'dn':nx&&st.n===nx.n?'nx':'ft';return '<li class="'+c+'"><span class="gf-dot" aria-hidden="true">'+(st.done?'✓':st.n)+'</span><div><b>'+yenN(st.goal)+'円'+(st.done?'<i>達成</i>':c==='nx'?'<i>NEXTゴール</i>':'')+'</b><span>'+esc(st.what).replace(/\n/g,'<br>')+'</span></div></li>';};
+  return '<section class="uh-box gf" aria-label="まちファン"><div class="gf-hd"><h2 class="gf-h">まちファン</h2>'+(g.season?'<span class="gf-se">'+g.season+'（'+g.months+'）</span><span class="gf-lf">残り<b>'+g.left+'</b>日</span>':'')+'</div><p class="gf-l"><b>'+yenN(g.people)+'人</b>が地元のプロに依頼しました</p>'+
+  '<p class="gf-n">'+yenN(g.total)+'<small>円</small></p>'+
   '<div class="gf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'" aria-label="NEXTゴールまでの進み具合"><i style="width:'+Math.max(pc,9)+'%"><b>'+pc+'%</b></i></div>'+
-  '<p class="gf-g">'+(nx?'NEXTゴール '+yen(nx.goal)+'円':'すべてのゴールを達成しました')+'</p>'+
+  '<p class="gf-g">'+(nx?'NEXTゴール '+yenN(nx.goal)+'円':'すべてのゴールを達成しました')+'</p>'+
   '<details class="gf-more"><summary>ゴールの段階を見る</summary><ol class="gf-lad">'+g.steps.map(row).join('')+'</ol></details>'+
   '<p class="gf-f">支援には運営手数料の一部を充てます。</p></section>';}
 function renderHome(){
