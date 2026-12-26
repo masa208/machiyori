@@ -2043,11 +2043,11 @@ function wantDo(op){if(op==='yes'&&!confirm('この専門家に依頼したい�
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-want],[data-want-r]');if(!a||!CH)return;e.preventDefault();if(a.dataset.want)return wantDo(a.dataset.want);var v=(document.querySelector('input[name="aw_'+a.dataset.wantR+'"]:checked')||{}).value;if(v)wantDo(v);},true);
 var PAY_T='お支払いは、作業の完了後に、専門家から届く請求書・振込先にしたがって専門家へ直接お支払いください。依頼者がまち頼に払う料金はありません。';
 var CX_T='成約後のキャンセルには、原則として双方の同意が必要です。専門家自身の都合によるキャンセルは、申請した時点で確定します。依頼者から申請した場合、5日間専門家の回答がなく、作業や材料の手配が始まっていなければキャンセルが確定します。すでに始まっている場合や状況が不明な場合、また専門家から申請した場合（専門家の都合を除く）に回答がないときは、運営に確認を依頼します。発生した費用については、双方でご相談ください。';
-function agreeSheet(id,slot){var m=(CH.msgs||[]).filter(function(x){return x.id===id;})[0],x=(m&&m.body)||{};
+function dealSheet(id,slot){ /* 12/26：規約の同意の画面（agreeSheet）と名前が重なり、同意が済んでいない人が進めなかった */ var m=(CH.msgs||[]).filter(function(x){return x.id===id;})[0],x=(m&&m.body)||{};
   openSheet('<h3>この内容で依頼しますか？</h3><p class="sp s2">依頼すると成約になります。ほかの専門家には「他社で決定」とお知らせします。</p><div class="ag-t"><dl><dt>金額</dt><dd><b>'+Number(x.amt||0).toLocaleString()+'円</b>（税込）</dd><dt>作業の内容</dt><dd>'+esc(x.memo||'見積もりのとおり')+'</dd><dt>期間</dt><dd>'+(x.start?esc(x.start)+(x.end&&x.end!==x.start?' 〜 '+esc(x.end):'（1日）'):x.span?esc(x.span):'未定（依頼したあとに専門家と決めます）')+'</dd><dt>支払い</dt><dd>'+esc(x.pay||'')+(x.pay?'<br>':'')+PAY_T+'</dd><dt>取りやめ</dt><dd>'+CX_T+'</dd></dl></div><label class="ag-ok"><input type="checkbox" id="agC"><span>上の内容を確認しました</span></label><button type="button" class="big" id="agGo" disabled>この内容で依頼する</button><button type="button" class="big sub2" id="agNo">やめる</button>');
   $('agC').onchange=function(){$('agGo').disabled=!this.checked;};$('agNo').onclick=closeSheet;$('agGo').onclick=function(){closeSheet();cardDo(id,'yes',slot,{agreed:1});};}
 function cardDo(id,op,slot,ext){
-  if(op==='yes'&&!ext)return agreeSheet(id,slot); // 12/20：承認の前に、金額・作業・期間・支払い・取りやめの条件を確かめる
+  if(op==='yes'&&!ext)return dealSheet(id,slot); // 12/20：承認の前に、金額・作業・期間・支払い・取りやめの条件を確かめる
   var d={bidId:CH.bid.id,msgId:id,op:op,slot:slot||''};if(ext)Object.keys(ext).forEach(function(k){d[k]=ext[k];});
   api('cardAction',d).then(function(j){CH.msgs=j.msgs;CH.bid=j.bid;if(j.c)CH.c=j.c;drawChat();if(op==='訪問がなかった')visitNoShow();}).catch(fail);}
 function schPin(ms,st){if(['canceled','lost','other','declined','expired'].indexOf(st)>=0)return '';var f=null;(ms||[]).forEach(function(m){var b=m.body||{};if(b.fixed)f=b.fixed;});return f?'<div class="pin2"><b>初回の着工日 '+esc(f.start+' '+f.time)+'</b><br>完了予定 '+esc(f.end)+(f.tachi?'／立ち会い：'+esc(f.tachi+(f.tachiNote?'（'+f.tachiNote+'）':'')):'')+'</div>':'';}
