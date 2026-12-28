@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>まち頼（テスト版）</title>
+<title>まち頼</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -988,7 +988,7 @@ body.kb .nav{display:none}body.kb .scr{bottom:0}
 .vgo{align-self:center;color:#9AA39D;font-size:22px;margin-left:auto}.lbt{font-size:calc(14px*var(--fz,1));color:#5C665F;font-weight:400;margin-left:6px}
 .dl-n{font-size:calc(16px*var(--fz,1));line-height:1.6;margin:12px 0}.dl-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}.dl-t b{font-size:calc(30px*var(--fz,1))}.dcx{font-size:calc(14px*var(--fz,1));line-height:1.65;margin:4px 0}.dcx summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;color:#5C665F}
 #smB{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 16px;background:#FFF1D6;border-bottom:1px solid #D9B36B;font-size:calc(15px*var(--fz,1))}#smB b,.smt{background:#8A5A00;color:#fff;border-radius:6px;padding:3px 10px;font-style:normal;font-weight:700;font-size:calc(15px*var(--fz,1))}#smX{margin-left:auto;border:0;background:none;min-height:44px;padding:0 10px;color:#5C665F;text-decoration:underline;text-underline-offset:3px;font-family:inherit;font-size:calc(15px*var(--fz,1))}
-.smp .nav,.smp .bell,.smp #betaB{display:none!important}.smp #chip{pointer-events:none}
+.smp .nav,.smp .bell{display:none!important}.smp #chip{pointer-events:none}
 #smN{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;padding:14px 16px 26px;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18)}#smN .smt{display:inline-block}#smN .ir span{max-width:75%}#smN .big{margin:10px 0 0;background:#2F6B45}#smN .big.smline,.big.smline{background:#06C755}.smh{font-size:calc(22px*var(--fz,1));font-weight:700;line-height:1.4;margin:10px 0 6px}
 .wl-p.evs{background:#2F6B45;border-color:#2F6B45}.wl-s.evl{color:#0A7D3C;border-color:#06C755}
 #evB{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#fff;border-bottom:1px solid #E3E6E3;font-weight:700;font-size:calc(16px*var(--fz,1))}#evB i{width:18px;height:18px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;flex:none}#evB.wait i{border:3px solid #DDD;border-top-color:#E8613C;animation:evr 1s linear infinite}@keyframes evr{to{transform:rotate(360deg)}}#evB.ok{color:#2F6B45}#evB.ok i{background:#2F6B45}#evB.ng{color:#B3261E}#evB.ng i{background:#B3261E}#evB button{margin-left:auto;min-height:44px;padding:0 14px;border:1.5px solid #B3261E;border-radius:9px;background:#fff;color:#B3261E;font-family:inherit;font-weight:700;font-size:calc(15px*var(--fz,1))}
@@ -1036,7 +1036,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
 <body>
 <div class="phone" id="ph" data-mode="user">
   <div class="hd">
-    <button type="button" class="logo" id="logoB" aria-label="最新の内容にする">まち頼</button><button class="chip" id="chip" aria-haspopup="dialog" aria-label="モードを切り替える"><span>依頼者モード</span> ▾</button><button type="button" class="beta" id="betaB">テスト版</button>
+    <button type="button" class="logo" id="logoB" aria-label="最新の内容にする">まち頼</button><button class="chip" id="chip" aria-haspopup="dialog" aria-label="モードを切り替える"><span>依頼者モード</span> ▾</button>
     <span class="sp"></span>
     <button class="bell" id="qaBtn" aria-label="運営への問い合わせ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.6 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17.1v.1"/></svg></button>
     <button class="bell" id="bell" aria-label="お知らせ"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellN"></b></button>
@@ -1198,7 +1198,7 @@ function lgPage(sub,body,back){lg.hidden=false;lg.classList.remove('wlm');lg.inn
 var START_BK=null;function lgStart(bk){if(typeof bk==='function')START_BK=bk;lg.hidden=false;lg.classList.add('wlm');
   /* ようこそ画面（12/17）：説明文をなくし、絵とキャッチコピーで世界観を伝える。「はじめる」の次で、依頼する／仕事を受ける／会員を選ぶ */
   lg.innerHTML=(START_BK?'<button type="button" class="lgbk" id="lgBk" aria-label="前の画面に戻る">‹</button>':'')+'<div class="wl"><h1>まち頼</h1><img class="wl-hero" src="welcome_hero.webp" alt="北アルプスと町を、地域の住民と地元のプロが囲むイラスト"><p class="wl-cp">暮らしのそばに<span>頼れる地元のプロがいる</span></p>'+
-    '<i class="wl-g1"></i><div class="wl-bt"><button type="button" class="wl-p" id="obGo">はじめる</button><button type="button" class="wl-s" id="obLg">ログイン</button><p class="wl-n">テスト版です。登録内容は本番公開前に削除する場合があります。</p></div><i class="wl-g2"></i></div>';
+    '<i class="wl-g1"></i><div class="wl-bt"><button type="button" class="wl-p" id="obGo">はじめる</button><button type="button" class="wl-s" id="obLg">ログイン</button></div><i class="wl-g2"></i></div>';
   if(START_BK)$('lgBk').onclick=START_BK;
   $('obGo').onclick=lgRole;$('obLg').onclick=function(){showLogin('login');};}
 /* 利用方法を選ぶ（12/17）：「はじめる」の次の1画面 */
@@ -1236,7 +1236,7 @@ function showLogin(mode){
     '<label for="lgP">パスワード'+(mode==='new'?'（8文字以上）':'')+'</label><input id="lgP" type="password" autocomplete="'+(mode==='new'?'new-password':'current-password')+'">'+
     '<p class="err" id="lgErr" hidden></p><button class="big" type="submit">'+(mode==='new'?'登録する':'ログイン')+'</button></form>'+
     (mode==='login'?'<p class="note2" style="text-align:center">パスワードをお忘れの方は<button type="button" class="lnk2" id="lgFg" style="display:inline;padding:0 2px">こちら</button></p>':'')+(OAURL?'<p class="note2" style="text-align:center">ログインでお困りの方は<button type="button" class="lnk2" id="lgOa" style="display:inline;padding:0 2px">LINEで問い合わせる</button></p>':'')+'</div>'+
-    '<p class="note2">次回からはログインした状態で利用できます。<br>テスト版です。登録内容は本番公開前に削除する場合があります。</p>';
+    '<p class="note2">次回からはログインした状態で利用できます。</p>';
   lg.insertAdjacentHTML('beforeend','<p class="note2" style="text-align:center;opacity:.6">版 '+APPVER+'</p>');lg.insertAdjacentHTML('afterbegin','<button type="button" class="lgbk" id="lgBk" aria-label="前の画面に戻る">‹</button>');$('lgBk').onclick=lgStart;
   $('lgLine').onclick=function(){if(this.tagName==='A')return;lineLogin();};
   each('.tabs2 button',lg,function(b){b.onclick=function(){if(b.dataset.m==='new')lgStart(function(){showLogin('login');});else showLogin('login');};});
@@ -1327,7 +1327,7 @@ function demoPaint(){var d=$('demoB');if(!isDemo()){if(d){d.remove();scr.style.t
   var h='<p><b>見本の画面です</b>'+t+'<small>見本はほかの方と共用です。本名や電話番号などは入力しないでください。</small></p><button type="button" id="demoX">見本を<br>終わる</button>';
   if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h;$('demoX').onclick=demoEnd;}
   scr.style.top=(d.offsetTop+d.offsetHeight)+'px';}
-function betaPaint(){demoPaint();evPaint();var b=$('betaB');if(!b||!ME||!(HOME&&HOME.test))return;b.innerHTML='テスト版<small>'+esc(ME.callName||'名前なし')+'</small>';b.onclick=function(){openSheet('<h3>ログイン中のアカウント</h3><div class="sht"><div class="sht-r"><span>呼び名</span><b>'+esc(ME.callName||'')+'</b></div><div class="sht-r"><span>ログイン</span><b>'+esc(acctLine())+'</b></div></div><p class="sp s2">テスト版だけの表示です。2台で試すときに、どのアカウントか確かめられます。</p>');};}
+function betaPaint(){demoPaint();evPaint();}
 /* ロゴを押すと最新にする（11/24）：新しい版があれば読み込み直し、なければ今のモードの最初の画面を読み直す */
 function logoRefresh(){if(!ME)return;toast('最新の内容にしています…');try{sessionStorage.removeItem('mchy_rl');}catch(e){}verCheck();if(pane.classList.contains('on'))pane.classList.remove('on');stopChat&&stopChat();
   HOME_AT=0;PRO=null;MB=null;MJ=null;tab=MODE==='pro'?'job':MODE==='member'?'board':'home';refresh();}
@@ -1338,7 +1338,7 @@ function afterLogin(){betaPaint();var lb=$('logoB');if(lb)lb.onclick=logoRefresh
   if(ME.agreedAt&&ME.notifySet&&ME.callName&&!needWelcome()&&!hRestore()&&!lastRestore())concRestore();
 }
 function agreeSheet(){
-  openSheet('<h3>利用規約とプライバシーポリシー</h3><p class="sp s2">全文はスクロールしてご確認ください（現時点の案です）。</p><div class="tosfull" style="height:46vh"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><label class="agr obag"><input type="checkbox" id="agC"><span>利用規約とプライバシーポリシーに同意します</span></label><button type="button" class="big" id="agOk" disabled>同意して開始</button>','tall');
+  openSheet('<h3>利用規約とプライバシーポリシー</h3><p class="sp s2">全文はスクロールしてご確認ください。</p><div class="tosfull" style="height:46vh"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><label class="agr obag"><input type="checkbox" id="agC"><span>利用規約とプライバシーポリシーに同意します</span></label><button type="button" class="big" id="agOk" disabled>同意して開始</button>','tall');
   $('agC').onchange=function(){$('agOk').disabled=!this.checked;};
   $('agOk').onclick=function(){this.disabled=true;api('saveProfile',{agreed:1}).then(function(j){ME=j.user;saveBoot();closeSheet();setTimeout(function(){if(!ME.notifySet)notifSheet();else if(bizWanted())bizGo();else if(needWelcome())welcome();else refresh();},250);}).catch(function(e){$('agOk').disabled=false;fail(e);});};
 }
@@ -2220,13 +2220,15 @@ function renderChats(){var rows=[];HOME.cases.forEach(function(x){x.bids.forEach
   $('ccB').onclick=function(){conc('何でも気軽に相談してください');};loadRecent('chRecent',0);
   each('[data-b]',scr,function(b){b.onclick=function(){openChat(b.dataset.b,closePane);};});}
 function level(p){return p>=30?['頼れる存在',100]:p>=10?['話し相手',Math.round(33+(p-10)/20*33)]:['顔見知り',Math.round(p/10*33)];}
+/* テスト用の道具を出すか：テスト版の設定がオンのときだけ。体験会から登録した人には出さない（自分で承認できてしまうため・12/28） */
+function tstOn(){return !!(HOME&&HOME.test)&&!evOn()&&!(ME&&ME.evAt);}
 function renderMy(){var lv=level(Number(ME.points)||0);
   scr.innerHTML='<div class="mp"><div class="mpp"><span class="av">'+esc((ME.callName||'？').slice(0,1))+'</span><div><b>'+(ME.callName?esc(ME.callName)+'さん':'ニックネーム未設定')+'</b><small>'+esc(acctLine())+'</small><small>'+esc(ME.area||'')+'</small></div></div>'+(MODE==='pro'&&!evPro()?proMyBlk(row):'')+
     '<div class="ond"><div class="ond-h">'+charaImg('')+'<div><small>まちことの おなじみ度</small><b>'+lv[0]+'</b></div></div><div class="ond-bar"><i style="width:'+lv[1]+'%"></i></div><div class="ond-s">'+['顔見知り','話し相手','頼れる存在'].map(function(x){return '<span'+(x===lv[0]?' class="on"':'')+'>'+x+'</span>';}).join('')+'</div><p class="ond-n">会話や依頼をすると、おなじみ度が上がります</p></div>'+
     '<div class="sec">設定</div><div class="list mset">'+[['ln','お名前',esc(ME.lastName?ME.lastName+' '+(ME.firstName||''):'未登録')],['nm','ニックネーム',esc(ME.callName||'')],['ar','お住まいの市町村',esc(ME.area||'')],['fs','文字サイズ',FS_L[fsGet()]+'']].map(row).join('')+'</div>'+
     
-    (HOME&&HOME.test?'<div class="sec">テスト用 <small>本番では表示されません</small></div><div class="list mset tset">'+[['t1','専門家登録をやり直す','申請・資格・会員の状態を削除'],['t2','自分の申請を承認','運営の承認を代行'],['t3','自分の資格書類を承認','運営の承認を代行'],['t4','自分の大カテゴリ追加を承認','運営の承認を代行']].concat(HOME.clean?[['tc','テスト用アカウントの整理','1回のみ利用可能']]:[]).map(row).join('')+'</div>':'')+
-    '<div class="sec">そのほか</div><div class="list mset">'+[['qa','運営への問い合わせ',''],['rs','テストを最初からやり直す','テスト版のみ（版 '+APPVER+'・起動 '+(BOOTMS/1000).toFixed(1)+'秒・前回の通信 '+LASTAPI+'）'],['al','通信の記録','直近の通信時間（テスト版のみ）'],['en','入口から確認','ログアウトして新規登録画面へ（テスト版のみ）'],['lo','ログアウト',''],['out','退会','']].map(row).join('')+'</div><div style="height:16px"></div></div>';
+    (tstOn()?'<div class="sec">テスト用 <small>本番では表示されません</small></div><div class="list mset tset">'+[['t1','専門家登録をやり直す','申請・資格・会員の状態を削除'],['t2','自分の申請を承認','運営の承認を代行'],['t3','自分の資格書類を承認','運営の承認を代行'],['t4','自分の大カテゴリ追加を承認','運営の承認を代行']].concat(HOME.clean?[['tc','テスト用アカウントの整理','1回のみ利用可能']]:[]).map(row).join('')+'</div>':'')+
+    '<div class="sec">そのほか</div><div class="list mset">'+[['qa','運営への問い合わせ','']].concat(tstOn()?[['rs','テストを最初からやり直す','テスト版のみ（版 '+APPVER+'・起動 '+(BOOTMS/1000).toFixed(1)+'秒・前回の通信 '+LASTAPI+'）'],['al','通信の記録','直近の通信時間（テスト版のみ）'],['en','入口から確認','ログアウトして新規登録画面へ（テスト版のみ）']]:[]).concat([['lo','ログアウト',''],['out','退会','']]).map(row).join('')+'</div><p class="note2" style="text-align:center">版 '+APPVER+'</p></div>';
   function row(x){return '<button type="button" class="mrow" data-m="'+x[0]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small><i>›</i></button>';}
   setupBind(scr);
   each('.mrow',scr,function(b){b.onclick=function(){var k=b.dataset.m;
@@ -2746,9 +2748,9 @@ function seenNo(k){try{return !localStorage.getItem('mph_'+k);}catch(e){return f
 
 /* ===== モード ===== */
 var MODE='user';try{MODE=localStorage.getItem('machiyori_mode2')||'user';}catch(e){}
-var MODES=[['user','依頼者モード','自分の家の困りごとを相談・依頼する','#E8613C'],['pro','専門家モード','相談に乗って仕事を受ける（テスト）','#2F6B45'],['member','会員ページ','会員どうしで仕事の相談・人手の募集をする','#2E3431']];
+var MODES=[['user','依頼者モード','自分の家の困りごとを相談・依頼する','#E8613C'],['pro','専門家モード','相談に乗って仕事を受ける','#2F6B45'],['member','会員ページ','会員どうしで仕事の相談・人手の募集をする','#2E3431']];
 function setMode(m){MODE=m;try{localStorage.setItem('machiyori_mode2',m);}catch(e){}ph.dataset.mode=m;$('chip').querySelector('span').textContent=m==='pro'?'専門家モード':m==='member'?'会員ページ':'依頼者モード';tab=m==='pro'?'job':m==='member'?'board':'home';pane.classList.remove('on');stopChat();renderNav();refresh();}
-$('chip').onclick=function(){openSheet('<h3>モードを切り替える</h3><div class="rail">'+MODES.filter(function(x){return x[0]==='member'?(HOME&&HOME.member)||(ME&&ME.role==='member'):x[0]==='pro'?(HOME&&HOME.pro)||evPro():true;}).map(function(x){return '<button type="button" class="opt'+(x[0]===MODE?' cur':'')+'" data-k="'+x[0]+'" style="--m:'+x[3]+'"><span class="sw" style="background:'+x[3]+'"></span><span class="t"><b>'+x[1]+'</b>'+x[2]+'</span>'+(x[0]===MODE?'<span class="ck">使用中</span>':'')+'</button>';}).join('')+'</div><p class="note2">テスト版：同じアカウントのまま、自分の依頼に専門家モードで相談に乗って、流れを確かめられます。</p>');
+$('chip').onclick=function(){openSheet('<h3>モードを切り替える</h3><div class="rail">'+MODES.filter(function(x){return x[0]==='member'?(HOME&&HOME.member)||(ME&&ME.role==='member'):x[0]==='pro'?(HOME&&HOME.pro)||evPro():true;}).map(function(x){return '<button type="button" class="opt'+(x[0]===MODE?' cur':'')+'" data-k="'+x[0]+'" style="--m:'+x[3]+'"><span class="sw" style="background:'+x[3]+'"></span><span class="t"><b>'+x[1]+'</b>'+x[2]+'</span>'+(x[0]===MODE?'<span class="ck">使用中</span>':'')+'</button>';}).join('')+'</div>'+(tstOn()?'<p class="note2">テスト版：同じアカウントのまま、自分の依頼に専門家モードで相談に乗って、流れを確かめられます。</p>':'')+'');
   each('.opt',sheet,function(b){b.onclick=function(){var k=b.dataset.k;closeSheet();if(k!==MODE)setMode(k);};});};
 
 /* ===== 専門家モード：依頼 ===== */
@@ -3470,7 +3472,7 @@ function suBody(i){var d=SU.d;
   if(i===2){if(d.mailok===d.mail)return '<div class="mlok"><b>✓ 確認できました</b><span>'+esc(d.mail)+'</span></div><p class="pc-n">「次へ」を押してください。</p>';
     return '<p class="note2" style="margin-top:0"><b>'+esc(d.mail)+'</b> に6桁の確認コードを送信しました。メールに記載のコードを入力してください。</p><form class="pf pf2" onsubmit="return false"><input id="u_code" class="mlcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"><button type="button" class="big" id="mlGo">確認する</button></form>'+
       '<p class="pc-n" id="mlExp"></p><p class="pc-n">メールが届かない場合は、迷惑メールフォルダをご確認ください。</p><div class="mlb"><button type="button" class="ghost" id="mlRe">確認コードを再送信</button><button type="button" class="ghost" id="mlFix">メールアドレスを修正</button></div><p class="pc-n" id="mlTest" style="color:#8A6A00" hidden></p>';}
-  if(i===3)return '<p class="note2" style="margin-top:0">スクロールすると全文を確認できます（現時点の案です）。</p><div class="tosfull" tabindex="0"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><label class="agr obag"><input type="checkbox" id="u_tos"'+(d.tos?' checked':'')+'><span>利用規約とプライバシーポリシーに同意します</span></label>';
+  if(i===3)return '<p class="note2" style="margin-top:0">スクロールすると全文を確認できます。</p><div class="tosfull" tabindex="0"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><label class="agr obag"><input type="checkbox" id="u_tos"'+(d.tos?' checked':'')+'><span>利用規約とプライバシーポリシーに同意します</span></label>';
   if(i===4)return '<p class="note2" style="margin-top:0">対応できる作業を選択してください。大カテゴリを押すと作業の一覧が表示されます（複数選択可）。</p>'+svPickHtml()+
     '<label class="opsw" style="margin-top:14px"><input type="checkbox" id="u_oth"'+(d.otherOk?' checked':'')+'><span><b>原因調査の相談も受ける</b><small>「家の中で変な音がする」など、どの業種に頼めばいいか分からない相談が届きます。まず現地調査（無料）で原因を調べ、直せるなら見積もりを送ります。あとからマイページの「対応エリア」で変えられます。</small></span></label>';
   if(i===5){var W='日月火水木金土',hrs=[];for(var h=5;h<=22;h++)hrs.push(h+':00');return '<div class="lab">営業日 <em class="rq">必須</em></div><p class="sudnote">緑色が営業日です。押すと切り替わります。</p><div class="sudays">'+W.split('').map(function(w,k){return '<button type="button" class="sud'+(d.days.indexOf(k)>=0?' on':'')+'" data-d="'+k+'" aria-pressed="'+(d.days.indexOf(k)>=0)+'">'+w+'</button>';}).join('')+'</div>'+
