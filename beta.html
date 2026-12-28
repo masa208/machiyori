@@ -473,7 +473,7 @@ body{background:#F5F6F4;margin:0}
 .big{display:block;width:100%;font:inherit;font-size:calc(16px*var(--fz,1));font-weight:700;color:#fff;background:var(--m,#E8613C);border:0;border-radius:12px;padding:12px;margin-top:14px;cursor:pointer}
 .big[disabled]{opacity:.5;cursor:default}
 .lnk2{display:block;margin:12px auto 0;font:inherit;font-size:calc(13px*var(--fz,1));color:#2B6CB0;background:none;border:0;text-decoration:underline;cursor:pointer}
-.tabs2{display:flex;background:#F5F6F4;border-radius:12px;padding:3px;margin-bottom:6px}.tabs2 button{flex:1;font:inherit;font-size:calc(13px*var(--fz,1));border:0;background:none;border-radius:6px;padding:7px;cursor:pointer;color:#66706A}.tabs2 button[aria-pressed=true]{background:#fff;color:#2B2F2D;font-weight:700}
+.tabs2{display:flex;background:#F5F6F4;border-radius:12px;padding:3px;margin-bottom:6px}.tabs2 button{flex:1;font:inherit;font-size:calc(13px*var(--fz,1));border:0;background:none;border-radius:6px;padding:7px;cursor:pointer;color:#66706A}.tabs2 button[aria-pressed=true]{background:#fff;color:#2B2F2D;font-weight:700}#sheet.tosS{height:86%;box-sizing:border-box;flex-direction:column}.open #sheet.tosS{display:flex}.tosS>*{flex:none}.tosS #tosB{flex:1;height:auto;min-height:150px}.tosT button{min-height:44px;font-size:calc(14px*var(--fz,1))}
 .err{color:#C23B22;font-size:calc(13px*var(--fz,1));margin:8px 0 0}
 .note2{font-size:calc(12px*var(--fz,1));color:#66706A;margin:12px 2px 0;line-height:1.6}
 /* 共通 */
@@ -1347,7 +1347,9 @@ function afterLogin(){betaPaint();var lb=$('logoB');if(lb)lb.onclick=logoRefresh
 }
 /* 登録したあとに規約を読み返す（12/28・マイページの「そのほか」。依頼者モードと専門家モードで同じ）。日付は規約の最後の1行（制定日・改定日）をそのまま出す＝直すのは TOS_FULL だけ */
 function tosDate(){var m=TOS_FULL.match(/<p>([^<]*日：[^<]*)<\/p>$/);return m?m[1]:'';}
-function tosSheet(){openSheet('<h3>利用規約とプライバシーポリシー</h3><p class="sp s2" id="tosD">'+tosDate()+'</p><div class="tosfull" style="height:58vh" tabindex="0"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><button type="button" class="big" id="tosX">閉じる</button>','tall');$('tosX').onclick=closeSheet;}
+function tosSheet(){openSheet('<h3>利用規約とプライバシーポリシー</h3><p class="sp s2" id="tosD">'+tosDate()+'</p><div class="tabs2 tosT" role="tablist"><button type="button" role="tab" data-d="t">利用規約</button><button type="button" role="tab" data-d="p">プライバシーポリシー</button></div><div class="tosfull" id="tosB" tabindex="0"></div><button type="button" class="big" id="tosX">閉じる</button>','tall tosS');
+  var go=function(k){each('.tosT button',sheet,function(b){var on=b.dataset.d===k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on);});$('tosB').innerHTML=k==='p'?PP_FULL:TOS_FULL;$('tosB').scrollTop=0;};
+  each('.tosT button',sheet,function(b){b.onclick=function(){go(b.dataset.d);};});go('t');$('tosX').onclick=closeSheet;}
 function agreeSheet(){
   openSheet('<h3>利用規約とプライバシーポリシー</h3><p class="sp s2">全文はスクロールしてご確認ください。</p><div class="tosfull" style="height:46vh"><h3>利用規約</h3>'+TOS_FULL+'<h3>プライバシーポリシー</h3>'+PP_FULL+'</div><label class="agr obag"><input type="checkbox" id="agC"><span>利用規約とプライバシーポリシーに同意します</span></label><button type="button" class="big" id="agOk" disabled>同意して開始</button>','tall');
   $('agC').onchange=function(){$('agOk').disabled=!this.checked;};
@@ -2671,7 +2673,7 @@ function tipOpen(t){setPane('<div class="ph2"><button type="button" class="bk" a
 
 /* ===== お問い合わせ（依頼者モードの右上「？」）：下からパネルが出て、選んで進む ===== */
 var INQ={
-  top:{t:'まち頼へのご来訪ありがとうございます。わからないことや困ったことをお伺いします。\n\n運営スタッフの対応時間\n平日10:00〜17:00',b:[['faq','よくある質問'],['ops','運営に問い合わせ'],['form','ご意見・ご要望'],['hist','お問い合わせ履歴']]},
+  top:{t:'まち頼へのご来訪ありがとうございます。わからないことや困ったことをお伺いします。\n\n運営スタッフの対応時間\n平日10:00〜17:00',b:[['faq','よくある質問'],['ops','運営に問い合わせ'],['form','ご意見・ご要望'],['hist','お問い合わせ履歴'],['tos','利用規約とプライバシーポリシー']]},
   faq:{t:'よくある質問です。\n項目を選択してください。',b:[['f1','依頼の出し方'],['f2','専門家の選び方'],['f3','現地調査について'],['f4','お支払いについて'],['f5','退会したい'],['ops','該当なし']]},
   f1:{t:'画面下のメニュー中央「依頼する」から依頼できます。依頼内容が決まっていない場合は、まちこに相談しながら依頼内容をまとめられます。',b:[]},
   f2:{t:'依頼を投稿すると、地元の専門家が最大5社まで手を挙げます。メッセージでのやり取りや概算金額を比較し、依頼する専門家をお選びください。',b:[]},
@@ -2692,6 +2694,7 @@ function inqBtns(d){each('.inqo',d,function(z){z.onclick=function(){z.classList.
   if(g==='oln'){oaOpen();var o=inqBot('<p>LINEを開きます。依頼についてのお問い合わせは、依頼の題名を添えてお送りください。</p><button type="button" class="inqo" data-k="top">≫ はじめのメニューに戻る</button>');inqBtns(o);return;}
   if(g==='end'){inqBot('<p>ご利用ありがとうございました。またいつでもどうぞ。</p>');return;}
   if(g==='hist'){$('inqP').classList.remove('on');inquiry();return;}
+  if(g==='tos'){$('inqP').classList.remove('on');tosSheet();return;}
   if(/^o\d$/.test(g)){inqChat(z.textContent);return;}inqSay(g);};});}
 function inqSay(k){if(k==='ops'&&!OAURL)k='app';var n=INQ[k],btns=n.b.slice();if(k!=='top')btns=btns.concat([['top','≫ はじめのメニューに戻る'],['end','≫ 終了する']]);
   var html='<p>'+esc(n.t).replace(/\n/g,'<br>')+'</p>';
