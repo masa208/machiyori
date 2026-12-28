@@ -35,7 +35,7 @@ details{margin:4px 0}pre{white-space:pre-wrap;font-size:11.5px;background:#F6F4F
 </div>
 <div class="box"><b>運営：聞き取りの記録（本番）</b><div class="mut">利用者の聞き取り1回ごとの判定・時間・エラーと、相談ごとの正本（項目・更新の記録・会話）を見られます。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="ogo" class="sub">記録を読み込む</button><span id="oprog"></span></div>
-  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="pgo" class="sub">依頼の「場所」を数える（読むだけ）</button><span id="pprog"></span></div><div id="ores"></div><div id="odet"></div></div>
+  <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button id="pgo" class="sub">依頼の「場所」を数える（読むだけ）</button><button id="ego" class="sub">体験会の登録人数を見る（読むだけ）</button><span id="pprog"></span></div><div id="ores"></div><div id="odet"></div></div>
 <div class="box"><b>運営：DBの速さ計測（Supabase）</b><div class="mut">合言葉が必要です。今のシートと、Supabaseのダミーの表（bench_messages）で、読み書きの時間を比べます。本番のデータはSupabaseに送りません。1回の計測に数十秒かかります。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="bgo" class="sub">計測する</button><button id="bdi" class="sub">ブラウザから直接計測する</button><select id="bn"><option value="3">各3回</option><option value="5">各5回</option></select><span id="bprog"></span></div><div id="bres"></div></div>
 <div class="box"><b>試験：LINEでSupabaseにログイン（計測用プロジェクト）</b><div class="mut">本番のログインとは別物です。LINEでログインし、Supabaseに登録されるかを確かめます。合言葉が必要です。</div>
@@ -233,6 +233,10 @@ function xload(extra){var key=$('key').value.trim();if(!key){alert('合言葉を
 $('xgo').onclick=function(){xload();};
 /* 運営：記録（12/19） */
 function ofmt(t){var d=new Date(t);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+/* 12/27：体験会の入口から登録した人数と業種（読むだけ） */
+$('ego').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入力してください');return;}var bt=this,o=$('ores');bt.disabled=true;$('pprog').textContent='読み込み中…';
+  (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsHear',{key:key,op:'ev'});}).then(function(j){if(!j.ok)throw new Error(j.error);if(j.trades===undefined)throw new Error('サーバーがまだ新しくなっていません');
+    $('pprog').textContent='';o.textContent='';var L=['今日 '+j.today+'人／合計 '+j.all+'人','業種が未入力 '+j.noTrade+'人'].concat(j.trades.map(function(x){return x[0]+' '+x[1]+'人';}));L.forEach(function(t){var d=document.createElement('div');d.textContent=t;o.appendChild(d);});}).catch(function(e){$('pprog').textContent=e.message;}).then(function(){bt.disabled=false;});};
 $('pgo').onclick=function(){var key=$('key').value.trim();if(!key){alert('合言葉を入れてください');return;}$('pprog').textContent='数えています…';
   (TOKEN?Promise.resolve():api('demoLogin',{as:'user'}).then(function(j){TOKEN=j.token;})).then(function(){return api('opsHear',{key:key,op:'place'});}).then(function(j){if(!j.ok)throw new Error(j.error);if(j.fine===undefined)throw new Error('サーバーがまだ新しくなっていません');
     $('pprog').textContent='依頼 '+j.all+'件のうち、市町村より細かい場所：'+j.fine+'件（募集中 '+j.fineOpen+'件・番地を伏せた跡 '+j.xx+'件・数字が残るもの '+j.digit+'件）／市町村が読み取れない場所：'+j.odd+'件';}).catch(function(e){$('pprog').textContent='数えられません：'+e.message;});};
