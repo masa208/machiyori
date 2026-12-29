@@ -16,6 +16,7 @@ html body .phone{height:calc(100vh - 24px);height:calc(100dvh - 24px - env(safe-
 </style>
 <script>
 /* 練習用だけの部品（本番の画面には入らない） */
+window.RSV=1; /* 案内を開くたびに出す印（beta.html の pPop_ と bidMsg2 が見る） */
 (function(){
 var P='rs_',S=Storage.prototype,g=S.getItem,s=S.setItem,d=S.removeItem;
 /* 本番と同じ場所（github.io）にあるので、端末に残す名前を分ける。本番のログインと混ざらない */
@@ -1089,7 +1090,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
 var APPVER_N=204;
 function verCheck(){try{fetch('renshu-ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(!j||!(j.v>8))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
+  if(!j||!(j.v>9))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
 }).catch(function(){});}catch(e){}}
 verCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck();});
@@ -1163,7 +1164,7 @@ var SMTK=0;function SMPTK(){SMTK=TOKEN?1:0;}
 function smpApi(a,d){return new Promise(function(ok,ng){setTimeout(function(){var F=SMP.F,c=function(x){return JSON.parse(JSON.stringify(x));};
   if(a==='proHome')return ok(c(F.home[SMP.i]));if(a==='proProfile')return ok(c(F.prof));if(a==='notifs')return ok({ok:true,list:[]});
   if(a==='proChat'){var x=c(F.chat[SMP.i]);if(d.since)x.msgs=[];return ok(x);}
-  if(a==='proBid'){if(d.caseId!==F.main)return ng(new Error(SMP_NO));smpMine(d.introText);SMP.i=1;return ok({ok:true,bidId:F.bid});}
+  if(a==='proBid'){if(d.caseId!==F.main)return ng(new Error(SMP_NO));smpMine(d.introText);SMP.i=1;SMP.s1=0;return ok({ok:true,bidId:F.bid});}
   ng(new Error('見本のため、送られません'));},120);});}
 var SMP_NO='この見本は、内容だけ見られます';
 /* 12/29：体験会の見本では、会社名・業界歴・得意分野を入れてもらい、その場で本人の挨拶文を作る（本物と同じ genIntro）。値は SMP.me に持つだけで、送らず、端末にも残さない */
@@ -2802,10 +2803,11 @@ var PPH={2:['交渉中　打ち合わせ','🔍','打ち合わせの日時が決
   6:['完了確認待ち','✅','完了報告を送りました','依頼者の確認、または報告から7日経過で完了となります。料金は月末で締めて、翌月にまとめて請求します。']};
 /* 依頼者：案内の小窓はやめた（12/26・画面に同じ情報があるため）。成約したときだけ出す */
 function uPop(caseId,k){if(k!==5||seen('u_'+caseId+'_'+k))return;setTimeout(function(){celebrate('依頼先が決定しました','成約','これからの進め方を、専門家と確認してください。追加作業や費用の変更は、事前に内容を確認して承諾してください。','#E8613C');},300);}
-function pPop(caseId,k){if(!SMP)return pPop_(caseId,k);}
+function pPop(caseId,k){if(!SMP)return pPop_(caseId,k);if((k===1||k===7)&&!SMP.s1){SMP.s1=1;setTimeout(step1Pop,300);}} // 見本では、挨拶文を送るたびに STEP1 だけ出す（12/29）
 /* チャットを開いたときの案内（12/29・まちこの STEP1）。ふつう・現地調査だけ（1）と、見積もりだけ（7）で同じものを出す */
 function step1Pop(){cmodal('<div class="mgd"><div class="mgh"><img src="chara.png" alt=""><div><span class="mgs">STEP1</span><h3>まずは依頼内容を把握しましょう</h3></div></div><p class="mgb">チャットで詳細な対応範囲を確認したら、依頼者に見積を送りましょう。見積提出前の現地調査も可能です。<br>依頼者が見積内容を承認したら、次のステップに進みます。</p><div class="mgr"><b>利用上のルール</b><p>業務に関する全てのやりとりは、このチャット内で行ってください。トラブルの際の事実確認に使用します。</p></div><button type="button" class="big cmok">わかりました</button></div>','#2F6B45');}
-function pPop_(bidId,k){if(!k||seen('p_'+bidId+'_'+k))return;setTimeout(function(){if(k===4){celebrate('見積もりが承認されました','成約','依頼者が見積もり内容を承認し、正式に依頼が決まりました。メッセージで開始までの流れを案内してください。作業内容や金額に変更が生じる場合は、事前に依頼者の承認を得てください。次に「着工日を提案する」から、初回の着工日の候補を送信してください。','#2F6B45');return;}if(k===1||k===7){step1Pop();return;}var x=PPH[k];infoPop(x[2],x[3],'#2F6B45',x[0],x[1],x[4]);},300);}
+/* window.RSV は練習用だけの印（renshu/shim.html）。練習用では、挨拶文の案内と STEP1 を、開くたびに出す */
+function pPop_(bidId,k){if(!k||(seen('p_'+bidId+'_'+k)&&!(window.RSV&&PC2.first&&(k===1||k===7))))return;setTimeout(function(){if(k===4){celebrate('見積もりが承認されました','成約','依頼者が見積もり内容を承認し、正式に依頼が決まりました。メッセージで開始までの流れを案内してください。作業内容や金額に変更が生じる場合は、事前に依頼者の承認を得てください。次に「着工日を提案する」から、初回の着工日の候補を送信してください。','#2F6B45');return;}if(k===1||k===7){step1Pop();return;}var x=PPH[k];infoPop(x[2],x[3],'#2F6B45',x[0],x[1],x[4]);},300);}
 /* 依頼者側：今の段階 */
 function uPhaseOf(c,bs){if(c.status==='withdrawn'||c.status==='hold'||c.status==='closed')return 0;var w=bs.filter(function(v){return v.state==='won'||v.state==='done';})[0];
   if(w){var l=w.last;if(w.state==='won'&&l&&l.type==='rep'&&!(l.body||{}).done)return 6;return seenNo('u_'+c.id+'_5')?5:0;}
@@ -3005,7 +3007,7 @@ function bidMsg2(c,P){var LD=c.lead||'';openSheet('<button type="button" class="
   '<p class="err" id="bmE" hidden></p><button type="button" class="big" id="bmB" style="background:#2F6B45;margin-top:16px">挨拶文を送る</button>','tall');
   var TR='';each('[data-tr]',sheet,function(b){b.onclick=function(){TR=b.dataset.tr;each('[data-tr]',sheet,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});$('bmE').hidden=true;};});
   $('shBk').onclick=function(){if(SMP)smpIntro(c,JSON.parse(SMP.F0).prof);else newCase(c);};$('bmP').onclick=function(){this.parentNode.hidden=true;$('bmV').hidden=true;$('bmEd').hidden=false;$('bmI').focus();};
-  $('bmH').onclick=function(){bidGuide(c);};if(SMP?!SMP.gd&&(SMP.gd=1):!seen('bm_'+(ME&&ME.id||'')))setTimeout(function(){if($('bmH'))bidGuide(c);},300);
+  $('bmH').onclick=function(){bidGuide(c);};if(SMP?!SMP.gd&&(SMP.gd=1):!seen('bm_'+(ME&&ME.id||''))||window.RSV)setTimeout(function(){if($('bmH'))bidGuide(c);},300);
   $('bmB').onclick=function(){var e=$('bmE'),ed=!$('bmEd').hidden,it=ed?$('bmI').value.trim():'';var wy=hasContact(it);if(wy){e.textContent=wy+'は入力できません。連絡はメッセージで行ってください';e.hidden=false;return;}
     if(ed&&!it){e.textContent='自己紹介文を入力してください';e.hidden=false;return;}
     if(c.outA&&!TR){e.textContent='出張費を選択してください';e.hidden=false;return;}
