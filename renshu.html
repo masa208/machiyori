@@ -1089,7 +1089,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
 var APPVER_N=204;
 function verCheck(){try{fetch('renshu-ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(!j||!(j.v>6))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
+  if(!j||!(j.v>7))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
 }).catch(function(){});}catch(e){}}
 verCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck();});
@@ -2796,17 +2796,16 @@ function infoPop(t,msg,col,step,icon,ex){cmodal('<div class="cmh"><span class="c
 function celebrate(title,sub,note,col){var conf='';for(var q=0;q<22;q++)conf+='<i style="left:'+(3+q*4.4)+'%;animation-delay:'+(q%7)*0.1+'s;background:'+['#FFD25A','#E8613C','#5BC08A','#6AA6E8','#F59AB5'][q%5]+'"></i>';
   cmodal('<div class="conf">'+conf+'</div><div class="cmh cel2"><div class="celb">🎉</div></div><div class="cmc"><h3>'+title+'</h3><p class="cels">'+sub+'</p>'+(note?'<p class="celn">'+note+'</p>':'')+'<button type="button" class="big cmok">閉じる</button></div>',col);}
 function seen(k){try{if(localStorage.getItem('mph_'+k))return true;localStorage.setItem('mph_'+k,'1');}catch(e){}return false;}
-var PPH={7:['交渉中','👂','要件の確認','この案件は「見積もりだけ」です。<br>要件を確認後、見積もりを送信してください。<br>打ち合わせの提案も可能です。'],
-  2:['交渉中　打ち合わせ','🔍','打ち合わせの日時が決まりました','当日は状態と必要な作業を確認し、依頼者に説明してください。打ち合わせのあとは、見積もりの提出をお願いします。'],
+var PPH={2:['交渉中　打ち合わせ','🔍','打ち合わせの日時が決まりました','当日は状態と必要な作業を確認し、依頼者に説明してください。打ち合わせのあとは、見積もりの提出をお願いします。'],
   3:['見積もり','📝','見積もりを送信','作業内容と金額を入力してください。通常の案件では、着手予定日・完了予定日・支払いの時期も入力します（見積もりだけ・現地調査だけの案件では、日程は成約のあとに決めます）。詳しい内訳は、普段お使いの見積書を添付できます。'],
   5:['対応中','🛠️','開始予定日になりました','作業が終わったら、完了報告を送ってください。期間を変える場合は、依頼者と相談のうえ、メッセージの「＋」の「金額・期間の変更」から申請してください。'],
   6:['完了確認待ち','✅','完了報告を送りました','依頼者の確認、または報告から7日経過で完了となります。料金は月末で締めて、翌月にまとめて請求します。']};
 /* 依頼者：案内の小窓はやめた（12/26・画面に同じ情報があるため）。成約したときだけ出す */
 function uPop(caseId,k){if(k!==5||seen('u_'+caseId+'_'+k))return;setTimeout(function(){celebrate('依頼先が決定しました','成約','これからの進め方を、専門家と確認してください。追加作業や費用の変更は、事前に内容を確認して承諾してください。','#E8613C');},300);}
 function pPop(caseId,k){if(!SMP)return pPop_(caseId,k);}
-/* チャットを開いたときの案内（12/29・まちこの STEP1）。見積もりだけの案件は PPH の7のまま */
+/* チャットを開いたときの案内（12/29・まちこの STEP1）。ふつう・現地調査だけ（1）と、見積もりだけ（7）で同じものを出す */
 function step1Pop(){cmodal('<div class="mgd"><div class="mgh"><img src="chara.png" alt=""><div><span class="mgs">STEP1</span><h3>まずは依頼内容を把握しましょう</h3></div></div><p class="mgb">チャットで詳細な対応範囲を確認したら、依頼者に見積を送りましょう。見積提出前の現地調査も可能です。<br>依頼者が見積内容を承認したら、次のステップに進みます。<br>打ち合わせを提案するときは、費用の目安も伝えましょう。</p><div class="mgr"><b>利用上のルール</b><p>業務に関する全てのやりとりは、このチャット内で行ってください。トラブルの際の事実確認に使用します。</p></div><button type="button" class="big cmok">わかりました</button></div>','#2F6B45');}
-function pPop_(bidId,k){if(!k||seen('p_'+bidId+'_'+k))return;setTimeout(function(){if(k===4){celebrate('見積もりが承認されました','成約','依頼者が見積もり内容を承認し、正式に依頼が決まりました。メッセージで開始までの流れを案内してください。作業内容や金額に変更が生じる場合は、事前に依頼者の承認を得てください。次に「着工日を提案する」から、初回の着工日の候補を送信してください。','#2F6B45');return;}if(k===1){step1Pop();return;}var x=PPH[k];infoPop(x[2],x[3],'#2F6B45',x[0],x[1],x[4]);},300);}
+function pPop_(bidId,k){if(!k||seen('p_'+bidId+'_'+k))return;setTimeout(function(){if(k===4){celebrate('見積もりが承認されました','成約','依頼者が見積もり内容を承認し、正式に依頼が決まりました。メッセージで開始までの流れを案内してください。作業内容や金額に変更が生じる場合は、事前に依頼者の承認を得てください。次に「着工日を提案する」から、初回の着工日の候補を送信してください。','#2F6B45');return;}if(k===1||k===7){step1Pop();return;}var x=PPH[k];infoPop(x[2],x[3],'#2F6B45',x[0],x[1],x[4]);},300);}
 /* 依頼者側：今の段階 */
 function uPhaseOf(c,bs){if(c.status==='withdrawn'||c.status==='hold'||c.status==='closed')return 0;var w=bs.filter(function(v){return v.state==='won'||v.state==='done';})[0];
   if(w){var l=w.last;if(w.state==='won'&&l&&l.type==='rep'&&!(l.body||{}).done)return 6;return seenNo('u_'+c.id+'_5')?5:0;}
