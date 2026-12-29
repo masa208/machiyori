@@ -1089,7 +1089,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
 var APPVER_N=204;
 function verCheck(){try{fetch('renshu-ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(!j||!(j.v>4))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
+  if(!j||!(j.v>5))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
 }).catch(function(){});}catch(e){}}
 verCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck();});
@@ -1163,11 +1163,27 @@ var SMTK=0;function SMPTK(){SMTK=TOKEN?1:0;}
 function smpApi(a,d){return new Promise(function(ok,ng){setTimeout(function(){var F=SMP.F,c=function(x){return JSON.parse(JSON.stringify(x));};
   if(a==='proHome')return ok(c(F.home[SMP.i]));if(a==='proProfile')return ok(c(F.prof));if(a==='notifs')return ok({ok:true,list:[]});
   if(a==='proChat'){var x=c(F.chat[SMP.i]);if(d.since)x.msgs=[];return ok(x);}
-  if(a==='proBid'){if(d.caseId!==F.main)return ng(new Error('この見本は、内容だけ見られます'));SMP.i=1;return ok({ok:true,bidId:F.bid});}
+  if(a==='proBid'){if(d.caseId!==F.main)return ng(new Error(SMP_NO));smpMine(d.introText);SMP.i=1;return ok({ok:true,bidId:F.bid});}
   ng(new Error('見本のため、送られません'));},120);});}
+var SMP_NO='この見本は、内容だけ見られます';
+/* 12/29：体験会の見本では、会社名・業界歴・得意分野を入れてもらい、その場で本人の挨拶文を作る（本物と同じ genIntro）。値は SMP.me に持つだけで、送らず、端末にも残さない */
+function smpIntro(c,P){var m=SMP.me=SMP.me||{pn:'',exp:'',best:[]};
+  var chips=function(g,mx,L,v){return '<div class="suc" data-g="'+g+'" data-max="'+mx+'">'+L.map(function(x){return '<button type="button" class="'+(v.indexOf(x)>=0?'on':'')+'" data-v="'+esc(x)+'">'+esc(x)+'</button>';}).join('')+'</div>';};
+  openSheet('<button type="button" class="shbk" id="shBk" aria-label="前の画面に戻る">‹</button><h3>挨拶文の作成</h3><p class="sp s2">3つの項目から、依頼者に届く挨拶文を自動で作成します。この情報は保存されません。</p>'+
+    '<div class="lab">会社名または屋号 <em class="rq">必須</em></div><input class="nmi" id="siN" maxlength="30" autocomplete="off" placeholder="例：山田工務店" aria-label="会社名または屋号" value="'+esc(m.pn)+'">'+
+    '<div class="lab">業界歴 <em class="rq">必須</em></div>'+chips('exp',1,EXPR,[m.exp])+
+    '<div class="lab">得意分野 <em class="rq">必須</em> <em class="op">2つまで</em></div>'+chips('best',2,SVC.map(function(x){return x[0];}).filter(function(x){return x!=='その他';}),m.best)+
+    '<p class="err" id="siE" hidden></p><button type="button" class="big" id="siG" style="background:#2F6B45;margin-top:16px">挨拶文を作成</button>','tall');
+  $('shBk').onclick=function(){m.pn=$('siN').value.trim();newCase(c);};
+  each('.suc',sheet,function(g){g.onpick=function(v){if(g.dataset.g==='exp')m.exp=v[0]||'';else m.best=v;$('siE').hidden=true;};});suChips(sheet);$('siN').oninput=function(){$('siE').hidden=true;};
+  $('siG').onclick=function(){m.pn=$('siN').value.trim();var wy=hasContact(m.pn),e=!m.pn?'会社名または屋号を入力してください':wy?wy+'は入力できません':!m.exp?'業界歴を選択してください':!m.best.length?'得意分野を選択してください':'';if(e){$('siE').textContent=e;$('siE').hidden=false;return;}
+    var Q={};for(var k in P)Q[k]=P[k];Q.name=m.pn;Q.intro=genIntro({pn:m.pn,city:P.city,svc:m.best,exp:m.exp,best:m.best,lics:P.lics,feats:P.feats,ins:P.ins}).text;m.intro=Q.intro;bidMsg2(c,Q);};}
+/* 送った挨拶文と会社名を、見本のやり取りに入れる */
+function smpMine(t){var m=SMP.me;if(!m||!m.intro)return;var F=SMP.F=JSON.parse(SMP.F0),old=F.prof.intro,nw=t||m.intro;
+  F.home.concat(F.chat,[F.prof]).forEach(function(x){if(!x)return;var v=x.vendor||x;v.name=m.pn;v.intro=nw;var g=(x.msgs||[])[0];if(g&&g.body&&g.body.text)g.body.text=g.body.text.split(old).join(nw);});}
 /* 作った日の時刻を、今の時刻にずらす（「1時間前」がいつ見ても1時間前になる） */
 function smpShift(F){var df=Date.now()-F.t;return JSON.parse(JSON.stringify(F).replace(/"(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)"/g,function(m,t){return '"'+new Date(new Date(t).getTime()+df).toISOString()+'"';}));}
-function smpStart(){fetch('mihon.json?v='+APPVER).then(function(x){return x.json();}).then(function(F){SMP={F:smpShift(F),i:0};TOKEN='';ME={id:'SMP',role:'vendor',callName:'見本',notifySet:'1',agreedAt:'1'};HOME={ok:true,cases:[],pro:true,unread:0};HOME_AT=Date.now();MODE='pro';tab='job';ph.dataset.mode='pro';ph.classList.add('smp');lg.hidden=true;
+function smpStart(){fetch('renshu-mihon.json?v='+APPVER).then(function(x){return x.json();}).then(function(F){SMP={F:smpShift(F),i:0};SMP.F0=JSON.stringify(SMP.F);TOKEN='';ME={id:'SMP',role:'vendor',callName:'見本',notifySet:'1',agreedAt:'1'};HOME={ok:true,cases:[],pro:true,unread:0};HOME_AT=Date.now();MODE='pro';tab='job';ph.dataset.mode='pro';ph.classList.add('smp');lg.hidden=true;
   var d=document.createElement('div');d.id='smB';d.innerHTML='<b>見本</b><span>どこにも送られません</span><button type="button" id="smX">終わる</button>';ph.insertBefore(d,scr);scr.style.top=(d.offsetTop+d.offsetHeight)+'px';$('smX').onclick=function(){smpEnd('');};
   $('chip').querySelector('span').textContent='専門家モード';renderPro();}).catch(function(){toast('見本を開けませんでした。もう一度お試しください');evStart();});}
 function smpEnd(q){location.replace(location.pathname+(q||(evOn()?'?taiken=1':'')));}
@@ -2979,20 +2995,20 @@ function newCase(c){var pt=reqParts(c),g=photoGrid(c.photos);
   $('bidB').onclick=function(){bidMsg(c);};}
 /* 応募するときは、最初のメッセージを書いてもらう（依頼者の一覧で、専門家ごとのあいさつとして見せる・11/23） */
 /* 応募の一通目は、自己紹介文を依頼者の名前つきで送る。専門家は書かなくてよい（ミツモア方式・11/24）。自己紹介文がまだなければ、先に2問で作る */
-function bidMsg(c){api('proProfile').then(function(P){if(String(P.intro||'').trim())bidMsg2(c,P);else introSetup(P,function(t){P.intro=t;bidMsg2(c,P);},0,c);}).catch(fail);}
+function bidMsg(c){if(SMP&&c.id!==SMP.F.main)return toast(SMP_NO);api('proProfile').then(function(P){if(SMP)smpIntro(c,JSON.parse(SMP.F0).prof);else if(String(P.intro||'').trim())bidMsg2(c,P);else introSetup(P,function(t){P.intro=t;bidMsg2(c,P);},0,c);}).catch(fail);}
 /* 12/29：確かめて送るだけの画面にした。書く欄は「文章を編集」を押したときだけ。lead は依頼に触れる一文（サーバーの bidLead_） */
 function bidMsg2(c,P){var LD=c.lead||'';openSheet('<button type="button" class="shbk" id="shBk" aria-label="前の画面に戻る">‹</button><div class="bmt"><h3>最初のメッセージ</h3><button type="button" id="bmH" aria-label="この画面の案内を見る"><span>?</span></button></div><p class="sp s2">依頼者に届くメッセージです。</p>'+
   '<div class="inbx" id="bmV">（依頼者のお名前）様、はじめまして。'+esc(LD)+esc(P.intro)+'</div><div class="intx"><button type="button" class="lnk" id="bmP">文章を編集 ›</button></div>'+
-  '<div id="bmEd" hidden><p class="sp s2" style="margin:6px 0 4px">冒頭の「〇〇様、はじめまして。'+esc(LD)+'」は自動で付きます。</p><textarea id="bmI" rows="8" maxlength="400" style="width:100%;font:inherit;font-size:calc(16px*var(--fz,1));padding:12px;border:1.5px solid #DCE1DD;border-radius:12px;box-sizing:border-box">'+esc(P.intro)+'</textarea><label class="agr" style="margin-top:6px"><input type="checkbox" id="bmSv"><span>次回以降もこの文章を使用（プロフィールに保存）</span></label></div>'+
+  '<div id="bmEd" hidden><p class="sp s2" style="margin:6px 0 4px">冒頭の「〇〇様、はじめまして。'+esc(LD)+'」は自動で付きます。</p><textarea id="bmI" rows="8" maxlength="400" style="width:100%;font:inherit;font-size:calc(16px*var(--fz,1));padding:12px;border:1.5px solid #DCE1DD;border-radius:12px;box-sizing:border-box">'+esc(P.intro)+'</textarea>'+(SMP?'':'<label class="agr" style="margin-top:6px"><input type="checkbox" id="bmSv"><span>次回以降もこの文章を使用（プロフィールに保存）</span></label>')+'</div>'+
   (c.outA?'<div class="lab" style="margin-top:14px">出張費 <em class="rq">必須</em></div><p class="sp s2" style="margin:2px 0 6px">対応エリア外の案件です。依頼者のカードに表示されます</p><div id="bmTr">'+tripBtns('')+'</div>':'')+
   '<p class="err" id="bmE" hidden></p><button type="button" class="big" id="bmB" style="background:#2F6B45;margin-top:16px">挨拶文を送る</button>','tall');
   var TR='';each('[data-tr]',sheet,function(b){b.onclick=function(){TR=b.dataset.tr;each('[data-tr]',sheet,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});$('bmE').hidden=true;};});
-  $('shBk').onclick=function(){newCase(c);};$('bmP').onclick=function(){this.parentNode.hidden=true;$('bmV').hidden=true;$('bmEd').hidden=false;$('bmI').focus();};
-  $('bmH').onclick=function(){bidGuide(c);};if(!seen('bm_'+(ME&&ME.id||'')))setTimeout(function(){if($('bmH'))bidGuide(c);},300);
+  $('shBk').onclick=function(){if(SMP)smpIntro(c,JSON.parse(SMP.F0).prof);else newCase(c);};$('bmP').onclick=function(){this.parentNode.hidden=true;$('bmV').hidden=true;$('bmEd').hidden=false;$('bmI').focus();};
+  $('bmH').onclick=function(){bidGuide(c);};if(SMP?!SMP.gd&&(SMP.gd=1):!seen('bm_'+(ME&&ME.id||'')))setTimeout(function(){if($('bmH'))bidGuide(c);},300);
   $('bmB').onclick=function(){var e=$('bmE'),ed=!$('bmEd').hidden,it=ed?$('bmI').value.trim():'';var wy=hasContact(it);if(wy){e.textContent=wy+'は入力できません。連絡はメッセージで行ってください';e.hidden=false;return;}
     if(ed&&!it){e.textContent='自己紹介文を入力してください';e.hidden=false;return;}
     if(c.outA&&!TR){e.textContent='出張費を選択してください';e.hidden=false;return;}
-    var btn=this;btn.disabled=true;btn.textContent='送信中…';api('proBid',{caseId:c.id,intro:1,introText:ed&&it!==P.intro?it:'',saveIntro:ed&&$('bmSv').checked?1:0,trip:c.outA?TR:''}).then(function(j){closeSheet();jobSub='run';openPro(j.bidId);}).catch(function(x){btn.disabled=false;btn.textContent='挨拶文を送る';fail(x);});};}
+    var btn=this;btn.disabled=true;btn.textContent='送信中…';api('proBid',{caseId:c.id,intro:1,introText:ed&&it!==P.intro?it:'',saveIntro:ed&&$('bmSv')&&$('bmSv').checked?1:0,trip:c.outA?TR:''}).then(function(j){closeSheet();jobSub='run';openPro(j.bidId);}).catch(function(x){btn.disabled=false;btn.textContent='挨拶文を送る';fail(x);});};}
 /* 上の画面の案内（12/29）。初めての1回だけ自動で出し、あとは見出しの横の「?」から開く。まちこが専門家に話すのは、使い方の案内だけ */
 function bidGuide(c){if(ph.querySelector('.cmw'))return;cmodal('<div class="mgd"><div class="mgh"><img src="chara.png" alt=""><h3>挨拶文を送ってみましょう</h3></div><p class="mgb">登録情報から作成した雛形でよければ、このまま送信してください。修正する場合は「文章を編集」から変更できます。'+(c.outA?'<br>対応エリア外の案件のため、出張費を選んでから送信してください。':'')+'</p><button type="button" class="big cmok">わかりました</button></div>','#2F6B45');}
 /* 自己紹介文を2問で作る（登録済みの専門家が最初に応募するとき／プロフィールから作り直すとき） */
