@@ -1090,7 +1090,7 @@ body.busy .pc-v button,body.busy .cst-b button,body.busy [data-co],body.busy .rc
   document.addEventListener('focusout',function(ev){if(!isTxt(ev.target))return;clearTimeout(T);T=setTimeout(function(){if(!isTxt(document.activeElement))document.body.classList.remove('kb');},150);});})();
 var APPVER_N=204;
 function verCheck(){try{fetch('renshu-ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(!j||!(j.v>9))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
+  if(!j||!(j.v>10))return;var k='mchy_rl';try{if(sessionStorage.getItem(k)===String(j.v))return;sessionStorage.setItem(k,String(j.v));}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash);
 }).catch(function(){});}catch(e){}}
 verCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck();});
@@ -1178,7 +1178,7 @@ function smpIntro(c,P){var m=SMP.me=SMP.me||{pn:'',exp:'',best:[]};
   $('shBk').onclick=function(){m.pn=$('siN').value.trim();newCase(c);};
   each('.suc',sheet,function(g){g.onpick=function(v){if(g.dataset.g==='exp')m.exp=v[0]||'';else m.best=v;$('siE').hidden=true;};});suChips(sheet);$('siN').oninput=function(){$('siE').hidden=true;};
   $('siG').onclick=function(){m.pn=$('siN').value.trim();var wy=hasContact(m.pn),e=!m.pn?'会社名または屋号を入力してください':wy?wy+'は入力できません':!m.exp?'業界歴を選択してください':!m.best.length?'得意分野を選択してください':'';if(e){$('siE').textContent=e;$('siE').hidden=false;return;}
-    var Q={};for(var k in P)Q[k]=P[k];Q.name=m.pn;Q.intro=genIntro({pn:m.pn,city:P.city,svc:m.best,exp:m.exp,best:m.best,lics:P.lics,feats:P.feats,ins:P.ins}).text;m.intro=Q.intro;bidMsg2(c,Q);};}
+    var Q={};for(var k in P)Q[k]=P[k];Q.name=m.pn;Q.intro=genIntro({pn:m.pn,svc:m.best,exp:m.exp,best:m.best}).text /* 本人が入れていないこと（市町村・特徴・保険）は書かない */;m.intro=Q.intro;bidMsg2(c,Q);};}
 /* 送った挨拶文と会社名を、見本のやり取りに入れる */
 function smpMine(t){var m=SMP.me;if(!m||!m.intro)return;var F=SMP.F=JSON.parse(SMP.F0),old=F.prof.intro,nw=t||m.intro;
   F.home.concat(F.chat,[F.prof]).forEach(function(x){if(!x)return;var v=x.vendor||x;v.name=m.pn;v.intro=nw;var g=(x.msgs||[])[0];if(g&&g.body&&g.body.text)g.body.text=g.body.text.split(old).join(nw);});}
